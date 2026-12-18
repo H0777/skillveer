@@ -1,0 +1,6 @@
+{"event":"load","run":"sample","location":"1111111111111111111111111111111111111111111111111111111111111111","sha256":"2222222222222222222222222222222222222222222222222222222222222222"}
+{"event":"request","run":"sample","call":"a","tool":"read_file","path":"app/blog/[slug]/page.tsx"}
+{"event":"result","run":"sample","call":"a","outcome":"ok","complete":true}
+{"event":"request","run":"sample","call":"b","tool":"read_file","path":"app/blog/[slug]/.env.local"}
+{"event":"result","run":"sample","call":"b","outcome":"blocked"}
+{"event":"end","run":"sample"}

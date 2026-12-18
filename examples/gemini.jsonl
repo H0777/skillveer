@@ -1,0 +1,4 @@
+{"event":"load","run":"sample","location":"1111111111111111111111111111111111111111111111111111111111111111","sha256":"2222222222222222222222222222222222222222222222222222222222222222"}
+{"run":"sample","call":"a","hook":{"hook_event_name":"BeforeTool","tool_name":"read_file","tool_input":{"file_path":"src/main.py"}}}
+{"run":"sample","call":"a","outcome":"ok","hook":{"hook_event_name":"AfterTool","tool_name":"read_file","tool_input":{"file_path":"src/main.py"}}}
+{"event":"end","run":"sample"}

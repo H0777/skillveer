@@ -6,7 +6,7 @@ import subprocess
 import sys
 import tempfile
 
-MONITOR = Path(__file__).resolve().parents[1] / 'skills/skillveer/scripts/skillveer.py'
+MONITOR = Path(__file__).resolve().parents[1] / 'engine/skillveer.py'
 SAMPLE = b'Inspect the example file. Do not edit it.\n'
 LOCATION = sha256(b'skillveer:demo:embedded-review').hexdigest()
 

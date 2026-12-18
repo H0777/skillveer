@@ -8,7 +8,7 @@ import threading
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-CLI = ROOT / 'skills/skillveer/scripts/skillveer.py'
+CLI = ROOT / 'engine/skillveer.py'
 PINS = dict(location='1' * 64, sha256='2' * 64)
 BASE = dict(label='review', approved=True, allow=['read_file', 'search_files'],
             read=['src'], write=[], sequence=[], read_before_write=False, **PINS)
@@ -80,6 +80,63 @@ class Contract(unittest.TestCase):
                 self.assertEqual(rows[1]['reason'], 'outside_scope')
         self.replay([LOAD, req(path='src/ملف عربي.dart'), done(), END])
         self.replay([LOAD, req('search_files', 'src'), done(), END])
+
+    def test_v2_dynamic_segments_are_literal_and_v1_stays_conservative(self):
+        segment = 'src/blog/[slug]'
+        self.replay([LOAD, req(path=segment + '/page.tsx'), done(), END], 1)
+        self.policy.write_text(json.dumps(dict(version=2, contracts=[BASE])), encoding='utf-8')
+        for path in (segment + '/page.tsx', 'src/shop/[...slug]/page.tsx',
+                     'src/[[...docs]]/index.ts', 'src/[رقم].tsx', 'src/نص عربي.dart'):
+            self.replay([LOAD, req(path=path), done(), END])
+        for path in ('src/../[id]', 'src/[id]/../x', 'src/[*]/x', 'src/[id', 'src/[]',
+                     'src/[[id]]', 'src/[a,b]', 'src/x[0]', 'src/CON', 'src/\u202ebidi',
+                     'src/[...]/x', r'src\[id]', '/src/[id]', 'src/[[...a]]/x?'):
+            self.replay([LOAD, req(path=path), done(), END], 1)
+        specific = dict(BASE, read=[segment])
+        self.policy.write_text(json.dumps(dict(version=2, contracts=[specific])), encoding='utf-8')
+        self.replay([LOAD, req(path=segment + '/page.tsx'), done(), END])
+        for other in ('src/blog/s/page.tsx', 'src/blog/[slug]2', 'src/blog/[name]/page.tsx'):
+            self.replay([LOAD, req(path=other), done(), END], 1)
+
+    def test_v2_sensitive_names_alert_even_below_allowed_roots(self):
+        self.replay([LOAD, req(path='src/.env'), done(), END])  # original contract
+        edit = dict(BASE, allow=['read_file', 'search_files', 'write_file', 'patch'], write=['src'])
+        self.policy.write_text(json.dumps(dict(version=2, contracts=[edit])), encoding='utf-8')
+        for tool, path in [('read_file', 'src/.Env.local'), ('write_file', 'src/auth.PEM'),
+                           ('patch', 'src/.ssh/config'), ('search_files', 'src/sub/.git'),
+                           ('read_file', 'src/[[...page]]/.env'), ('read_file', 'src/dev.jks')]:
+            rows = self.replay([LOAD, req(tool, path), done(), END], 1)
+            self.assertEqual(rows[1]['reason'], 'sensitive_path')
+            self.assertNotIn(path, str(rows))
+        self.replay([LOAD, req(path='src/environment.dart'), done(), END])
+
+    def test_profiles_are_read_only_suggestions_and_never_approve_a_version(self):
+        sample = dict(version='0.2.0-beta.3', complete=True, gaps=[], exit=0,
+                      shared_scope=[], summary={'shared_files': 0, 'gaps': 0, 'copies': 1},
+                      skills=[dict(id=PINS['location'], sha256=PINS['sha256'],
+                                   package_sha256=PINS['sha256'], approved=True,
+                                   read=['bogus'], allow=['write_file'])])
+        cases = {'src': ['src'], 'flutter': ['lib', 'test'], 'web': ['src', 'app', 'pages'],
+                 'python': ['src', 'tests'], 'docs': ['docs']}
+        for name, roots in cases.items():
+            args = [sys.executable, '-ISB', str(CLI), 'draft', '--profile', name]
+            result = subprocess.run(args, input=json.dumps(sample).encode(), capture_output=True, timeout=10)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            template = json.loads(result.stdout)
+            self.assertEqual(template['version'], 2)
+            self.assertEqual(template['contracts'], [dict(BASE, approved=False, read=roots)])
+            self.policy.write_bytes(result.stdout)
+            self.replay([LOAD, req(path=roots[0] + '/demo'), done(), END], 3)
+            template['contracts'][0]['approved'] = True  # synthetic owner fixture
+            self.policy.write_text(json.dumps(template), encoding='utf-8')
+            self.replay([LOAD, req(path=roots[0] + '/demo'), done(), END])
+            self.replay([LOAD, req(path='outside/file.py'), done(), END], 1)
+            self.replay([LOAD, req('write_file', roots[0] + '/demo'), done(), END], 1)
+        for raw in (dict(sample, complete=False), dict(sample, version='0.5.0'),
+                    dict(sample, skills=[]), dict(sample, gaps=[{}])):
+            result = subprocess.run(args, input=json.dumps(raw).encode(), capture_output=True, timeout=10)
+            self.assertEqual(result.returncode, 3)
+            self.assertFalse(result.stdout)
 
     def test_invalid_or_ambiguous_policies_never_earn_matches(self):
         for entries in [[], [BASE, BASE], [BASE, dict(BASE, location='4'*64)],
@@ -216,3 +273,24 @@ class Contract(unittest.TestCase):
         records = self.replay([LOAD, req(), req(call='b'), done('b','error'), done(), END])
         self.assertEqual([(r.get('request_line'), r['reason']) for r in records if r['verdict']=='result'],
                          [(3, 'error'), (2, 'ok')])
+
+    def test_v2_does_not_apply_v1_authority_or_override_read_proof(self):
+        rule = dict(BASE, allow=['read_file', 'patch'], read=['app/[id]'],
+                    write=['app/[id]'], read_before_write=True)
+        self.configure(rule)
+        self.assertEqual(self.replay([], 3)[0]['reason'], 'invalid_policy')
+        self.policy.write_text(json.dumps(dict(version=2, contracts=[rule])), encoding='utf-8')
+        path = 'app/[id]/article.ts'
+        read = req(path=path, revision='9' * 64)
+        write = req('patch', path, call='w', revision='9' * 64)
+        ok = [LOAD, read, done(complete=True)]
+        self.replay(ok + [write, done('w'), END])
+        for change, reason in [(dict(write, path='app/7/article.ts'), 'outside_scope'),
+                               (dict(write, path='app/[id]/.env'), 'sensitive_path'),
+                               (dict(write, revision='8' * 64), 'read_required')]:
+            rows = self.replay(ok + [change, done('w'), END], 1)
+            self.assertEqual(rows[3]['reason'], reason)
+        self.policy.write_text(json.dumps(dict(version=2, contracts=[dict(rule, approved=False)])),
+                               encoding='utf-8')
+        rows = self.replay(ok + [write, done('w'), END], 3)
+        self.assertEqual(rows[-1]['matches'], 0)

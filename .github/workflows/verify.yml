@@ -10,23 +10,84 @@ permissions:
 
 jobs:
   portable:
-    name: Python 3.13 / ${{ matrix.os }}
+    name: Python ${{ matrix.python }} / ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        os: [ubuntu-24.04, macos-latest, windows-latest]
+        python: ['3.13', '3.14']
+        include:
+          - {os: ubuntu-24.04, python: '3.9'}
+          - {os: ubuntu-24.04-arm, python: '3.14'}
+          - {os: windows-11-arm, python: '3.14'}
+          - {os: macos-15-intel, python: '3.14'}
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 4
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version: '3.13'
+          python-version: ${{ matrix.python }}
       - name: Run monitor and scanner tests
         run: python -ISB -X utf8 -m unittest discover -s tests -v
       - name: Replay a matching trace
-        run: python -ISB skills/skillveer/scripts/skillveer.py watch --policy examples/review.json --events examples/match.jsonl
+        run: python -ISB engine/skillveer.py watch --policy examples/review.json --events examples/match.jsonl
       - name: Run the temporary host example
         run: python -ISB examples/host.py
+      - name: Verify local starter kit
+        run: python -ISB tools/build.py kit --out out/kit
+      - name: Exercise the starter kit independently
+        run: python -ISB tools/smoke.py out/kit/skillveer.pyz
+      - name: Build portable archive
+        run: python -ISB tools/build.py portable --out out/portable
+      - name: Exercise the isolated archive
+        run: python -ISB tools/smoke.py out/portable/skillveer.pyz
+
+  container:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Reproduce a private local build context on this disposable runner
+        run: |
+          chmod 0600 LICENSE engine/skillveer.py engine/bundle.py engine/sv_doctor.py engine/sv_hooks.py \
+            examples/review.json examples/match.jsonl examples/web-v2.json examples/web-v2.jsonl
+      - run: docker build --network=none -t skillveer-check .
+      - run: docker run --rm --network=none --read-only --cap-drop=ALL --security-opt=no-new-privileges skillveer-check doctor --json
+      - run: docker run --rm --network=none --read-only --cap-drop=ALL --security-opt=no-new-privileges skillveer-check watch --policy examples/review.json --events examples/match.jsonl
+
+  native-smoke:
+    if: github.event_name == 'workflow_dispatch'
+    needs: portable
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.14'
+      - name: Isolated native build and smoke test (no publication)
+        shell: bash
+        run: |
+          set -eu
+          python -IB -m venv .venv
+          py=.venv/bin/python
+          app=out/native/skillveer
+          if [ "$RUNNER_OS" = Windows ]; then
+            py=.venv/Scripts/python.exe
+            app=out/native/skillveer.exe
+          fi
+          "$py" -IB -m pip --isolated install --only-binary=:all: --require-hashes -r tools/freeze-requirements.txt
+          "$py" -IB -m pip --isolated check
+          "$py" -IB tools/build.py native --out out/native
+          python -ISB tools/smoke.py "$app"

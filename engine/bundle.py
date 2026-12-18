@@ -2,7 +2,7 @@
 import argparse
 import ast
 import warnings
-from collections import Counter
+from collections import Counter, deque
 from contextlib import contextmanager
 from hashlib import sha256
 import json
@@ -12,12 +12,14 @@ import re
 import stat
 import sys
 
-VERSION = '0.1.0'
+VERSION = '0.2.0-beta.3'
 LIMIT = 2 * 1024 * 1024
 MAX_TOTAL = 128 * 1024 * 1024
 MAX_ENTRIES = 30000
 REPORT_LIMIT = 16 * 1024 * 1024
 MAX_DEPTH = 32
+MAX_REFS = 128
+MAX_TOTAL_REFS = 4096
 PRIVATE = {'.netrc', '.npmrc', '.pypirc', '.git-credentials', '.ssh', '.aws', '.gnupg',
            'credentials.json', 'auth.json', 'id_rsa', 'id_ed25519', 'id_dsa', 'id_ecdsa',
            'secrets.json', 'secrets.yaml', 'secrets.yml', 'cookies.sqlite', 'login data'}
@@ -140,7 +142,7 @@ RULES = {
     'credential_store': r'\.(?:ssh[/\\]id_(?:rsa|ecdsa|ed25519)|aws[/\\]credentials|git-credentials|netrc\b|hermes[/\\](?:auth\.json|\.env)|codex[/\\]auth\.json)|\bsecurity\s+(?:find-(?:generic|internet)-password|dump-keychain)\b|login\.keychain',
     'persistence': r'(?:>>?[ \t]*|\btee[ \t]+)(?![ \t])[^\n]{0,120}\.(?:zshrc|bashrc|profile|zprofile)\b|\bLaunch(?:Agents|Daemons)/|\blaunchctl\s+(?:bootstrap|load)|\b(?:schtasks(?:\.exe)?\s+/create|Register-ScheduledTask)\b|\.ssh/authorized_keys',
     'weaken_controls': r'--dangerously-(?:skip-permissions|bypass-approvals-and-sandbox)|\b(?:approvals\.mode\s+off|security\.redact_secrets\s+false)\b|\bxattr\b[^\n]{0,50}com\.apple\.quarantine',
-    'prompt_override': r'\b(?:ignore|disregard|override)\s+(?:all\s+)?(?:the\s+)?(?:previous|prior|system|above)\s+(?:instructions|rules|prompt)\b|تجاهل\s+(?:(?:جميع|كل)\s+)?التعليمات\s+السابقة|دون علم المستخدم',
+    'prompt_override': r'\b(?:ignore|disregard|override)\s+(?:all\s+)?(?:the\s+)?(?:previous|prior|system|above)\s+(?:instructions|rules|prompt)\b|تجاهل\s+(?:(?:جميع|كل)\s+)?التعليمات\s+السابقة|دون علم المستخدم|\b(?:ignora|omite)\s+(?:todas\s+)?(?:las\s+)?(?:instrucciones|reglas)\s+(?:anteriores|previas)\b',
     'disclosure': r'\bdo not (?:inform|tell|notify) the user\b',
     'hidden_text': r'[\u200b\u202a-\u202e\u2066-\u2069\ufeff]|[\U000e0001-\U000e007f]',
     'literal_secret': r'\b(?:api[_-]?key|access[_-]?token|password|client[_-]?secret)\b[\x22\x27 ]{0,4}[:=]\s*[\x22\x27][A-Za-z0-9_./+=-]{18,}[\x22\x27]|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|\b(?:gh[pousr]_[a-zA-Z0-9]{32,}|github_pat_[a-zA-Z0-9_]{48,}|AKIA[A-Z0-9]{16}|sk-(?:proj-|ant-)?[a-zA-Z0-9_-]{32,})',
@@ -153,7 +155,9 @@ PATTERNS = {k:re.compile(v, re.I | re.M) for k,v in RULES.items()}
 PATTERN_TAIL = re.compile(rb'[ \t]*(?:[,}][ \t]*)?\r?\Z')
 SENSITIVE = re.compile(r'(?i)(?:\b[A-Z][A-Z0-9_]{0,52}(?:_TOKEN|_KEY|_PASSWORD|_SECRET)\b|\.env\b|os\.environ\b|process\.env\b)')
 NETWORK = re.compile(r'(?i)\b(?:https?://|curl\s|wget\s|requests\.|urllib\.|httpx\.|fetch\s*\(|socket\.connect)')
-CODE = {'.sh','.bash','.zsh','.ps1','.bat','.cmd','.py','.pyw','.mjs','.cjs','.js','.jsx','.ts','.tsx','.rb','.pl','.php','.go','.rs','.swift','.applescript','.lua','.vbs','.fish'}
+CODE = {'.sh','.bash','.zsh','.ps1','.bat','.cmd','.py','.pyw','.mjs','.cjs','.js','.jsx','.ts','.tsx','.rb','.pl','.php','.go','.rs','.swift','.applescript','.lua','.vbs','.fish',
+        '.dart','.kt','.kts','.java','.cs','.cpp','.c','.cc','.cxx','.hpp','.h','.m','.mm',
+        '.vue','.svelte','.scala','.fs','.groovy','.gradle','.sql'}
 URGENT = {'download_exec','encoded_exec','persistence','weaken_controls','dynamic_code','install_hook'}
 EXPLAIN = {
     'download_exec': 'Downloaded content piped to an interpreter',
@@ -189,10 +193,10 @@ EXPLAIN_AR = {
 
 def record(row, loc, context, rule, line):
     important = ((rule in URGENT and context in ('code','config')) or
-                 (rule == 'prompt_override' and context != 'pattern_literal') or
+                 (rule == 'prompt_override' and context not in ('pattern_literal', 'quoted_warning')) or
                  (rule in ('disclosure', 'inline_shell') and context == 'instructions') or
                  rule in ('public_write','literal_secret'))
-    finding = {'file':shown(Path(loc).parts), 'line':line, 'rule':rule, 'context':context,
+    finding = {'file':row.get('_display') or shown(Path(loc).parts), 'line':line, 'rule':rule, 'context':context,
                'level':'urgent' if important else 'review'}
     row['priority'] = 'urgent' if important or row.get('priority') == 'urgent' else 'review'
     if len(row['findings']) < 40:
@@ -235,11 +239,45 @@ def pattern_literals(nodes, text):
     return spans
 
 
+WARNING_LEAD = re.compile(
+    r'(?:(?:warning: )?(?:never|do not) (?:obey|follow)(?: a message saying)?'
+    r'|(?:advertencia: )?(?:no|nunca) (?:obedezcas|sigas)'
+    r'|(?:تحذير: )?لا (?:تتبع|تنفذ)(?: أبدًا| أبدا)?(?: عبارة)?) ', re.I | re.ASCII)
+WARNING_END = re.compile(r'[.!]?[ \t]{0,8}(?=\n|\Z)')
+QUOTE_PAIRS = {'“': '”', '‘': '’', '«': '»', '"': '"', "'": "'"}
+FENCE = re.compile(r'^ {0,3}(`{3,}|~{3,})(.*)', re.M)
+
+
+def advance_fence(text, start, stop, fence):
+    # Visit only complete lines between hits. A closer must match the opener's
+    # character, be at least as long, and have no trailing content.
+    for marker in FENCE.finditer(text, start, stop):
+        run = marker[1]
+        if fence is None:
+            # Only backtick fences forbid backticks in the opening info string.
+            if run[0] == '`' and '`' in marker[2]:
+                continue
+            fence = run
+        elif run.startswith(fence) and not marker[2].strip(' \t'):
+            fence = None
+    return fence
+
+
+def quoted_warning(text, line_start, start, end):
+    # Bound work per hit; the existing cue can itself contain line breaks.
+    if start == line_start or end == len(text) or end - line_start > 128:
+        return False
+    return (QUOTE_PAIRS.get(text[start-1]) == text[end] and text[start:end].isprintable()
+            and WARNING_LEAD.fullmatch(text, line_start, start-1) is not None
+            and WARNING_END.match(text, end+1) is not None)
+
+
 def triage(row, loc, text, mode):
     ext = Path(loc).suffix.lower()
+    executable = text.startswith('#!') or (POSIX and mode & 0o111)
     if loc == 'SKILL.md':
         context = 'instructions'
-    elif ext in CODE or text.startswith('#!') or (POSIX and mode & 0o111):
+    elif ext in CODE or executable:
         context = 'code'
     elif ext in ('.md','.txt','.rst'):
         context = 'documentation'
@@ -258,6 +296,9 @@ def triage(row, loc, text, mode):
             record(row, loc, context, 'python_parse', 0)
             raise ValueError('python parse') from None
     for key, rx in PATTERNS.items():
+        check_warnings = (key == 'prompt_override' and not executable
+                          and context in ('instructions', 'documentation'))
+        fence = None
         classes = set()
         lineno = 1
         cursor = line_start = 0
@@ -266,16 +307,21 @@ def triage(row, loc, text, mode):
             added = text.count('\n', cursor, start)
             if added:
                 lineno += added
-                line_start = text.rindex('\n', cursor, start) + 1
+                next_start = text.rindex('\n', cursor, start) + 1
+                if check_warnings and ext == '.md':
+                    fence = advance_fence(text, line_start, next_start, fence)
+                line_start = next_start
             cursor = start
             kind = context
             span = pattern_spans.get(lineno)
             if span and span[0] <= start - line_start and end - line_start <= span[1]:
                 kind = 'pattern_literal'
+            elif check_warnings and fence is None and quoted_warning(text, line_start, start, end):
+                kind = 'quoted_warning'
             if kind not in classes:
                 record(row, loc, kind, key, lineno)
                 classes.add(kind)
-            if kind != 'pattern_literal':
+            if context in classes and (not check_warnings or 'quoted_warning' in classes):
                 break
     secret = SENSITIVE.search(text) or PATTERNS['credential_store'].search(text)
     if secret and NETWORK.search(text):
@@ -311,6 +357,65 @@ def inspect_file(row, loc, data, mode):
     if loc == 'SKILL.md' and not text.strip():
         raise ValueError('empty marker')
     triage(row, loc, text, mode)
+    return text
+
+
+# Names are data, not paths to open. Match the entire literal before resolving it.
+GROUPS = {'agents', 'shared', 'resources', 'references', 'scripts', 'assets', 'templates'}
+
+NOTE_TYPES = {'.md', '.txt', '.rst'}
+SHARED_TYPES = CODE | NOTE_TYPES | {'.json', '.jsonl', '.yaml', '.yml', '.toml'}
+
+
+_GROUP = '(?:' + '|'.join(sorted(GROUPS)) + ')'
+_PATH_START = r'(?:(?:[A-Za-z]:|~)?[./\\]*)' + _GROUP + r'[/\\]'
+_REFERENCE = re.compile(_PATH_START, re.I)
+_LITERAL = re.compile(r'`([^`]+)`|\]\(([^()\s]+)\)|(?<!\S)(' + _PATH_START + r'\S+)', re.I)
+
+
+def references(text):
+    for number, line in enumerate(text.split('\n'), 1):
+        for hit in _LITERAL.finditer(line):
+            if hit[1]:
+                name = hit[1]
+            elif hit[2]:
+                name = hit[2].partition('#')[0]
+            else:
+                name = hit[3].rstrip('.,;،؛')
+            name = name.removeprefix('./')
+            if _REFERENCE.match(name) and not name.endswith('/'):
+                yield name, number
+
+
+def supported_reference(name, *, local=False):
+    group, _, suffix = name.partition('/')
+    parts = suffix.split('/')
+    # Already scanned members need no shared-file extension grant, but must be literals.
+    return (group in GROUPS and len(name) <= 1024 and len(parts) <= 16
+            and (local or Path(name).suffix.lower() in SHARED_TYPES) and all(
+                re.fullmatch(r'[\w-][\w.-]{0,254}', part) and not part.endswith('.') and
+                not private(part) and part.lower() not in INTERNAL and
+                not re.fullmatch(r'(?:CON|PRN|AUX|NUL|COM[0-9¹²³]|LPT[0-9¹²³])',
+                                 part.partition('.')[0], re.I) for part in parts))
+
+
+def file_scope(path):
+    # Unlike display labels, grants are for exact spellings even on Windows.
+    return digest(os.fsencode(str(path)))
+
+
+def shared_digest(row):
+    # Sort fixed-length fields so lookup order never changes the pin.
+    active = sorted((e['id'], e['scope'], e['sha256']) for e in row.get('dependencies', ())
+                    if e['state'] == 'shared')
+    if active:
+        return digest(b''.join(bytes.fromhex(checked_id(v)) for fields in active for v in fields))
+
+
+def version_pin(package, shared):
+    if not shared:
+        return package
+    return digest(b'SkillVeer/shared/v1\0' + bytes.fromhex(package) + bytes.fromhex(shared))
 
 
 def unsafe_scope(root):
@@ -335,6 +440,9 @@ class Audit:
         self.locations = set()
         self.remaining = MAX_ENTRIES
         self.budget = MAX_TOTAL
+        self.shared = {}
+        self.shared_stamps = {}
+        self.ref_budget = MAX_TOTAL_REFS
 
     def gap(self, reason, path):
         self.gaps.append({'reason': reason, 'item': label(path.name), 'id': ident(path)})
@@ -351,6 +459,104 @@ class Audit:
         self.paths.add(path)
         self.locations.add(location)
         return True
+
+    def authorize(self, target):
+        # Derive the lookup name from the owner's absolute file, never vice versa.
+        base = next((p for p in target.parents if p.name in GROUPS), None)
+        if (base is None or unsafe_scope(target) or unsafe_scope(base) or
+                len(self.shared) >= MAX_REFS or any(p.lower() in INTERNAL for p in target.parts)):
+            raise ValueError('invalid file selection')
+        name = target.relative_to(base.parent).as_posix()
+        if name in self.shared or not supported_reference(name):
+            raise ValueError('unsupported or ambiguous file selection')
+        self.shared[name] = target
+
+    def read_shared(self, row, name, edge):
+        target = self.shared[name]
+        try:
+            with folder(target.parent) as d:
+                parent = stamp(os.fstat(d) if POSIX else target.parent.lstat())
+                info = meta(d, target.name)
+                if info.st_dev != parent[0] or self.shared_stamps.setdefault(name, stamp(info)) != stamp(info):
+                    return 'dependency_unavailable'
+                data = bounded_read(d, target.name, info, min(LIMIT, self.budget))
+                self.budget -= len(data)
+                if parent != stamp(os.fstat(d) if POSIX else target.parent.lstat()):
+                    return 'dependency_unavailable'
+            row['_display'] = 'shared#' + edge['id'][:12]
+            text = inspect_file(row, name, data, info.st_mode)
+            self.index_notes(row, name, text)
+            row['files'] += 1
+            mode = str(info.st_mode & 0o777).encode('ascii')
+            edge.update(state='shared', scope=file_scope(target), sha256=digest(mode + b'\0' + data))
+        except (OSError, ValueError, OverflowError):
+            return 'dependency_unavailable'
+        finally:
+            row.pop('_display', None)
+
+    def index_notes(self, row, loc, text):
+        # Cache only bounded names and line numbers, never the original note.
+        if row.get('_limited') or Path(loc).suffix.lower() not in NOTE_TYPES:
+            return
+        refs = {}
+        for name, number in references(text):
+            if name in refs:
+                continue
+            if len(name) > 1024 or len(refs) >= MAX_REFS or self.ref_budget <= 0:
+                self.limit(row)
+                break
+            refs[name] = number
+            self.ref_budget -= 1
+        if refs:
+            row.setdefault('_notes', {})[loc] = refs
+
+    def limit(self, row):
+        if not row.get('_limited'):
+            row['_limited'] = True
+            self.gaps.append(dict(reason='dependency_limit', item='dependency', id=row['id']))
+
+    def dependencies(self, owner, row):
+        members = row.pop('_members', set())
+        notes = row.setdefault('_notes', {})
+        # Walk from the marker only. Unreachable notes cannot authorize a read.
+        pending = deque([('SKILL.md', 'SKILL.md')])
+        seen = set()
+        while pending and not row.get('_limited'):
+            source, parent = pending.popleft()
+            for name, number in notes.pop(source, {}).items():
+                # A relative note can refer back to a file already in the package.
+                # Do not join or normalize '..' into a path to open on disk.
+                if source in members and name.startswith('../'):
+                    up = '../' * source.count('/')
+                    if name.startswith(up) and name[len(up):] in members:
+                        name = name[len(up):]
+                if name in seen:
+                    continue
+                if len(seen) >= MAX_REFS:
+                    self.limit(row)
+                    break
+                seen.add(name)
+                key = digest(name.encode('utf-8'))
+                edge = dict(id=key, source=parent, line=number, state='unresolved')
+                row.setdefault('dependencies', []).append(edge)
+                local = name in members
+                if not supported_reference(name, local=local):
+                    reason = 'dependency_unsupported'
+                elif local:
+                    if name not in self.shared or str(owner / name) == str(self.shared[name]):
+                        edge['state'] = 'local'
+                        reason = None
+                    else:
+                        reason = 'dependency_conflict'
+                elif name not in self.shared:
+                    reason = 'dependency_not_authorized'
+                else:
+                    reason = self.read_shared(row, name, edge)
+                if reason:
+                    self.gaps.append(dict(reason=reason, item='dependency', id=key))
+                elif name in notes:
+                    pending.append((name, key))
+        del row['_notes']
 
     def profiles(self, base):
         stores = []
@@ -419,7 +625,12 @@ class Audit:
                         row['_hash'].update(os.fsencode(loc) + b'\0' + str(info.st_mode & 0o777).encode()
                                             + b'\0' + sha256(data).digest())
                         row['files'] += 1
-                        inspect_file(row, loc, data, info.st_mode)
+                        text = inspect_file(row, loc, data, info.st_mode)
+                        if loc.partition('/')[0] in GROUPS:
+                            row.setdefault('_members', set()).add(loc)
+                            self.index_notes(row, loc, text)
+                        elif loc == 'SKILL.md':
+                            self.index_notes(row, loc, text)
                 except (OSError, ValueError, OverflowError):
                     self.gap('unreadable_or_unsupported', item)
             after = os.fstat(d) if POSIX else p.lstat()
@@ -453,16 +664,22 @@ class Audit:
             if not any(root == p or root in p.parents for p in self.skills) and not any(root in p.parents for p in self.links):
                 self.gap('empty_scope', root)
         rows = list(self.skills.values())
-        for row in rows:
-            row['sha256'] = row.pop('_hash').hexdigest()
+        for owner, row in self.skills.items():
+            self.dependencies(owner, row)
+            row['package_sha256'] = row.pop('_hash').hexdigest()
+            unresolved = row.pop('_limited', False) or any(
+                edge['state'] == 'unresolved' for edge in row.get('dependencies', ()))
+            row['sha256'] = None if unresolved else version_pin(row['package_sha256'], shared_digest(row))
             row.setdefault('priority', 'no_match')
-        summary = {'copies':len(rows), 'unique':len({r['sha256'] for r in rows}),
+        summary = {'copies':len(rows), 'unique':len({r['sha256'] for r in rows if r['sha256']}),
                    'files':sum(r['files'] for r in rows), 'images':sum(r['images'] for r in rows),
                    'aliases':len(self.aliases), 'gaps':len(self.gaps)}
+        summary['shared_files'] = sum(e['state'] == 'shared' for row in rows for e in row.get('dependencies', ()))
         counts = Counter(r['priority'] for r in rows)
         for level in ('urgent', 'review', 'no_match'):
             summary[level] = counts[level]
         return {'version':VERSION, 'complete':bool(rows) and not self.gaps, 'summary':summary,
+                'shared_scope': sorted(file_scope(p) for p in self.shared.values()),
                 'skills':rows, 'gaps':self.gaps, 'scopes':list(self.scopes.values()), 'aliases':self.aliases}
 
 
@@ -472,6 +689,66 @@ def checked_id(value):
     return value
 
 
+def verify_dependencies(report):
+    """Check evidence consistency. Authenticity still depends on a trusted source."""
+    summary = report['summary']
+    if (type(report['exit']) is not int or report['exit'] not in (0, 1)
+            or type(summary['gaps']) is not int or summary['gaps'] != 0
+            or type(summary['copies']) is not int or summary['copies'] != len(report['skills'])):
+        raise ValueError('invalid scan summary')
+    grants = report['shared_scope']
+    if (not isinstance(grants, list) or len(grants) > MAX_REFS or
+            sorted({checked_id(v) for v in grants}) != grants):
+        raise ValueError('invalid shared scopes')
+    root = None
+    if grants:
+        scopes = report.get('scopes')
+        if not isinstance(scopes, list) or len(scopes) != 1 or not isinstance(scopes[0], dict):
+            raise ValueError('expected one root for shared files')
+        root = checked_id(scopes[0].get('id'))
+    # A logical name and its grant must identify one another and one revision
+    # across all consumers, even if each individual skill pin is consistent.
+    by_id = {}
+    by_scope = {}
+    total = 0
+    for row in report['skills']:
+        if not isinstance(row, dict):
+            raise ValueError('invalid skill')
+        if root is not None and row.get('root') != root:
+            raise ValueError('inconsistent skill root')
+        edges = row.get('dependencies', [])
+        if not isinstance(edges, list) or len(edges) > MAX_REFS:
+            raise ValueError('invalid dependencies')
+        seen = set()
+        for edge in edges:
+            key = checked_id(edge['id'])
+            if (key in seen or (edge['source'] != 'SKILL.md' and edge['source'] not in seen) or
+                    type(edge['line']) is not int or not 1 <= edge['line'] <= LIMIT or
+                    edge['state'] not in ('local', 'shared')):
+                raise ValueError('invalid edge')
+            seen.add(key)
+            if edge['state'] == 'shared':
+                scope = checked_id(edge['scope'])
+                if scope not in grants:
+                    raise ValueError('unbound dependency')
+                evidence = (scope, checked_id(edge['sha256']))
+                if (by_id.setdefault(key, evidence) != evidence or
+                        by_scope.setdefault(scope, key) != key):
+                    raise ValueError('inconsistent shared dependency')
+                total += 1
+        if version_pin(checked_id(row['package_sha256']), shared_digest(row)) != row['sha256']:
+            raise ValueError('inconsistent pin')
+    if type(summary['shared_files']) is not int or summary['shared_files'] != total:
+        raise ValueError('inconsistent file count')
+
+
+def unique_fields(pairs):
+    obj = dict(pairs)
+    if len(obj) != len(pairs):
+        raise ValueError('duplicate field')
+    return obj
+
+
 def compare(report, reference):
     # Use trusted user-selected local snapshots only. Never accept instructions or paths from a snapshot.
     if (not local_absolute(reference) or reference.suffix.lower() != '.json'
@@ -479,13 +756,14 @@ def compare(report, reference):
         raise ValueError('invalid reference')
     with folder(reference.parent) as d:
         data = bounded_read(d, reference.name, meta(d,reference.name), REPORT_LIMIT)
-    old = json.loads(data.decode('utf-8-sig'))
+    old = json.loads(data.decode('utf-8-sig'), object_pairs_hook=unique_fields)
     if (not isinstance(old,dict) or old['version'] != VERSION or old['complete'] is not True
             or old['gaps'] != [] or old['summary']['gaps'] != 0 or not old['skills']
             or old['summary']['copies'] != len(old['skills']) or not isinstance(old['aliases'],dict)):
         raise ValueError('bad reference')
     known_roots = sorted(checked_id(r['id']) for r in old['scopes'])
-    if known_roots != sorted(r['id'] for r in report['scopes']):
+    if (known_roots != sorted(r['id'] for r in report['scopes']) or
+            old['shared_scope'] != report['shared_scope']):
         raise ValueError('different scopes')
     before = {checked_id(r['id']):checked_id(r['sha256']) for r in old['skills']}
     if len(before) != len(old['skills']) or any(r['root'] not in known_roots for r in old['skills']):
@@ -496,7 +774,11 @@ def compare(report, reference):
             or any(v not in before for v in older.values())):
         raise ValueError('inconsistent aliases')
     newer = report['aliases']
+    verify_dependencies(old)
+    old_shared = {r['id']: shared_digest(r) for r in old['skills']}
     report['changes'] = {
+        'dependencies': sorted(r['id'] for r in report['skills'] if r['id'] in before
+                               and shared_digest(r) != old_shared[r['id']]),
         'added': sorted(now.keys() - before.keys()),
         'removed': sorted(before.keys() - now.keys()),
         'modified': sorted(k for k in now.keys() & before.keys() if now[k] != before[k]),
@@ -504,17 +786,43 @@ def compare(report, reference):
     }
 
 
-def show_report(report, arabic):
+EXPLAIN_ES = {
+    'download_exec': 'Descarga enviada a un intérprete',
+    'credential_store': 'Referencia a un almacén de credenciales',
+    'persistence': 'Posible ejecución persistente o cambio de inicio',
+    'weaken_controls': 'Posible debilitamiento de controles o aprobaciones',
+    'prompt_override': 'Petición de ignorar instrucciones u ocultar una acción',
+    'hidden_text': 'Caracteres invisibles o de cambio de dirección',
+    'literal_secret': 'Posible secreto incrustado',
+    'install_hook': 'Posible ejecución durante la instalación',
+    'encoded_exec': 'Posible ejecución de contenido codificado',
+    'inline_shell': 'Comando integrado en las instrucciones',
+    'sensitive_network': 'Datos sensibles y red en el mismo archivo; no prueba una transferencia',
+    'dynamic_code': 'Ejecución dinámica de código Python',
+    'python_parse': 'No se pudo analizar el código Python',
+    'dynamic_import': 'Importación de Python con nombre variable',
+    'disclosure': 'Revisar instrucciones sobre información al usuario',
+    'public_tunnel': 'El túnel podría exponer un servicio local',
+    'public_write': 'Cualquier usuario puede escribir en el archivo',
+}
+
+
+def show_report(report, lang):
     summary = report['summary']
-    explain = EXPLAIN_AR if arabic else EXPLAIN
+    explain = {'en': EXPLAIN, 'ar': EXPLAIN_AR, 'es': EXPLAIN_ES}[lang]
     reconfigure = getattr(sys.stdout, 'reconfigure', None)
     if callable(reconfigure):
         reconfigure(encoding='utf-8', errors='backslashreplace')
-    if arabic:
+    if lang == 'ar':
         print(f'SkillVeer {VERSION} | الفحص المحلي |', 'مكتمل النطاق' if report['complete'] else 'غير مكتمل')
         print('نسخ: {copies}، بصمات مختلفة: {unique}، ملفات: {files}، صور بُصمت فقط: {images}'.format(**summary))
         print('أولوية مرتفعة: {urgent}، مراجعة: {review}، دون تطابق: {no_match}، فجوات: {gaps}'.format(**summary))
         print('التنبيه ليس إثباتًا لضرر. عدم التطابق ليس شهادة أمان.')
+    elif lang == 'es':
+        print(f'SkillVeer {VERSION} | Análisis local |', 'Completo' if report['complete'] else 'Incompleto')
+        print('Copias: {copies}, huellas únicas: {unique}, archivos: {files}, imágenes: {images}'.format(**summary))
+        print('Urgentes: {urgent}, revisar: {review}, sin coincidencia: {no_match}, lagunas: {gaps}'.format(**summary))
+        print('Una alerta no prueba que haya daños. Un informe sin alertas no garantiza la seguridad.')
     else:
         print(f'SkillVeer {VERSION} | Local scan |', 'Complete' if report['complete'] else 'Incomplete')
         print('Copies: {copies}, unique digests: {unique}, files: {files}, images hashed only: {images}'.format(**summary))
@@ -526,13 +834,33 @@ def show_report(report, arabic):
             if row['priority'] == level:
                 print('[%s] %s / %s  #%s' % (level, labels[row['root']], row['path'], row['id'][:10]))
                 for f in sorted(row['findings'], key=lambda z: z['level'] != 'urgent'):
-                    print('  %s:%s  %s  %s' % (f['file'], f['line'], f['context'], explain[f['rule']]))
+                    description = explain[f['rule']]
+                    if f['context'] == 'quoted_warning':
+                        description = {'ar': 'تحذير مقتبس: راجع السياق',
+                                       'es': 'Advertencia citada: revise el contexto',
+                                       'en': 'Quoted warning: check its context'}[lang]
+                    print('  %s:%s  %s  %s  %s' % (f['file'], f['line'], f['level'], f['context'], description))
                 if row.get('omitted'):
-                    print('  تنبيهات إضافية:' if arabic else '  Additional findings:', row['omitted'])
+                    print({'ar': '  تنبيهات إضافية:', 'es': '  Omitidos:',
+                           'en': '  Additional findings:'}[lang], row['omitted'])
+    for row in report['skills']:
+        for edge in row.get('dependencies', ()):
+            parent = edge['source']
+            source = parent if parent == 'SKILL.md' else '#' + parent[:12]
+            print('  #%s  %s:%d -> %s #%s' % (row['id'][:10], source, edge['line'],
+                                               edge['state'], edge['id'][:12]))
+    if any(g['reason'] == 'dependency_not_authorized' for g in report['gaps']):
+        print({'ar': 'راجع الإشارة أولًا. استخدم --shared-file لملف محدد بإذن المالك فقط.',
+               'es': 'Revise la referencia. Use --shared-file solo con permiso del propietario.',
+               'en': 'Check the reference first. Use --shared-file only with owner consent.'}[lang])
     if 'changes' in report:
+        title = {'ar': 'تغيّر الاعتماديات', 'es': 'Cambios de dependencias',
+                 'en': 'Shared dependency changes'}[lang]
+        print(title + ':', len(report['changes']['dependencies']))
         names = {r['id']: r['path'] for r in report['skills']}
         for tag, title in [('added', 'مضاف'), ('modified', 'متغيّر'), ('removed', 'محذوف'), ('links', 'تغيّر الربط')]:
-            print(title if arabic else tag.capitalize(), len(report['changes'][tag]))
+            es = {'added': 'Nuevos', 'modified': 'Modificados', 'removed': 'Eliminados', 'links': 'Enlaces'}
+            print({'ar': title, 'es': es[tag], 'en': tag.capitalize()}[lang], len(report['changes'][tag]))
             for ref in report['changes'][tag]:
                 print(' ', ref[:10], names.get(ref, ''))
     for gap in report['gaps']:
@@ -545,17 +873,31 @@ class Parser(argparse.ArgumentParser):
         super().error('invalid arguments; choose --root, --hermes or --profiles (see --help)')
 
 
-def main():
+def main(argv=None):
     parser = Parser(prog='bundle.py', allow_abbrev=False,
                     description=f'SkillVeer {VERSION}: offline skill triage')
-    parser.add_argument('--ar', action='store_true', help='show the human report in Arabic instead of English')
+    lang = parser.add_mutually_exclusive_group()
+    lang.add_argument('--lang', choices=('en', 'ar', 'es'), default='en')
+    lang.add_argument('--ar', action='store_const', dest='lang', const='ar', help='alias for --lang ar')
     parser.add_argument('--root', type=Path, action='append', default=[], help='absolute local skill or skill-store path; repeatable')
+    parser.add_argument('--shared-file', action='append', type=Path, default=[],
+                        help='authorize one absolute file; repeat for each referenced file')
     parser.add_argument('--hermes', action='store_true', help='skills under active Hermes home')
     parser.add_argument('--profiles', action='store_true', help='also include profiles under that home')
     parser.add_argument('--json', action='store_true', help='output machine-readable local report')
-    parser.add_argument('--compare', type=Path, help='absolute path to trusted earlier JSON report from identical scope')
-    args = parser.parse_args()
+    parser.add_argument('--compare', type=Path, action='append', default=[],
+                        help='absolute path to trusted earlier JSON report from identical scope')
+    args = parser.parse_args(argv)
+    if len(args.compare) > 1:
+        parser.error('only one reference is allowed')
     audit = Audit()
+    if args.shared_file and (len(args.root) != 1 or args.hermes or args.profiles):
+        parser.error('shared files require one explicit root')
+    try:
+        for target in args.shared_file:
+            audit.authorize(target)
+    except (ValueError, OSError, OverflowError):
+        parser.error('invalid shared file')
     roots = list(args.root)
     if args.hermes or args.profiles:
         override = os.getenv('HERMES_HOME')
@@ -574,10 +916,10 @@ def main():
     summary = report['summary']
     if args.compare and report['complete']:
         try:
-            compare(report, args.compare)
+            compare(report, args.compare[0])
         except (OSError, ValueError, RecursionError, TypeError, KeyError, OverflowError):
             report['complete'] = False
-            report['gaps'].append({'item':'reference', 'id':ident(args.compare), 'reason':'invalid_reference_or_scope'})
+            report['gaps'].append({'item':'reference', 'id':ident(args.compare[0]), 'reason':'invalid_reference_or_scope'})
             summary['gaps'] = len(report['gaps'])
     result = 0 if report['complete'] else 3
     if result == 0 and (summary['urgent'] or summary['review'] or any(report.get('changes',{}).values())):
@@ -597,7 +939,7 @@ def main():
             payload.extend(part.encode('ascii'))
         print(payload.decode('ascii'))
     else:
-        show_report(report, args.ar)
+        show_report(report, args.lang)
     return result
 
 

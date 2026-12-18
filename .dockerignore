@@ -1,0 +1,12 @@
+**
+!engine/
+!engine/skillveer.py
+!engine/bundle.py
+!engine/sv_doctor.py
+!engine/sv_hooks.py
+!LICENSE
+!examples/
+!examples/review.json
+!examples/match.jsonl
+!examples/web-v2.json
+!examples/web-v2.jsonl

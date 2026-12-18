@@ -7,3 +7,8 @@ __pycache__/
 *.log
 .DS_Store
 private/
+out/
+dist/
+build/
+*.spec
+*.pyz

@@ -1,0 +1,21 @@
+{
+  "version": 2,
+  "contracts": [
+    {
+      "label": "web",
+      "approved": true,
+      "location": "1111111111111111111111111111111111111111111111111111111111111111",
+      "sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+      "allow": [
+        "read_file",
+        "search_files"
+      ],
+      "read": [
+        "app"
+      ],
+      "write": [],
+      "read_before_write": false,
+      "sequence": []
+    }
+  ]
+}

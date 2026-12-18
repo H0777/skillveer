@@ -1,0 +1,51 @@
+{
+  "document": "skillveer.compatibility-plan",
+  "revision": 1,
+  "target_release": "0.2.0",
+  "portable_core": {
+    "source_entry": "engine/skillveer.py",
+    "kit_entry": "skillveer.pyz",
+    "python_minimum": "3.9",
+    "third_party_runtime_packages": [],
+    "os_targets": ["Linux", "macOS", "Windows"],
+    "agent_required": false,
+    "network_required": false,
+    "commands": ["doctor", "scan", "draft", "watch", "adapt"],
+    "accepted_policy_formats": [1, 2],
+    "draft_policy_format": 2,
+    "draft_approved": false
+  },
+  "optional_integrations": {
+    "agent_skill": {
+      "directory": "skills/skillveer",
+      "marker": "SKILL.md",
+      "instructions_only": true,
+      "requires_for_agent_use": ["host_acceptance", "matching_owner_verified_engine", "permission_to_run", "owner_defined_scope"]
+    },
+    "normalized_events": {
+      "command": "watch",
+      "requires": ["owner_approved_agreement", "trusted_event_producer"],
+      "encoding": "UTF-8",
+      "format": "JSON Lines",
+      "events": ["load", "request", "result", "end"],
+      "run_identity": ["run"],
+      "call_identity": ["run", "call"],
+      "path_kind": "resolved_project_relative",
+      "path_separator": "/",
+      "contract": "skills/skillveer/references/events.md"
+    },
+    "sanitized_observations": {
+      "command": "adapt",
+      "requires": ["owner_approved_agreement", "trusted_sanitizing_producer"],
+      "offline_formats": ["claude", "gemini"],
+      "raw_transcripts_accepted": false,
+      "contract": "skills/skillveer/references/hooks.md"
+    }
+  },
+  "boundaries": {
+    "installs_hooks": false,
+    "executes_inspected_code": false,
+    "blocks_tool_calls": false,
+    "grants_permissions": false
+  }
+}
