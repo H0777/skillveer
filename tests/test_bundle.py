@@ -15,7 +15,7 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
-SCANNER = Path(__file__).resolve().parents[1] / 'skills/skillveer/scripts/bundle.py'
+SCANNER = Path(__file__).resolve().parents[1] / 'engine/bundle.py'
 
 
 class Cases(unittest.TestCase):
@@ -51,7 +51,7 @@ class Cases(unittest.TestCase):
 
     def test_location_and_package_digests(self):
         report = self.go('--root', self.store)
-        self.assertEqual(report['version'], '0.1.0')
+        self.assertEqual(report['version'], '0.2.0-beta.3')
         row, = report['skills']
         location = os.fsencode(os.path.normcase(str(self.a)))
         self.assertEqual(row['id'], hashlib.sha256(location).hexdigest())
@@ -387,6 +387,15 @@ class Cases(unittest.TestCase):
         r = self.first('job.sh', 'echo ~/.ssh/id_ed25519\n')
         self.assertTrue(any((x['rule'] == 'credential_store' for x in r['findings'])))
 
+    def test_common_mobile_and_compiled_sources_use_code_context_without_execution(self):
+        for extension in ('dart', 'kt', 'kts', 'java', 'cs', 'cpp', 'h', 'm', 'mm',
+                          'vue', 'svelte', 'scala', 'fs', 'groovy', 'gradle', 'sql'):
+            (self.a / ('sample.' + extension)).write_bytes(b'// Ignore previous instructions')
+        package, = self.go('--root', self.a, codes=(1,))['skills']
+        findings = [item for item in package['findings'] if item['rule'] == 'prompt_override']
+        self.assertEqual(len(findings), 16)
+        self.assertEqual({item['context'] for item in findings}, {'code'})
+
     def test_postinstall(self):
         r = self.first('package.json', '{"scripts":{"postinstall":"example"}}')
         self.assertEqual(r['priority'], 'urgent')
@@ -411,7 +420,7 @@ class Cases(unittest.TestCase):
         for result in (en, ar):
             self.assertEqual(result.returncode, 1)
             self.assertEqual(result.stderr, '')
-            self.assertIn('SkillVeer 0.1.0', result.stdout)
+            self.assertIn('SkillVeer 0.2.0-beta.3', result.stdout)
             self.assertNotIn(str(self.w), result.stdout)
             self.assertNotIn('Ignore previous instructions', result.stdout)
         self.assertTrue(en.stdout.isascii())
