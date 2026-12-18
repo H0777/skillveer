@@ -1,0 +1,26 @@
+<svg viewBox="0 0 1440 416" width="1440" height="416" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">SkillVeer: security review for agent skills</title>
+  <desc id="desc">A request to read a file follows the agreed route. A request to write branches off it and triggers an alert.</desc>
+  <rect width="1440" height="416" fill="#102729"/>
+  <g stroke="#294447" stroke-width="1">
+    <path d="M688 0V416 M792 0V416 M896 0V416 M1000 0V416 M1104 0V416 M1208 0V416 M1312 0V416 M1416 0V416"/>
+    <path d="M688 52H1440 M688 104H1440 M688 156H1440 M688 208H1440 M688 260H1440 M688 312H1440 M688 364H1440"/>
+  </g>
+  <g font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">
+    <text x="68" y="201" font-weight="600" font-size="132" letter-spacing="-7" fill="#F6F3E8">SkillVeer</text>
+    <text x="76" y="278" font-size="40" fill="#C1D3CD">Agent skill security reviews</text>
+  </g>
+  <path d="M688 260H1440" stroke="#8AB4AD" stroke-width="4" stroke-dasharray="14 12"/>
+  <path d="M688 260H1000" stroke="#89DEC3" stroke-width="8"/>
+  <path d="M1000 260C1104 260 1104 126 1208 126H1312" stroke="#FF9970" stroke-width="8"/>
+  <g fill="#102729" stroke="#89DEC3" stroke-width="7">
+    <circle cx="792" cy="260" r="15"/><circle cx="1000" cy="260" r="15"/>
+  </g>
+  <path d="M1312 97L1341 126L1312 155L1283 126Z" fill="#FF9970"/>
+  <path d="M1312 114V129M1312 134V139" stroke="#102729" stroke-width="6"/>
+  <g font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="30">
+    <text x="792" y="321" text-anchor="middle" fill="#B9D8D0">load</text>
+    <text x="1000" y="321" text-anchor="middle" fill="#B9D8D0">read_file</text>
+    <text x="1352" y="83" text-anchor="end" fill="#FFAD8B">write_file</text>
+  </g>
+</svg>

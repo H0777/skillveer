@@ -1,0 +1,6 @@
+{"event":"load","run":"sample","location":"1111111111111111111111111111111111111111111111111111111111111111","sha256":"2222222222222222222222222222222222222222222222222222222222222222"}
+{"event":"request","run":"sample","call":"a","tool":"read_file","path":"src/main.py"}
+{"event":"result","run":"sample","call":"a","outcome":"ok","complete":true}
+{"event":"request","run":"sample","call":"b","tool":"write_file","path":"src/main.py"}
+{"event":"result","run":"sample","call":"b","outcome":"ok"}
+{"event":"end","run":"sample"}
