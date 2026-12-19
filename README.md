@@ -1,6 +1,6 @@
 [![SkillVeer — review agent skills across harnesses](docs/assets/banner.png)](https://h0777.github.io/skillveer/)
 
-**[Try the demo](https://h0777.github.io/skillveer/#demo)** · [Download the kit](https://github.com/H0777/skillveer/releases/download/v0.4.0/SkillVeer-0.4.0-kit.zip) · [Harness compatibility](docs/compatibility.md) · [العربية](README.ar.md)
+**[Try Skill Passport in your browser](https://h0777.github.io/skillveer/passport/)** · [Download the kit](https://github.com/H0777/skillveer/releases/download/v0.4.0/SkillVeer-0.4.0-kit.zip) · [Harness compatibility](docs/compatibility.md) · [العربية](README.ar.md)
 
 [![Verify](https://github.com/H0777/skillveer/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/H0777/skillveer/actions/workflows/verify.yml)
 [![Release 0.4.0](https://img.shields.io/badge/release-v0.4.0-087761)](https://github.com/H0777/skillveer/releases/tag/v0.4.0)
@@ -34,6 +34,8 @@ py -3 -m pip install --user --no-deps "https://github.com/H0777/skillveer/releas
 Run `skillveer demo` for a disposable example or `py -3 -m skillveer demo` if Scripts is outside PATH. See [installation options for Linux, macOS and Windows](docs/install.md).
 
 ## Skill Passport
+
+**Can a successful write violate your policy?** [Compare the scan and the sample trace](https://h0777.github.io/skillveer/passport/). Switch from **Scan only** to **Scan + events** to see how the same skill fingerprint can lead to a different review decision. [Tell us which alert would help in your harness](https://github.com/H0777/skillveer/discussions/2).
 
 Run `skillveer passport --root "C:\Skills\review"` to see the fingerprint, tool hints, network indicators, review priority and next steps. Supply a trusted previous scan with `--compare`, or an approved `--policy` with normalized `--events` for version-bound permissions and observed violations. [Read the passport guide](docs/live.md).
 

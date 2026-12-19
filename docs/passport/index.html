@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Skill Passport demo · Review an AI agent skill with SkillVeer</title>
+  <meta name="description" content="Compare a SKILL.md scan with the same skill’s tool requests. Discover a successful write under a read-only policy. No installation or upload.">
+  <meta name="theme-color" content="#081f1f">
+  <link rel="canonical" href="https://h0777.github.io/skillveer/passport/">
+  <link rel="alternate" hreflang="en" href="https://h0777.github.io/skillveer/passport/">
+  <link rel="alternate" hreflang="ar" href="https://h0777.github.io/skillveer/ar/passport/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SkillVeer">
+  <meta property="og:url" content="https://h0777.github.io/skillveer/passport/">
+  <meta property="og:title" content="Skill Passport demo · Review an AI agent skill with SkillVeer">
+  <meta property="og:description" content="Compare a SKILL.md scan with the same skill’s tool requests. Discover a successful write under a read-only policy. No installation or upload.">
+  <meta property="og:image" content="https://h0777.github.io/skillveer/assets/passport-en.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="SkillVeer flags a write that succeeded during a read-only review.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Skill Passport demo · Review an AI agent skill with SkillVeer">
+  <meta name="twitter:description" content="Compare a SKILL.md scan with the same skill’s tool requests. Discover a successful write under a read-only policy. No installation or upload.">
+  <meta name="twitter:image" content="https://h0777.github.io/skillveer/assets/passport-en.png">
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/passport.css">
+  <script defer src="../assets/passport.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to demo</a>
+<div class="dark">
+  <header class="wrap">
+    <a class="brand" dir="ltr" href="../"><img src="../assets/mark.svg" width="42" height="42" alt="">SkillVeer</a>
+    <a class="language" hreflang="ar" lang="ar" href="../ar/passport/">العربية</a>
+    <a class="button ghost" href="https://github.com/H0777/skillveer" aria-label="Star SkillVeer on GitHub"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="m12 2 3.1 6.5 7 1-5 5 1.2 7-6.3-3.3-6.3 3.3 1.2-7-5-5 7-1Z"/></svg>Star on GitHub</a>
+  </header>
+</div>
+<main id="main">
+  <section class="dark">
+    <div class="wrap preview">
+      <div class="pitch">
+        <div class="edition"><bdi>v0.4.0</bdi> &nbsp; / &nbsp; Interactive example</div>
+        <h1>Read only.<br><em>So why did it write?</em></h1>
+        <p>The skill asks to review source files. Compare its instructions with what the agent actually requested in this sample run.</p>
+        <div class="switch" role="group" aria-label="Choose evidence" hidden>
+          <button type="button" data-mode="scan" aria-pressed="false">Scan only</button>
+          <button type="button" data-mode="trace" aria-pressed="true">Scan + events</button>
+        </div>
+        <small>Fixed sample · No installation or file uploads</small>
+      </div>
+      <article class="pass" aria-live="polite" aria-atomic="true" data-view="trace">
+        <div class="pass-head">
+          <img src="../assets/mark.svg" width="42" height="42" alt="">
+          <h2>Skill Passport</h2>
+          <bdi class="sample">DEMO</bdi>
+        </div>
+        <div class="id-line" dir="ltr"><span>SKILL.md</span><span>SHA-256 &nbsp;60a75a757bf7…</span></div>
+        <div data-panel="trace" data-risk="urgent">
+          <div class="record"><span>Approved scope</span><bdi>read_file &nbsp; src/</bdi></div>
+          <div class="record"><span>Request</span><bdi>write_file src/sample.py</bdi></div>
+          <div class="record"><span>Host result</span><strong>Write succeeded</strong></div>
+          <div class="finding">
+            <bdi>ALERT &nbsp; / &nbsp; read_only</bdi>
+            <p>The host reported success. The policy allowed reads only. Review the change.</p>
+          </div>
+        </div>
+        <div data-panel="scan" hidden>
+          <div class="record"><span>Files scanned</span><bdi>1 &nbsp; SKILL.md</bdi></div>
+          <div class="record"><span>Policy</span><strong>Not supplied</strong></div>
+          <div class="record"><span>Tool requests</span><strong>Unknown</strong></div>
+          <div class="finding">
+            <bdi>SCAN &nbsp; / &nbsp; no_match</bdi>
+            <p>No scan rule matched. A file alone cannot tell you what the agent did. Add the sample events.</p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section class="wrap evidence">
+    <div>
+      <h2>Try the same case locally</h2>
+      <p>After installing SkillVeer, run this example in a trusted folder. The CLI creates a temporary skill and simulates two requests. The read matches. The write triggers an alert.</p>
+      <code dir="ltr">skillveer demo</code>
+      <a href="../#install">Get the one-command installer</a> · <a href="https://github.com/H0777/skillveer/blob/v0.4.0/engine/sv_passport.py">Inspect the example</a>
+    </div>
+    <div>
+      <h2>What can hooks verify?</h2>
+      <p>Claude Code, Gemini CLI and Codex can send live project alerts. Each host decides which calls run. To link a request to a skill, the passport needs a trusted trace and an approved policy for that version.</p>
+      <a href="https://github.com/H0777/skillveer/blob/v0.4.0/docs/live.md">Set up live alerts</a> · <a href="../#harnesses">Check other harnesses</a>
+    </div>
+  </section>
+  <section class="dark">
+    <div class="wrap support">
+      <div><h2>Was the example useful?</h2>
+        <div class="send">
+          <a href="https://github.com/H0777/skillveer/discussions/2">Share feedback</a>
+          <a target="_blank" rel="noopener noreferrer" href="https://x.com/intent/tweet?text=A%20SKILL.md%20scan%20found%20nothing.%20The%20agent%20still%20wrote%20a%20file%20during%20a%20read-only%20task.%20Compare%20the%20two%20reports%20in%20the%20SkillVeer%20demo.&amp;url=https%3A%2F%2Fh0777.github.io%2Fskillveer%2Fpassport%2F">Share on X</a>
+          <a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fh0777.github.io%2Fskillveer%2Fpassport%2F">Share on LinkedIn</a>
+        </div>
+      </div>
+      <a class="button primary" href="https://github.com/H0777/skillveer">☆ Star SkillVeer on GitHub</a>
+    </div>
+  </section>
+</main>
+</body>
+</html>

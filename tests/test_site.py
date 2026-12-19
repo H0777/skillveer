@@ -32,7 +32,8 @@ class Page(HTMLParser):
 class Site(unittest.TestCase):
     def test_published_paths_and_language_links(self):
         sitemap = ElementTree.parse(SITE / 'sitemap.xml')
-        self.assertEqual({loc.text for loc in sitemap.findall('.//{*}loc')}, set(PAGES.values()))
+        self.assertEqual({loc.text for loc in sitemap.findall('.//{*}loc')},
+                         set(PAGES.values()) | {url + 'passport/' for url in PAGES.values()})
         for lang, url in PAGES.items():
             with self.subTest(lang=lang):
                 page = Page(SITE / url[len(BASE):] / 'index.html')
@@ -127,6 +128,38 @@ class Site(unittest.TestCase):
                 for url in PAGES.values():
                     page = Page(SITE / url[len(BASE):] / 'index.html')
                     self.assertIn(key, [a.get('data-case') for tag, a in page.tags if tag == 'button'])
+
+    def test_passport_pages_match_the_distributed_demo(self):
+        raw = subprocess.check_output([sys.executable, '-ISB', 'engine/skillveer.py', 'demo', '--json'],
+                                      cwd=ROOT, timeout=15)
+        result = json.loads(raw)
+        self.assertEqual(result['violations'], {'read_only': 1})
+        self.assertEqual(result['violation_outcomes'], {'ok': 1})
+        self.assertEqual(result['observations'], {'alerts': 1, 'matches': 1, 'gaps': 0})
+        for lang, home in PAGES.items():
+            url = home + 'passport/'
+            with self.subTest(lang=lang):
+                page = Page(SITE / url[len(BASE):] / 'index.html')
+                self.assertIn('href="passport/"', Page(SITE / home[len(BASE):] / 'index.html').source)
+                self.assertIn(result['identity']['package_sha256'][:12], page.source)
+                for token in (result['risk'], result['version'], 'read_only', 'write_file', 'src/sample.py'):
+                    self.assertIn(token, page.source)
+                links = [a for tag, a in page.tags if tag == 'link']
+                self.assertIn({'rel': 'canonical', 'href': url}, links)
+                self.assertEqual({a['hreflang']: a['href'] for a in links if a['rel'] == 'alternate'},
+                                 {k: v + 'passport/' for k, v in PAGES.items()})
+                metadata = {a.get('property'): a.get('content') for tag, a in page.tags if tag == 'meta'}
+                self.assertEqual(metadata['og:url'], url)
+                image = metadata['og:image']
+                self.assertTrue(image.startswith(BASE + 'assets/'))
+                self.assertEqual(struct.unpack('>II', (SITE / image[len(BASE):]).read_bytes()[16:24]),
+                                 (1280, 640))
+                for tag, attrs in page.tags:
+                    if tag in ('img', 'script') or attrs.get('rel') == 'stylesheet':
+                        local = urljoin(url, attrs.get('src') or attrs['href'])
+                        self.assertTrue(local.startswith(BASE) and (SITE / local[len(BASE):]).is_file())
+                    if tag == 'a' and 'noreferrer' in attrs.get('rel', ''):
+                        self.assertEqual(parse_qs(urlsplit(attrs['href']).query)['url'], [url])
 
     def test_media_and_local_fonts(self):
         assets = SITE / 'assets'

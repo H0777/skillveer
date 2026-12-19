@@ -2,44 +2,50 @@
 
 [Harness compatibility](https://h0777.github.io/skillveer/#harnesses) · [Interactive demo](https://h0777.github.io/skillveer/#demo) · [تجربة بالعربية](https://h0777.github.io/skillveer/ar/#demo) · [Source](https://github.com/H0777/skillveer) · [Release kit](https://github.com/H0777/skillveer/releases/tag/v0.4.0)
 
-[![SkillVeer social card](../assets/social.png)](https://h0777.github.io/skillveer/assets/social.png)
+## SkillVeer v0.4.0 · Launch kit
+
+**[Compare the two reports](https://h0777.github.io/skillveer/passport/)** · **[قارن التقريرين بالعربية](https://h0777.github.io/skillveer/ar/passport/)** · [Windows notes](https://github.com/H0777/skillveer/releases/tag/v0.4.0) · [Live setup](../live.md)
+
+[![Skill Passport in the browser showing a successful write during a read-only task](../assets/passport-en.png)](https://h0777.github.io/skillveer/passport/)
+
+[English image](https://h0777.github.io/skillveer/assets/passport-en.png) · [صورة المشاركة العربية](https://h0777.github.io/skillveer/assets/passport-ar.png) · [General project card](../assets/social.png)
+
+Both images show the fixed example from `skillveer demo`. Use the caption “SkillVeer 0.4.0 · simulated read-only review” or «جواز المهارة في SkillVeer 0.4.0 · مراجعة تجريبية للقراءة فقط». The screenshots contain synthetic events. They do not show a live agent session.
 
 ## What it does · نبذة عن المشروع
 
-SkillVeer is an open-source Python CLI for reviewing skills across agent harnesses. Scan an unpacked skill without starting an agent. Compare tool requests against an approved policy in real time from any harness that supplies trusted, normalized events.
+SkillVeer is an open-source Python CLI for reviewing agent skills locally. A Skill Passport combines the package fingerprint, scan findings and any approved policy and trusted events you supply. Enable optional project alerts for Claude Code, Gemini CLI or Codex. Other harnesses can stream or replay normalized events.
 
-يفحص SkillVeer مهارات الوكلاء محليًا عبر بيئات التشغيل المختلفة. افحص حزمة المهارة قبل استخدامها دون تشغيل الوكيل، وقارن طلبات الأدوات باتفاقك لحظيًا مع أي بيئة ترسل أحداثًا موثوقة بالصيغة الموحّدة.
+يفحص SkillVeer مهارات الوكلاء محليًا. يجمع جواز المهارة بين بصمة الملفات ونتائج الفحص وما توفّره من اتفاق معتمد وأحداث موثوقة. تتوفر تنبيهات اختيارية للمشروع في Claude Code وGemini CLI وCodex. ويمكن للبيئات الأخرى إرسال الأحداث بالصيغة الموحّدة مباشرة أو من سجل سابق.
 
-[Windows installation results](../install.md) cover Claude Code, Cursor, Gemini CLI, GitHub Copilot, Codex, OpenCode, Cline and Grok. Live capture depends on the harness. [Try the standalone example](../../examples/host.py) or review the [integration options](../compatibility.md).
+[Windows installation results](../install.md) cover eight destinations for skill files. See [compatibility](../compatibility.md) for differences in event capture. Hooks issue warnings. They cannot attribute a request to a skill or prevent execution.
 
-- [SVG mark](../assets/mark.svg) · [README banner](../assets/banner.png) · [Social image, 1280 × 640](../assets/social.png)
-- [15-second Windows replay](../assets/codex.gif) · [Text description and verification steps](../codex.md)
-- The animation reconstructs a Windows 11 test of Codex CLI 0.163.0 with identifiers removed. The interactive browser demo illustrates a separate read-only policy using fixed inputs.
-- Codex hooks alert on all shell requests, including reads. They do not block requests, prove success or identify the skill that caused an action. Keep private logs out of examples.
+- [SVG mark](../assets/mark.svg) · [README banner](../assets/banner.png)
+- [15-second Windows replay](../assets/codex.gif) · [Verification steps](../codex.md). This separate reconstruction shows the Codex CLI 0.163.0 test with identifiers removed.
 
 ## X
 
-> A read-only review turns into a patch request. What would you want to know before it runs? SkillVeer scans skills locally and checks tool events across agent harnesses. Try three sample requests without installing anything. https://h0777.github.io/skillveer/#demo
+> The scan found no issue. The agent still wrote a file during a read-only review in this example. Compare the scan and the tool events in SkillVeer 0.4.0. No uploads or installation. https://h0777.github.io/skillveer/passport/
 
-> طلبت من وكيل البرمجة مراجعة الكود فقط، ثم طلب تعديل ملف. متى تحب تعرف؟ يفحص SkillVeer المهارات محليًا ويراقب الطلبات من أي بيئة ترسل أحداثًا موثوقة. جرّب ثلاثة طلبات بالعربية دون تثبيت. https://h0777.github.io/skillveer/ar/#demo
+> طلبت من الوكيل مراجعة الملفات فقط. كيف نجح في تعديل ملف؟ بدّل بين الفحص والسجل في جواز المهارة من SkillVeer 0.4.0. مثال تجريبي بالعربية دون تثبيت أو رفع ملفات. https://h0777.github.io/skillveer/ar/passport/
 
 ## LinkedIn
 
-> A patch can succeed and still break a read-only agreement. SkillVeer checks both across agent harnesses that supply trusted request and result events.
+> The file says “Only review source files.” The host reports that a write succeeded. What would you check next?
 >
-> Try the same file twice in the demo. A read matches the policy. A write triggers an alert. Then move the read to a file outside the allowed directory and see why the result changes.
+> We built this case into SkillVeer 0.4.0. Open the example and switch from Scan only to Scan + events. The package fingerprint stays the same. The extra evidence reveals a write that violated the agreement.
 >
-> The Windows replay shows a separate workflow. After a one-time hook review, Codex reports project requests directly. Permissions stay with the host. Which signal would help you review a real change?
+> The local Python CLI also supports optional project alerts for Claude Code, Gemini CLI and Codex. The host still decides whether the request runs.
 >
-> https://h0777.github.io/skillveer/#demo
+> Try it and let us know what your harness can report before a tool runs. https://h0777.github.io/skillveer/passport/
 
-> قد ينجح تعديل الملف رغم أن المهمة التي طلبتها كانت القراءة فقط. لهذا يفصل SkillVeer بين سؤالين. هل الطلب ضمن الاتفاق؟ وماذا حدث عند التنفيذ؟
+> التعليمات تطلب مراجعة ملفات المصدر فقط، لكن سجل التشغيل يقول إن تعديل الملف نجح. ماذا ستراجع أولًا؟
 >
-> جرّب قراءة ملف ثم تعديله في العرض التفاعلي. غيّر الطلب إلى قراءة ملف خارج المجلد المسموح وشاهد كيف يتغير سبب التنبيه. يمكن ربط أي بيئة ترسل أحداثًا موثوقة، ومن أمثلة الربط المباشر تنبيهات Codex بعد إعداد المشروع. يبقى قرار السماح بالتنفيذ لدى البرنامج المضيف.
+> جرّب الحالة في SkillVeer 0.4.0. اختر «الفحص فقط» ثم «الفحص مع السجل». ستبقى بصمة المهارة نفسها، وسترى أي طلب خالف الاتفاق.
 >
-> ما التنبيه الذي سيساعدك فعلًا أثناء مراجعة الكود؟
+> يمكنك أيضًا تفعيل تنبيهات المشروع في Claude Code وGemini CLI وCodex. يبقى قرار التنفيذ لدى الوكيل.
 >
-> https://h0777.github.io/skillveer/ar/#demo
+> ما التنبيه الذي تحتاج إليه قبل تشغيل الأداة؟ https://h0777.github.io/skillveer/ar/passport/
 
 ## Developer communities
 

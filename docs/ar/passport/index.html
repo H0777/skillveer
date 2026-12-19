@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>جرّب جواز أمان المهارة من SkillVeer</title>
+  <meta name="description" content="قارن فحص ملف SKILL.md بسجل طلبات الأدوات للمهارة نفسها. اكتشف كيف نجحت كتابة ملف رغم السماح بالقراءة فقط. جرّب المثال دون تثبيت أو رفع ملفات.">
+  <meta name="theme-color" content="#081f1f">
+  <link rel="canonical" href="https://h0777.github.io/skillveer/ar/passport/">
+  <link rel="alternate" hreflang="en" href="https://h0777.github.io/skillveer/passport/">
+  <link rel="alternate" hreflang="ar" href="https://h0777.github.io/skillveer/ar/passport/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SkillVeer">
+  <meta property="og:url" content="https://h0777.github.io/skillveer/ar/passport/">
+  <meta property="og:title" content="جرّب جواز أمان المهارة من SkillVeer">
+  <meta property="og:description" content="قارن فحص ملف SKILL.md بسجل طلبات الأدوات للمهارة نفسها. اكتشف كيف نجحت كتابة ملف رغم السماح بالقراءة فقط. جرّب المثال دون تثبيت أو رفع ملفات.">
+  <meta property="og:image" content="https://h0777.github.io/skillveer/assets/passport-ar.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="جواز المهارة يرصد نجاح الكتابة أثناء مراجعة للقراءة فقط.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="جرّب جواز أمان المهارة من SkillVeer">
+  <meta name="twitter:description" content="قارن فحص ملف SKILL.md بسجل طلبات الأدوات للمهارة نفسها. اكتشف كيف نجحت كتابة ملف رغم السماح بالقراءة فقط. جرّب المثال دون تثبيت أو رفع ملفات.">
+  <meta name="twitter:image" content="https://h0777.github.io/skillveer/assets/passport-ar.png">
+  <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/passport.css">
+  <script defer src="../../assets/passport.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">انتقل إلى التجربة</a>
+<div class="dark">
+  <header class="wrap">
+    <a class="brand" dir="ltr" href="../"><img src="../../assets/mark.svg" width="42" height="42" alt="">SkillVeer</a>
+    <a class="language" hreflang="en" lang="en" href="../../passport/">English</a>
+    <a class="button ghost" href="https://github.com/H0777/skillveer" aria-label="ضع نجمة لمشروع SkillVeer على GitHub"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="m12 2 3.1 6.5 7 1-5 5 1.2 7-6.3-3.3-6.3 3.3 1.2-7-5-5 7-1Z"/></svg>ضع نجمة على GitHub</a>
+  </header>
+</div>
+<main id="main">
+  <section class="dark">
+    <div class="wrap preview">
+      <div class="pitch">
+        <div class="edition"><bdi>v0.4.0</bdi> &nbsp; / &nbsp; مثال تفاعلي</div>
+        <h1>للقراءة فقط.<br><em>فكيف عدّل الملف؟</em></h1>
+        <p>تطلب المهارة مراجعة ملفات المصدر. قارن تعليماتها بما طلبه الوكيل أثناء التشغيل في هذا المثال التجريبي.</p>
+        <div class="switch" role="group" aria-label="اختر الأدلة" hidden>
+          <button type="button" data-mode="scan" aria-pressed="false">الفحص فقط</button>
+          <button type="button" data-mode="trace" aria-pressed="true">الفحص مع السجل</button>
+        </div>
+        <small>مثال ثابت · دون تثبيت أو رفع ملفات</small>
+      </div>
+      <article class="pass" aria-live="polite" aria-atomic="true" data-view="trace">
+        <div class="pass-head">
+          <img src="../../assets/mark.svg" width="42" height="42" alt="">
+          <h2>جواز أمان المهارة</h2>
+          <bdi class="sample">DEMO</bdi>
+        </div>
+        <div class="id-line" dir="ltr"><span>SKILL.md</span><span>SHA-256 &nbsp;60a75a757bf7…</span></div>
+        <div data-panel="trace" data-risk="urgent">
+          <div class="record"><span>نطاق الاتفاق</span><bdi>read_file &nbsp; src/</bdi></div>
+          <div class="record"><span>الطلب</span><bdi>write_file src/sample.py</bdi></div>
+          <div class="record"><span>نتيجة التنفيذ</span><strong>نجحت الكتابة</strong></div>
+          <div class="finding">
+            <bdi>ALERT &nbsp; / &nbsp; read_only</bdi>
+            <p>أبلغت البيئة عن نجاح التعديل. الاتفاق يسمح بالقراءة فقط. راجع التغيير.</p>
+          </div>
+        </div>
+        <div data-panel="scan" hidden>
+          <div class="record"><span>الملفات المفحوصة</span><bdi>1 &nbsp; SKILL.md</bdi></div>
+          <div class="record"><span>الاتفاق</span><strong>غير مرفق</strong></div>
+          <div class="record"><span>طلبات الأدوات</span><strong>غير معروفة</strong></div>
+          <div class="finding">
+            <bdi>SCAN &nbsp; / &nbsp; no_match</bdi>
+            <p>لم تتطابق أي قاعدة فحص. لا يكشف الملف وحده ما فعله الوكيل. أضف سجل المثال.</p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section class="wrap evidence">
+    <div>
+      <h2>جرّب الحالة نفسها محليًا</h2>
+      <p>بعد تثبيت SkillVeer شغّل هذا المثال من مجلد موثوق. ينشئ البرنامج مهارة مؤقتة ويحاكي طلبين. تتوافق القراءة مع الاتفاق وتُطلق الكتابة تنبيهًا.</p>
+      <code dir="ltr">py -3 -m skillveer demo --lang ar</code>
+      <a href="../#install">ثبّت المحرّك بأمر واحد</a> · <a href="https://github.com/H0777/skillveer/blob/v0.4.0/engine/sv_passport.py">راجع شيفرة المثال</a>
+    </div>
+    <div>
+      <h2>ماذا تثبت التنبيهات الحية؟</h2>
+      <p>تدعم Claude Code وGemini CLI وCodex تنبيهات المشروع الحية. يظل قرار التنفيذ لدى الوكيل. يحتاج الجواز لربط الطلب بمهارة محددة إلى سجل موثوق واتفاق معتمد لنسختها.</p>
+      <a href="https://github.com/H0777/skillveer/blob/v0.4.0/docs/live.md">فعّل التنبيهات الحية</a> · <a href="../#harnesses">تحقّق من البيئات الأخرى</a>
+    </div>
+  </section>
+  <section class="dark">
+    <div class="wrap support">
+      <div><h2>هل أفادك المثال؟</h2>
+        <div class="send">
+          <a href="https://github.com/H0777/skillveer/discussions/2">شارك رأيك</a>
+          <a target="_blank" rel="noopener noreferrer" href="https://x.com/intent/tweet?text=%D9%81%D8%AD%D8%B5%20%D8%A7%D9%84%D9%85%D9%87%D8%A7%D8%B1%D8%A9%20%D9%84%D9%85%20%D9%8A%D8%B1%D8%B5%D8%AF%20%D9%85%D8%B4%D9%83%D9%84%D8%A9.%20%D9%85%D8%B9%20%D8%B0%D9%84%D9%83%20%D9%86%D8%AC%D8%AD%20%D8%A7%D9%84%D9%88%D9%83%D9%8A%D9%84%20%D9%81%D9%8A%20%D8%AA%D8%B9%D8%AF%D9%8A%D9%84%20%D9%85%D9%84%D9%81%20%D8%B1%D8%BA%D9%85%20%D8%A3%D9%86%20%D8%A7%D9%84%D8%A7%D8%AA%D9%81%D8%A7%D9%82%20%D9%8A%D8%B3%D9%85%D8%AD%20%D8%A8%D8%A7%D9%84%D9%82%D8%B1%D8%A7%D8%A1%D8%A9%20%D9%81%D9%82%D8%B7.%20%D9%82%D8%A7%D8%B1%D9%86%20%D8%A7%D9%84%D8%AA%D9%82%D8%B1%D9%8A%D8%B1%D9%8A%D9%86%20%D9%81%D9%8A%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20SkillVeer.&amp;url=https%3A%2F%2Fh0777.github.io%2Fskillveer%2Far%2Fpassport%2F">شارك على X</a>
+          <a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fh0777.github.io%2Fskillveer%2Far%2Fpassport%2F">شارك على LinkedIn</a>
+        </div>
+      </div>
+      <a class="button primary" href="https://github.com/H0777/skillveer">☆ ضع نجمة للمشروع على GitHub</a>
+    </div>
+  </section>
+</main>
+</body>
+</html>

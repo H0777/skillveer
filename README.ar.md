@@ -1,6 +1,6 @@
 [![SkillVeer لفحص مهارات الوكلاء عبر بيئات التشغيل المختلفة](docs/assets/banner.png)](https://h0777.github.io/skillveer/ar/)
 
-**[جرّب العرض التفاعلي](https://h0777.github.io/skillveer/ar/#demo)** · [نزّل الحزمة](https://github.com/H0777/skillveer/releases/download/v0.4.0/SkillVeer-0.4.0-kit.zip) · [توافق بيئات التشغيل](docs/compatibility.md) · [English](README.md)
+**[جرّب جواز المهارة دون تثبيت](https://h0777.github.io/skillveer/ar/passport/)** · [نزّل الحزمة](https://github.com/H0777/skillveer/releases/download/v0.4.0/SkillVeer-0.4.0-kit.zip) · [توافق بيئات التشغيل](docs/compatibility.md) · [English](README.md)
 
 [![الاختبارات](https://github.com/H0777/skillveer/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/H0777/skillveer/actions/workflows/verify.yml)
 [![الإصدار 0.4.0](https://img.shields.io/badge/release-v0.4.0-087761)](https://github.com/H0777/skillveer/releases/tag/v0.4.0)
@@ -34,6 +34,8 @@ py -3 -m pip install --user --no-deps "https://github.com/H0777/skillveer/releas
 جرّب `skillveer demo --lang ar` أو `py -3 -m skillveer demo --lang ar` إذا لم يكن مجلّد الأوامر في PATH. [خيارات التثبيت للأنظمة الأخرى](docs/install.md).
 
 ## جواز أمان المهارة
+
+**هل يمكن أن تنجح الكتابة وتخالف الاتفاق؟** [قارن فحص الملف بسجل تشغيل تجريبي](https://h0777.github.io/skillveer/ar/passport/). اختر «الفحص فقط» ثم «الفحص مع السجل». ستلاحظ كيف تغيّر التقييم رغم بقاء بصمة المهارة نفسها. [أخبرنا بأي تنبيه تحتاج إليه في بيئتك](https://github.com/H0777/skillveer/discussions/2).
 
 شغّل `skillveer passport --root "C:\Skills\review" --lang ar` لعرض البصمة ومؤشرات الأدوات والاتصالات وأولوية المراجعة والتوصيات. أضف فحصًا سابقًا عبر `--compare` للمقارنة. لإظهار الصلاحيات والمخالفات، قدّم اتفاقًا معتمدًا عبر `--policy` وسجلًا موثوقًا عبر `--events`. [دليل الجواز والتغطية](docs/live.md).
 
