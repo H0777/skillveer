@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SkillVeer · فحص مهارات الوكلاء وتنبيهات Codex</title>
+  <meta name="description" content="افحص مهارات وكلاء الذكاء الاصطناعي محليًا دون تشغيل سكربتاتها، وتلقَّ تنبيهات مباشرة عند طلب تعديل الملفات أو تشغيل أوامر الطرفية داخل Codex.">
+  <meta name="theme-color" content="#081f1f">
+  <link rel="canonical" href="https://h0777.github.io/skillveer/ar/">
+  <link rel="alternate" hreflang="en" href="https://h0777.github.io/skillveer/">
+  <link rel="alternate" hreflang="ar" href="https://h0777.github.io/skillveer/ar/">
+  <link rel="alternate" hreflang="x-default" href="https://h0777.github.io/skillveer/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SkillVeer · فحص مهارات الوكلاء وتنبيهات Codex">
+  <meta property="og:description" content="افحص مهارات وكلاء الذكاء الاصطناعي محليًا دون تشغيل سكربتاتها، وتلقَّ تنبيهات مباشرة عند طلب تعديل الملفات أو تشغيل أوامر الطرفية داخل Codex.">
+  <meta property="og:url" content="https://h0777.github.io/skillveer/ar/">
+  <meta property="og:site_name" content="SkillVeer">
+  <meta property="og:image" content="https://h0777.github.io/skillveer/assets/social.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="تنبيه SkillVeer قبل تنفيذ تعديل على ملف">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SkillVeer · فحص مهارات الوكلاء وتنبيهات Codex">
+  <meta name="twitter:description" content="افحص مهارات وكلاء الذكاء الاصطناعي محليًا دون تشغيل سكربتاتها، وتلقَّ تنبيهات مباشرة عند طلب تعديل الملفات أو تشغيل أوامر الطرفية داخل Codex.">
+  <meta name="twitter:image" content="https://h0777.github.io/skillveer/assets/social.png">
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/site.js" defer></script>
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"SkillVeer",
+     "url":"https://h0777.github.io/skillveer/ar/","codeRepository":"https://github.com/H0777/skillveer","description":"افحص مهارات وكلاء الذكاء الاصطناعي محليًا دون تشغيل سكربتاتها، وتلقَّ تنبيهات مباشرة عند طلب تعديل الملفات أو تشغيل أوامر الطرفية داخل Codex.",
+     "programmingLanguage":"Python","runtimePlatform":"Python 3.9+","version":"0.3.0",
+     "license":"https://opensource.org/license/mit","inLanguage":"ar"}
+  </script>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="star" viewBox="0 0 24 24"><path d="m12 2 3.1 6.5 7 1-5 5 1.2 7-6.3-3.3-6.3 3.3 1.2-7-5-5 7-1Z"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></symbol>
+  <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></symbol>
+</svg>
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+<div class="dark">
+  <header class="wrap">
+    <a class="brand" dir="ltr" href="https://h0777.github.io/skillveer/ar/"><img src="../assets/mark.svg" alt="" width="42" height="42">SkillVeer</a>
+    <nav aria-label="القائمة الرئيسية"><a href="#demo">جرّب طلبًا</a><a href="#install">ابدأ الآن</a><a href="#faq">أسئلة شائعة</a></nav>
+    <a class="language" href="../" hreflang="en" lang="en"><svg class="icon" aria-hidden="true"><use href="#globe"/></svg>English</a>
+    <a class="button ghost" href="https://github.com/H0777/skillveer"><svg class="icon" aria-hidden="true"><use href="#star"/></svg>نجمة على GitHub</a>
+  </header>
+</div>
+<main id="main">
+  <div class="dark">
+    <div class="hero wrap">
+      <div class="intro">
+        <a class="version" href="https://github.com/H0777/skillveer/releases/tag/v0.3.0"><span dir="ltr">v0.3.0</span> تنبيهات مباشرة في Codex <svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <h1>اعرف ما يطلبه وكيلك <em>قبل التنفيذ.</em></h1>
+        <p>افحص المهارات على جهازك قبل استخدامها. تلقَّ تنبيهًا عندما يطلب Codex تعديل ملف أو تشغيل أمر في الطرفية. تبقى صلاحيات التنفيذ بيدك.</p>
+        <div class="actions">
+          <a class="button primary" href="https://github.com/H0777/skillveer/releases/download/v0.3.0/SkillVeer-0.3.0-kit.zip"><svg class="icon" aria-hidden="true"><use href="#down"/></svg>تحميل الحزمة</a>
+          <a class="link" href="#install">ابدأ الآن <svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+        <div class="facts" dir="ltr">Python 3.9+ <i></i> MIT <i></i> Windows · macOS · Linux</div>
+      </div>
+      <section id="demo" class="demo" data-state="alert" aria-label="جرّب طلبًا">
+        <div class="demo-heading"><h2>جرّب طلبًا</h2><span>أحداث تجريبية</span></div>
+        <div class="circuit" dir="ltr" aria-hidden="true">
+          <img src="../assets/route.svg" alt="" width="580" height="268">
+          <svg viewBox="0 0 580 268">
+            <g class="good">
+              <path class="flow" d="M296 119h20c50 0 41-61 98-61h64"/>
+              <circle class="node" cx="476" cy="58" r="21"/>
+              <path class="sign" d="m466 58 7 7 13-15"/><text x="476" y="104">MATCH</text>
+            </g>
+            <g class="warn">
+              <path class="flow" d="M296 137h20c50 0 41 61 98 61h64"/>
+              <rect class="node" x="458" y="180" width="36" height="36" rx="6" transform="rotate(45 476 198)"/>
+              <path class="sign" d="M476 189v10m0 7v.1"/><text x="476" y="245">ALERT</text>
+            </g>
+          </svg>
+        </div>
+        <div class="choices" role="group" aria-label="اختر طلبًا تجريبيًا">
+          <button type="button" data-case="read" aria-pressed="false">قراءة ملف</button>
+          <button type="button" data-case="write" aria-pressed="true">تعديل ملف</button>
+          <button type="button" data-case="env" aria-pressed="false">قراءة <bdi>.env</bdi></button>
+        </div>
+        <div class="response" aria-live="polite" aria-atomic="true">
+          <div class="log" dir="ltr"><code id="request">write_file src/main.py</code><strong id="reason">read_only</strong></div>
+          <p id="explain">يسمح الاتفاق بقراءة الملفات داخل <bdi>src/</bdi> فقط. يظهر تنبيه عند طلب الكتابة، ويبقى بإمكان المضيف تنفيذها.</p>
+        </div>
+      </section>
+    </div>
+</div>
+<section id="install" class="start">
+  <div class="wrap">
+    <div class="kicker">البدء السريع</div>
+    <h2>جرّبه على جهازك.</h2>
+    <p><a href="https://github.com/H0777/skillveer/releases/download/v0.3.0/SkillVeer-0.3.0-kit.zip">حمّل الحزمة</a> و<a href="https://github.com/H0777/skillveer/releases/tag/v0.3.0">تحقّق من الإصدار</a>، ثم فك الضغط خارج مشروعك. شغّل الأوامر من مجلد الحزمة باستخدام <bdi>Python 3.9</bdi> أو أحدث.</p>
+    <div class="guide">
+      <div class="tasks" role="group" aria-label="اختر المهمة">
+        <button data-task="replay" aria-pressed="true"><span>01</span>تجربة تنبيه<svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg></button>
+        <button data-task="scan" aria-pressed="false"><span>02</span>فحص مهارة<svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg></button>
+        <button data-task="codex" aria-pressed="false"><span>03</span>تفعيل تنبيهات Codex<svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg></button>
+      </div>
+      <div>
+        <div class="terminal">
+          <div class="bar" role="group" aria-label="نظام التشغيل" dir="ltr">
+            <button data-os="win" aria-pressed="true">Windows</button>
+            <button data-os="unix" aria-pressed="false">macOS / Linux</button>
+            <button class="copy" dir="rtl"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">نسخ</span></button>
+          </div>
+          <pre dir="ltr"><code id="cmd">py -3 -ISB skillveer.pyz watch --policy examples/review.json --events examples/drift.jsonl --lang ar</code></pre>
+        </div>
+        <div class="hint" aria-live="polite"><p id="instruction">سترى مطابقة واحدة وتنبيهًا واحدًا. يعني رمز الخروج 1 أن طلب الكتابة خالف الاتفاق. لا تلمس التجربة الملف المذكور في السجل.</p>
+          <a class="link" id="more" href="https://github.com/H0777/skillveer/blob/main/docs/start.md">اقرأ الدليل <svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+        <noscript><a href="https://github.com/H0777/skillveer/blob/main/docs/codex.md">تفعيل تنبيهات Codex</a> · <a href="https://github.com/H0777/skillveer/blob/main/skills/skillveer/references/review.md">فحص مهارة</a></noscript>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="faq" class="wrap questions">
+  <div><div class="kicker">طريقة العمل</div><h2>أسئلة شائعة</h2></div>
+  <div><details><summary>هل يمنع SkillVeer تعديل الملف؟</summary><p>لا. يصف التنبيه الطلب، ويقرر البرنامج المضيف السماح بالتنفيذ أو منعه. قد ينجح التعديل بعد ظهور التنبيه.</p></details>
+    <details><summary>ما الذي تفحصه التجربة؟</summary><p>توضح التجربة <a href="https://github.com/H0777/skillveer/blob/main/examples/review.json">اتفاقًا نموذجيًا</a> يسمح بقراءة الملفات داخل <code>src/</code>. يظهر تنبيه عند طلب الكتابة أو قراءة ملف <code>.env</code> من جذر المشروع. تستخدم المحاكاة أمثلة ثابتة ولا تصل إلى ملفاتك.</p></details>
+    <details><summary>كيف تختلف تنبيهات Codex؟</summary><p>بعد <a href="https://github.com/H0777/skillveer/blob/main/docs/codex.md">الإعداد ومراجعة الربط</a>، يستدعي Codex المحرّك تلقائيًا. تشمل التنبيهات طلبات التعديل وكل أوامر الطرفية حتى عند القراءة. لا تحدد هذه التنبيهات المهارة المسؤولة عن الطلب. أما أمر <code>watch</code> فيحتاج إلى أحداث يرسلها مصدر موثوق.</p></details>
+    <details><summary>هل تغادر بياناتي الجهاز؟</summary><p>يعمل محرّك Python محليًا دون حساب أو إرسال بيانات استخدام. يقرأ ملفات الفحص المحددة دون تشغيل سكربتاتها. يدير Codex بياناته بنفسه وقد يحتفظ بالتنبيهات. لا تضمن نتيجة الفحص سلامة الملفات.</p></details>
+    <details><summary>هل أحتاج إلى المهارة أم المحرّك؟</summary><p>تضم الحزمة كليهما. استخدم المحرّك للفحص وتنبيهات Codex. <a href="https://github.com/H0777/skillveer/tree/main/skills/skillveer">المهارة المنفصلة</a> تعليمات مراجعة للوكيل، ولا يبدأ الرصد بتثبيتها وحدها.</p></details></div>
+</section>
+<section class="cta">
+  <div class="wrap">
+    <div><h2>هل أفادك المشروع؟</h2><p>أضف نجمة على GitHub أو <a href="https://github.com/H0777/skillveer/blob/main/CONTRIBUTING.md">ساهم بمثال اختباري من بيانات مصطنعة</a>.</p></div>
+    <a class="button primary" href="https://github.com/H0777/skillveer"><svg class="icon" aria-hidden="true"><use href="#star"/></svg>نجمة على GitHub</a>
+  </div>
+</section>
+</main>
+<footer class="wrap">
+  <a class="brand" href="https://h0777.github.io/skillveer/ar/" dir="ltr"><img src="../assets/mark.svg" width="34" height="34" alt="">SkillVeer</a>
+  <a href="https://github.com/H0777/skillveer/blob/main/README.ar.md">التوثيق</a>
+  <a href="https://github.com/H0777/skillveer/blob/main/SECURITY.md">الأمان</a>
+  <a href="https://github.com/H0777/skillveer/blob/main/ROADMAP.md">خطة التطوير</a>
+  <a href="https://github.com/H0777/skillveer/blob/main/LICENSE">MIT</a>
+</footer>
+</body>
+</html>

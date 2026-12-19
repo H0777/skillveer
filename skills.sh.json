@@ -1,0 +1,12 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "groupings": [
+    {
+      "title": "Agent security",
+      "description": "Review SKILL.md packages locally. Live Codex alerts require the separate SkillVeer engine and project setup.",
+      "skills": [
+        "skillveer"
+      ]
+    }
+  ]
+}
