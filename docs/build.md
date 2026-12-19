@@ -1,6 +1,6 @@
-# SkillVeer 0.2.0 · Run, build and verify
+# SkillVeer 0.3.0 · Run, build and verify
 
-Use the source at tag `v0.2.0` for this release. It does not install an agent, register hooks or start a background service. Never package a local trace, policy, credential, environment or scanner report. Start with a reviewed, complete source tree and use a new output directory each time.
+Use the source at tag `v0.3.0` for this release. The build registers no hooks. Only an explicit [Codex setup command](codex.md) creates project configuration. Never package a local trace, policy, credential, environment or scanner report. Start with a reviewed, complete source tree and use a new output directory each time.
 
 ## First-use kit
 
@@ -15,7 +15,7 @@ The kit builder checks the instruction pins first. It creates a new folder, not 
 
 | Distribution | Run from a terminal | Requirement |
 | --- | --- | --- |
-| Source | `python3 -ISB engine/skillveer.py doctor` | Python 3.9+, standard library only. Keep the four scripts together. |
+| Source | `python3 -ISB engine/skillveer.py doctor` | Python 3.9+, standard library only. Keep the five scripts together. |
 | Starter kit | `python3 -ISB out/kit/skillveer.pyz doctor` | Python 3.9+. Includes instructions as a separate directory. |
 | Portable archive | `python3 -ISB out/portable/skillveer.pyz doctor` | Python 3.9+, no package installation. A `.pyz` is not a native executable. |
 | Native test build | `./out/native/skillveer doctor` | Matching OS and architecture; Python is bundled. On Windows use `out\native\skillveer.exe`. |
@@ -25,7 +25,7 @@ Use `py -3` instead of `python3` on Windows. Add `--lang ar` or `--lang es` to a
 
 ## Portable archive and offline verification
 
-Run these commands at the repository root. The archive contains only the CLI, its three helpers and the MIT license. Samples and documents remain in the source ZIP. `tools/smoke.py` uses disposable fixtures, checks all five commands and validates the expected alert as well as the matching case.
+Run these commands at the repository root. The archive contains only the CLI, its four helpers and the MIT license. Samples and documents remain in the source ZIP. `tools/smoke.py` uses disposable fixtures, checks all six commands and validates the expected alert as well as the matching case.
 
 ```sh
 python3 -ISB -X utf8 -m unittest discover -s tests -v
@@ -51,7 +51,7 @@ On Windows, create the environment with `py -3.14 -IB -m venv .venv`; replace `.
 
 ## Optional Linux container
 
-Use a Linux builder that supports `COPY --chmod` (Dockerfile syntax 1.2 or newer).[30] The recipe creates the examples directory separately, then sets the nine files inside the image to `0644` so user `65532:65532` can read them even when a private extraction creates `0600` files. Do not change permissions on your local source. The container job restricts its own disposable checkout before building and running both checks below. It does not change the runtime user.
+Use a Linux builder that supports `COPY --chmod` (Dockerfile syntax 1.2 or newer).[30] The recipe creates the examples directory separately, then sets the ten files inside the image to `0644` so user `65532:65532` can read them even when a private extraction creates `0600` files. Do not change permissions on your local source. The container job restricts its own disposable checkout before building and running both checks below. It does not change the runtime user.
 
 The recipe uses a digest-pinned base and an allowlist. Obtaining the base may require network access. No package installs are run. This example uses only synthetic inputs and no host mounts.
 

@@ -8,6 +8,12 @@ Review the engine independently of the six-file instruction package. Keep it out
 
 Check release provenance separately. `doctor --skill` compares the file names and bytes in one explicitly approved, stationary directory against the pins in the running engine. It neither executes those files nor proves that the engine itself, filesystem permissions, installer, publisher or host are trustworthy. A manager that edits metadata can break the match and include private local paths. Review such differences locally and do not publish them.
 
+## Optional Codex project integration
+
+Only `codex install --project ABS_DIR` creates a local project hooks file. Keep its absolute paths private. The app never grants hook trust. Inspect the commands in Codex and protect the external interpreter and engine against replacement. Work only on an owner-controlled, stationary tree. Directory checks cannot prevent every concurrent change. The installer refuses to overwrite an existing configuration. Removal requires an unchanged, single-link file matching the original command paths.
+
+[Codex callbacks](docs/codex.md) process native payloads in memory. They never execute command text, read the transcript, retain arguments or write a trace. Codex itself can retain returned warnings and short correlation tags. Hook coverage varies by tool. A missing response, a callback error or a successful shell invocation cannot establish skill attribution. Never use alerts as access control.
+
 ## Investigating an alert
 
 1. Check the skill version and coverage first. A `GAP` means the evidence is incomplete. If a package changed, compare it with the last reviewed copy before deciding whether to approve the new one.

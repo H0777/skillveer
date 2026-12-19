@@ -10,7 +10,7 @@ import sys
 import unicodedata
 from contextlib import nullcontext
 
-VERSION = '0.2.0'
+VERSION = '0.3.0'
 PROFILES = {'src': ['src'], 'flutter': ['lib', 'test'], 'web': ['src', 'app', 'pages'],
             'python': ['src', 'tests'], 'docs': ['docs']}
 
@@ -407,7 +407,25 @@ def main():
         lang = command.add_mutually_exclusive_group()
         lang.add_argument('--lang', choices=('en', 'ar', 'es'), default='en')
         lang.add_argument('--ar', action='store_const', dest='lang', const='ar')
+    codex = commands.add_parser('codex', allow_abbrev=False, help='project-level Codex alerts')
+    actions = codex.add_subparsers(dest='action', required=True)
+    for name in ('install', 'status', 'remove'):
+        cmd = actions.add_parser(name, allow_abbrev=False)
+        cmd.add_argument('--project', action=Once, required=True, help='absolute project directory')
+    actions.add_parser('config', help='print hook definitions for review')
+    handler = actions.add_parser('hook', allow_abbrev=False, help='Codex callback only')
+    handler.add_argument('--release', action=Once, required=True)
     args = parser.parse_args()
+    if args.command == 'codex':
+        try:
+            adapter = component('sv_codex')
+            doctor = component('sv_doctor') if args.action not in ('config', 'hook') else None
+        except (ImportError, OSError, SyntaxError):
+            if args.action == 'hook':
+                print(json.dumps(dict(systemMessage='SkillVeer GAP missing component')))
+                return 0
+            return unavailable(sys.argv[2:])
+        return adapter.main(args, VERSION, decode, Run, doctor)
     if args.command == 'draft':
         return draft(args.profile or 'src')
 

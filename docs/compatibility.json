@@ -1,7 +1,7 @@
 {
   "document": "skillveer.compatibility-plan",
-  "revision": 1,
-  "target_release": "0.2.0",
+  "revision": 2,
+  "target_release": "0.3.0",
   "portable_core": {
     "source_entry": "engine/skillveer.py",
     "kit_entry": "skillveer.pyz",
@@ -16,6 +16,15 @@
     "draft_approved": false
   },
   "optional_integrations": {
+    "codex_project": {
+      "command": "codex",
+      "events": ["SessionStart", "PreToolUse", "PostToolUse"],
+      "requires": ["explicit_setup", "trusted_project", "host_hook_approval"],
+      "scope": "project",
+      "skill_attribution": false,
+      "verified_outcomes": false,
+      "guide": "docs/codex.md"
+    },
     "agent_skill": {
       "directory": "skills/skillveer",
       "marker": "SKILL.md",
@@ -43,7 +52,7 @@
     }
   },
   "boundaries": {
-    "installs_hooks": false,
+    "installs_hooks_by_default": false,
     "executes_inspected_code": false,
     "blocks_tool_calls": false,
     "grants_permissions": false

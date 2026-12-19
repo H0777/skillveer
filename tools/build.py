@@ -6,7 +6,7 @@ from zipfile import ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = ROOT / 'engine'
-MODULES = ('bundle', 'sv_doctor', 'sv_hooks')
+MODULES = ('bundle', 'sv_doctor', 'sv_hooks', 'sv_codex')
 
 
 def portable(out):
@@ -40,6 +40,7 @@ def kit(out):
     files = {name: ROOT / name for name in ('LICENSE', 'examples/review.json',
                                               'examples/match.jsonl', 'examples/drift.jsonl')}
     files['START-HERE.md'] = ROOT / 'docs/start.md'
+    files['codex.md'] = ROOT / 'docs/codex.md'
     for doc in docs:
         name = 'skills/skillveer/' + doc
         files[name] = ROOT / name

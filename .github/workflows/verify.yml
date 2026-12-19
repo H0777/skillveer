@@ -54,7 +54,7 @@ jobs:
           persist-credentials: false
       - name: Reproduce a private local build context on this disposable runner
         run: |
-          chmod 0600 LICENSE engine/skillveer.py engine/bundle.py engine/sv_doctor.py engine/sv_hooks.py \
+          chmod 0600 LICENSE engine/skillveer.py engine/bundle.py engine/sv_doctor.py engine/sv_hooks.py engine/sv_codex.py \
             examples/review.json examples/match.jsonl examples/web-v2.json examples/web-v2.jsonl
       - run: docker build --network=none -t skillveer-check .
       - run: docker run --rm --network=none --read-only --cap-drop=ALL --security-opt=no-new-privileges skillveer-check doctor --json

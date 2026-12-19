@@ -1,4 +1,10 @@
-# Offline hook observations
+# Hook observations
+
+## Local Codex alerts
+
+With separate owner setup, Codex calls the external engine for project tool requests. Its fixed profile flags patches, terminals and unrecognized tools. A response notice cannot establish success. These callbacks do not identify a skill or prove that a version was loaded. Do not associate them with a particular skill or convert them into a trusted trace. Keep host approval separate. A configured file or a session-start notice alone cannot prove tool coverage.
+
+## Offline observations
 
 `adapt` checks a **sanitized projection** from a trusted, owner-controlled producer. It is not a live hook handler. It does not install hooks, query agents, run tools, grant permissions or block requests. Do not pipe raw hook payloads or transcripts into it. Only synthetic traces have been tested, not live host versions.
 

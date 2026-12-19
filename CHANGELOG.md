@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.3.0 · Stable · 2026-12-19
+
+[Downloads](https://github.com/H0777/skillveer/releases/tag/v0.3.0) · [Codex setup / تفعيل التنبيهات](docs/codex.md)
+
+- Local Codex project hooks now issue automatic alerts after explicit setup and review. Use `codex install`, `status`, `config` and `remove` with the portable engine. The six-file skill remains instructions only.
+- Verified native shell and patch events on Windows 11 Pro x64 with Codex CLI 0.163.0. The project profile flags every shell and patch request. It cannot identify which skill caused a call or verify success from a callback.
+- Keep the engine outside projects. Upgrade the instructions and engine together, then rescan before comparing or approving fingerprints. The existing `watch` policy formats are unchanged.
+
+يدعم الإصدار تنبيهات تلقائية داخل مشاريع Codex بعد التثبيت ومراجعة أوامر الربط. تحققنا على ويندوز من وصول التنبيه قبل التعديل وإشعار الرد بعده. لا يمنع التنبيه التنفيذ ولا يحدّد المهارة التي طلبت الأداة.
+
 ## 0.2.0 · Stable · 2026-12-19
 
 [Downloads](https://github.com/H0777/skillveer/releases/tag/v0.2.0) · [Windows results](docs/install.md) · [العربية](README.ar.md)

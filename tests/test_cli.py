@@ -8,7 +8,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 CLI = ROOT / 'engine/skillveer.py'
-VERSION = '0.2.0'
+VERSION = '0.3.0'
 SAMPLE = ROOT / 'examples/review.json'
 
 
@@ -119,7 +119,7 @@ class Interface(unittest.TestCase):
         self.assertEqual(app.read_bytes(), (self.tmp / 'two/skillveer.pyz').read_bytes())
         with ZipFile(app) as z:
             self.assertEqual(set(z.namelist()), {'__main__.py', 'bundle.py', 'sv_doctor.py',
-                                                 'sv_hooks.py', 'LICENSE'})
+                                                 'sv_hooks.py', 'sv_codex.py', 'LICENSE'})
         (self.tmp / 'bundle.py').write_text('raise RuntimeError("TEST-PRIVATE")', encoding='utf-8')
         self.assertEqual(self.launch('--version', script=app).strip(), 'SkillVeer ' + VERSION)
         self.assertIn('Local', self.launch('scan', '--root', self.tmp / 'nothing', script=app, status=3))

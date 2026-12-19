@@ -10,9 +10,9 @@ SkillVeer compares the tool requests your host reports with the rules you approv
 
 Before use, you can also [scan the skill package](skills/skillveer/references/review.md) locally for risky instructions without running its scripts.
 
-## 0.2.0 · Start without installing an agent
+## 0.3.0 · Start without installing an agent
 
-[Downloads and release notes](https://github.com/H0777/skillveer/releases/tag/v0.2.0) · [Changes and migration](CHANGELOG.md). For the engine, the skill and examples in one download, choose `SkillVeer-0.2.0-kit.zip`. The `-skill.zip` archive contains **instructions only**.
+[Downloads and release notes](https://github.com/H0777/skillveer/releases/tag/v0.3.0) · [Changes and migration](CHANGELOG.md). For the engine, the skill and examples in one download, choose `SkillVeer-0.3.0-kit.zip`. The `-skill.zip` archive contains **instructions only**.
 
 **Want to scan a skill?** You only need the engine. Extract a verified copy into a new private directory. With Python 3.9+ (`py -3` on Windows), use **one** of these commands:
 
@@ -21,6 +21,18 @@ Before use, you can also [scan the skill package](skills/skillveer/references/re
 | [Quick-start kit](docs/start.md) or portable CLI | `python3 -ISB skillveer.pyz doctor` |
 | This source tree | `python3 -ISB engine/skillveer.py doctor` |
 | Local macOS Apple Silicon test build | `./skillveer doctor` |
+
+### Live Codex alerts on Windows
+
+Run once from the verified kit outside the project. Replace the example path with your project directory.
+
+```powershell
+py -3 -ISB .\skillveer.pyz codex install --project 'C:\Work\demo'
+```
+
+Open that project in Codex, review the three entries in `/hooks`, then start a fresh session. Codex runs the checks automatically. Patches trigger `read_only`. Shell requests always trigger review, including reads. Alerts apply to the project and do not block tools or identify a particular skill. See [setup, verification and removal](docs/codex.md) before enabling. Existing hook files are preserved.
+
+### Optional agent instructions
 
 **Want an agent to use it?** The [six instruction files](skills/skillveer) are installed separately from the [engine](engine). They cannot fetch it or enable monitoring. First review both components and confirm your host permits the install. If the host refuses, stop. No forced installs or changes to its security settings.
 
@@ -84,7 +96,7 @@ The second command intentionally exits `1`: `app/blog/[slug]/page.tsx` matches, 
 Use the extracted source archive or clone the exact release tag. The `main` branch can change after publication.
 
 ```sh
-git clone --branch v0.2.0 --single-branch https://github.com/H0777/skillveer.git
+git clone --branch v0.3.0 --single-branch https://github.com/H0777/skillveer.git
 cd skillveer
 python3 -ISB examples/host.py
 ```
@@ -145,7 +157,7 @@ A missing policy, changed fingerprint or unfinished trace produces a coverage ga
 
 ## What works where
 
-**Host not listed in the install guide?** If it permits a trusted local CLI, you can review a skill in the approved scope even when the host cannot report tool events. In that case, behavior remains unobserved. See the [0.2.0 compatibility plan](docs/compatibility.md) or the [machine-readable requirements](docs/compatibility.json).
+**Host not listed in the install guide?** If it permits a trusted local CLI, you can review a skill in the approved scope even when the host cannot report tool events. In that case, behavior remains unobserved. See the [0.3.0 compatibility plan](docs/compatibility.md) or the [machine-readable requirements](docs/compatibility.json).
 
 The portable engine targets Linux, macOS and Windows regardless of project language. The [build matrix](docs/build.md) lists targets; the [installation results](docs/install.md) distinguish copying files, discovering a skill and running the engine.
 

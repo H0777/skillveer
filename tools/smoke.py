@@ -27,9 +27,15 @@ def check(artifact, folder):
         return p.stdout
 
     version = invoke('--version').decode('ascii').strip()
-    if version != 'SkillVeer 0.2.0':
+    if version != 'SkillVeer 0.3.0':
         raise SystemExit('wrong version')
-    for module in ('bundle', 'sv_doctor', 'sv_hooks'):
+    hook = dict(hook_event_name='PreToolUse', tool_name='apply_patch',
+                session_id='a', turn_id='b', tool_use_id='c', tool_input={'command': 'SMOKE-PRIVATE'})
+    notice = json.loads(invoke('codex', 'hook', '--release', version.split()[1],
+                               data=json.dumps(hook).encode()))
+    if set(notice) != {'systemMessage'} or 'ALERT patch read_only' not in notice['systemMessage']:
+        raise SystemExit('missing Codex alert')
+    for module in ('bundle', 'sv_doctor', 'sv_hooks', 'sv_codex'):
         (folder / (module + '.py')).write_bytes(b'raise RuntimeError("SMOKE-PRIVATE")')
     project = folder / 'SMOKE-PRIVATE'
     project.mkdir()
@@ -81,7 +87,7 @@ def check(artifact, folder):
             raise SystemExit('wrong summary for ' + filename)
     if before != {p: p.read_bytes() for p in project.iterdir()}:
         raise SystemExit('fixture changed')
-    print(version, 'doctor / scan / draft / watch / adapt: OK')
+    print(version, 'doctor / scan / draft / watch / adapt / codex: OK')
 
 
 if __name__ == '__main__':

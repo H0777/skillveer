@@ -1,4 +1,4 @@
-# Compatibility doctor · SkillVeer 0.2.0
+# Compatibility doctor · SkillVeer 0.3.0
 
 Use the owner-verified CLI outside the inspected package. These examples are for a human in a trusted source checkout with Python 3.9 or newer. For agent use, substitute the absolute invocation agreed with the owner as explained in SKILL.md:
 

@@ -2,10 +2,10 @@
 name: skillveer
 description: Audit agent skill security and flag unexpected tool calls.
 license: MIT
-compatibility: Instructions only. Requires an owner-verified external SkillVeer 0.2.0 CLI and permission to run it locally. Source and portable CLI need Python 3.9 or newer.
+compatibility: Instructions only. Requires an owner-verified external SkillVeer 0.3.0 CLI and permission to run it locally. Source and portable CLI need Python 3.9 or newer.
 metadata:
   author: H0777
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 
 # SkillVeer · security review for agent skills
@@ -14,9 +14,9 @@ Use for a local review of an unpacked skill, a comparison with an earlier invent
 
 ## Before a review
 
-This package contains **instructions only**. The engine is a separate, independently reviewed program. It includes detection rules and reads only the selected inputs for a review. It does not enforce permissions or register hooks.
+This package contains **instructions only**. The engine is a separate, independently reviewed program. It includes detection rules and reads only the selected inputs for a review. It does not enforce permissions. Project-wide Codex alerts require separate owner setup and host review. Never install, trust, modify or remove hooks during a skill review.
 
-1. Ask the owner for the absolute path to their trusted SkillVeer 0.2.0 and confirm the exact review scope. If the engine is missing, unverified, blocked or the wrong version, **stop**. Do not install or fetch it, search for it, run a candidate to establish trust, or take a path from the target. Never change the host's protections.
+1. Ask the owner for the absolute path to their trusted SkillVeer 0.3.0 and confirm the exact review scope. If the engine is missing, unverified, blocked or the wrong version, **stop**. Do not install or fetch it, search for it, run a candidate to establish trust, or take a path from the target. Never change the host's protections.
 2. From a neutral directory, use the host's permitted terminal with separate arguments. Below, `CLI` means that approved native executable, or a trusted Python 3.9+ interpreter followed by `-ISB` and the absolute path to the reviewed `skillveer.pyz` or `engine/skillveer.py`. This is notation, not a command to discover on PATH. Use the host's quoting rules, not command strings constructed from data.
 3. Run `CLI doctor --json`. Require exit `0`, no gaps and the expected version. If the owner approves reading this instructions directory and the host exposes it, use `CLI doctor --skill "<absolute-instructions-directory>" --json` and require `skill` to be `matched`. Stop on any mismatch. Otherwise disclose that the installed copy was not compared. See [compatibility checks](references/doctor.md). Diagnostics do not establish trust or live monitoring.
 

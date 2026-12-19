@@ -12,7 +12,7 @@ import re
 import stat
 import sys
 
-VERSION = '0.2.0'
+VERSION = '0.3.0'
 LIMIT = 2 * 1024 * 1024
 MAX_TOTAL = 128 * 1024 * 1024
 MAX_ENTRIES = 30000

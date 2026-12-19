@@ -132,7 +132,7 @@ class Release(unittest.TestCase):
             self.assertEqual(check(3), 'version_changed')
 
     def test_release_metadata_and_examples_track_policy_compatibility(self):
-        self.assertIn('version: "0.2.0"', (SKILL / 'SKILL.md').read_text(encoding='utf-8'))
+        self.assertIn('version: "0.3.0"', (SKILL / 'SKILL.md').read_text(encoding='utf-8'))
         self.assertEqual(json.loads((ROOT / 'examples/review.json').read_bytes())['version'], 1)
         sample = ROOT / 'examples/web-v2.json'
         self.assertTrue(sample.is_file())
@@ -146,7 +146,7 @@ class Release(unittest.TestCase):
         self.assertEqual(events[-1], dict(verdict='summary', matches=1, alerts=1, gaps=0))
         for doc in ('README.md', 'README.ar.md'):
             text = (ROOT / doc).read_text(encoding='utf-8')
-            for token in ('/releases/tag/v0.2.0)', 'SkillVeer-0.2.0-kit.zip', 'doctor', 'web-v2.jsonl', 'sensitive_path', '--profile flutter'):
+            for token in ('/releases/tag/v0.3.0)', 'SkillVeer-0.3.0-kit.zip', 'doctor', 'web-v2.jsonl', 'sensitive_path', '--profile flutter'):
                 self.assertIn(token, text)
 
     def test_container_creates_traversable_directories_before_copy(self):
@@ -179,7 +179,7 @@ class Release(unittest.TestCase):
                 sources.append(name)
         self.assertCountEqual(sources, [
             'LICENSE', 'engine/skillveer.py', 'engine/bundle.py', 'engine/sv_doctor.py',
-            'engine/sv_hooks.py', 'examples/review.json', 'examples/match.jsonl',
+            'engine/sv_hooks.py', 'engine/sv_codex.py', 'examples/review.json', 'examples/match.jsonl',
             'examples/web-v2.json', 'examples/web-v2.jsonl',
         ])
 

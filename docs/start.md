@@ -1,4 +1,8 @@
-# SkillVeer 0.2.0 | ابدأ هنا · Quick start
+# SkillVeer 0.3.0 | ابدأ هنا · Quick start
+
+**لتفعيل تنبيهات Codex التلقائية على ويندوز** افتح [دليل الربط](codex.md) داخل الحزمة. ستحتاج إلى مراجعة إعدادات الربط مرة واحدة لكل مشروع.
+
+**For automatic Codex project alerts** follow the [Codex guide](codex.md) in this kit. The owner must review the hook definitions in Codex.
 
 ## جرّب المحرّك من دون تثبيت
 

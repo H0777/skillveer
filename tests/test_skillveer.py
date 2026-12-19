@@ -111,7 +111,7 @@ class Contract(unittest.TestCase):
         self.replay([LOAD, req(path='src/environment.dart'), done(), END])
 
     def test_profiles_are_read_only_suggestions_and_never_approve_a_version(self):
-        sample = dict(version='0.2.0', complete=True, gaps=[], exit=0,
+        sample = dict(version='0.3.0', complete=True, gaps=[], exit=0,
                       shared_scope=[], summary={'shared_files': 0, 'gaps': 0, 'copies': 1},
                       skills=[dict(id=PINS['location'], sha256=PINS['sha256'],
                                    package_sha256=PINS['sha256'], approved=True,
