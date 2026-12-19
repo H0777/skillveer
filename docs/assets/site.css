@@ -106,6 +106,10 @@ details p{margin-top:12px;color:#405b53}
 .cta .wrap{padding-block:60px;justify-content:space-between;gap:30px}
 .cta h2{font-size:38px}
 .cta p{margin-top:10px;max-width:none;font-size:16px}
+.sharing{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:14px;color:var(--mint);font-size:14px;font-weight:720}
+.sharing a{padding-block:10px;text-decoration:none}
+.sharing a:hover{text-decoration:underline}
+.cta .button{flex-shrink:0}
 footer{padding-block:32px;gap:28px;flex-wrap:wrap;font-size:14px}
 html[dir="rtl"] footer .brand{margin-left:auto;margin-right:0}
 footer .brand{margin-inline-end:auto;font-size:21px}

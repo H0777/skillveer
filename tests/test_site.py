@@ -7,7 +7,7 @@ import struct
 import subprocess
 import sys
 import unittest
-from urllib.parse import urljoin
+from urllib.parse import parse_qs, urljoin, urlsplit
 from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -50,7 +50,16 @@ class Site(unittest.TestCase):
                 self.assertEqual((data['url'], data['inLanguage']), (url, lang))
                 version = data['version']
                 kit = f'releases/download/v{version}/SkillVeer-{version}-kit.zip'
-                self.assertIn(REPO + kit, [a.get('href') for tag, a in page.tags if tag == 'a'])
+                anchors = [a.get('href') for tag, a in page.tags if tag == 'a']
+                self.assertIn(REPO + kit, anchors)
+                self.assertIn(REPO + 'discussions/2', anchors)
+                shares = {'https://x.com/intent/tweet', 'https://www.linkedin.com/sharing/share-offsite/'}
+                for endpoint in shares:
+                    share, = [link for link in anchors if link.startswith(endpoint + '?')]
+                    params = parse_qs(urlsplit(share).query)
+                    self.assertEqual(params['url'], [url + '#demo'])
+                    if endpoint.startswith('https://x.com/'):
+                        self.assertTrue(params.get('text'))
                 ids = [a['id'] for tag, a in page.tags if 'id' in a]
                 self.assertEqual(len(ids), len(set(ids)))
                 for tag, attrs in page.tags:
@@ -61,7 +70,9 @@ class Site(unittest.TestCase):
                         self.assertIn(ref[1:], ids)
                         continue
                     full = urljoin(url, ref)
-                    if full.startswith(REPO + 'blob/main/'):
+                    if tag == 'a' and full.partition('?')[0] in shares:
+                        self.assertIn('noreferrer', attrs['rel'].split())
+                    elif full.startswith(REPO + 'blob/main/'):
                         self.assertTrue((ROOT / full.split('/blob/main/')[1]).is_file(), full)
                     elif tag != 'a' or (full != REPO.rstrip('/') and not full.startswith(REPO)):
                         self.assertTrue(full.startswith(BASE), full)
