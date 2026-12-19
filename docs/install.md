@@ -1,4 +1,4 @@
-# Install and check SkillVeer 0.2.0-beta.3
+# Install and check SkillVeer 0.2.0
 
 [English overview](../README.md) · [العربية](../README.ar.md) · [دليل الحزمة / Starter kit](start.md)
 
@@ -14,9 +14,9 @@ If your host is not listed, use the [capability guide / أسس التوافق](c
 
 The instructions follow the Agent Skills layout.[1] The directory is deliberately **not a Python application**. It contains `SKILL.md`, `LICENSE` and four files in `references/`. The source of the standalone scanner, including the rules that recognize sensitive operations, is [visible here](../engine/bundle.py). Host approval of one component is **not** approval of the other. If an owner or host blocks a component, stop. Never change source trust, force installation, or use a different installer to override the decision.
 
-## Pre-release: use a verified release pair
+## Use a verified release pair
 
-Choose `SkillVeer-0.2.0-beta.3-kit.zip` from the [tagged release](https://github.com/H0777/skillveer/releases/tag/v0.2.0-beta.3). It contains the portable engine, the matching instruction directory, a bilingual guide and synthetic examples. For instructions only, choose `SkillVeer-0.2.0-beta.3-skill.zip`. The source archive contains `engine/` instead of the built `skillveer.pyz`.
+Choose `SkillVeer-0.2.0-kit.zip` from the [tagged release](https://github.com/H0777/skillveer/releases/tag/v0.2.0). It contains the portable engine, the matching instruction directory, a bilingual guide and synthetic examples. For instructions only, choose `SkillVeer-0.2.0-skill.zip`. The source archive contains `engine/` instead of the built `skillveer.pyz`.
 
 1. Verify the origin of the archive first. If supplied separately by a trusted maintainer, compare SHA-256 before extraction. A checksum from the same download is a corruption check, not proof of origin. Do not run an unknown binary just to see what version it prints. Use a new private directory outside the destination and any review targets. Do not overlay older releases.
 2. Test the engine with `python3 -ISB skillveer.pyz doctor --json` in the kit, `python3 -ISB engine/skillveer.py doctor --json` in the source tree, or `./skillveer doctor --json` in the macOS test build. On Windows use `py -3` in place of `python3`. Check `version`, `exit` and `gaps`. The standalone engine requires no agent. For a no-install walkthrough see [the quick start](start.md).
@@ -36,7 +36,20 @@ Require `skill: matched`, exit `0` and `gaps: []`. This opt-in check reads six d
 
 5. Check the host's enabled list in a fresh session. Confirm it can read the marker and `references/doctor.md`. Give it the absolute path of the independently trusted engine, an approved Python interpreter if needed, and a single approved folder. A useful first request: “Use SkillVeer only on this test skill. Check the engine version and report coverage and gaps. Do not run anything in the target, install software, or alter settings.” Check the resulting report yourself. A trace is not available unless a trusted producer actually supplies one.
 
-## Local test matrix · macOS arm64
+## Windows 11 Pro x64 · 0.2.0
+
+Tested with CPython 3.12.10, Node 24.19.0 and `skills@1.11.0`. Each copy used the local kit, a separate disposable profile and an empty Git project. Both source and destination paths included Arabic text and spaces.
+
+| Check | Result |
+| --- | --- |
+| Project copies for `codex`, `cursor`, `gemini-cli`, `github-copilot`, `opencode`, `cline` | All six targets produced `.agents/skills/skillveer` in their respective projects. |
+| Project copies for `claude-code` and `grok` | The installer used `.claude/skills/skillveer` and `.grok/skills/skillveer` respectively. |
+| Portable engine against each copy | `doctor --skill` matched all six files. `scan` completed without gaps. Replaying `drift.jsonl` raised one expected alert. |
+| Codex CLI 0.163.0 | A fresh local app server listed one enabled, repository-scoped `skillveer` from the installed path with no discovery errors. |
+
+Only Codex discovery was checked. These tests did not run a model conversation or capture live events.
+
+## Earlier tests · 0.2.0-beta.3 · macOS arm64
 
 The `skills@1.11.0` rows describe **copy destinations**, not a successful conversation, live hooks or vendor certification. Each run used its own empty Git workspace and home, with networking and telemetry disabled, a verified local installer cache and an explicit target. The test harness accepted only the predetermined copy in that empty workspace. An independent engine checked the installed bytes, scanned that copy, and replayed the bundled synthetic alert. These are engine checks outside the host.
 
@@ -50,9 +63,9 @@ The `skills@1.11.0` rows describe **copy destinations**, not a successful conver
 
 ## Default-branch installers are not version pins
 
-The short command `npx skills add H0777/skillveer --skill skillveer` follows the public repository and can select a different release. It installs the **instructions** for a split release, not an engine. Review the revision and the manager's destination and copy options. To select this beta, use the reviewed files from the tagged kit above where the host permits them, not an unpinned install.
+The short command `npx skills add H0777/skillveer --skill skillveer` follows the public repository and can select a different release. It installs the **instructions** for a split release, not an engine. Review the revision and the manager's destination and copy options. To select this release, use the reviewed files from the tagged kit above where the host permits them, not an unpinned install.
 
-For Hermes, the native Hub workflow is separate.[11] Inspect first with `hermes skills inspect H0777/skillveer/skills/skillveer`. Only after confirming that the resolved revision really contains the intended package, and with owner approval, request `hermes skills install H0777/skillveer/skills/skillveer`. A tag does not change which revision an unpinned identifier selects. Review the host scan. A preview does not verify every file. Stop on refusal. The local Hub test does **not** attest to the remote download of this beta.
+For Hermes, the native Hub workflow is separate.[11] Inspect first with `hermes skills inspect H0777/skillveer/skills/skillveer`. Only after confirming that the resolved revision really contains the intended package, and with owner approval, request `hermes skills install H0777/skillveer/skills/skillveer`. A tag does not change which revision an unpinned identifier selects. Review the host scan. A preview does not verify every file. Stop on refusal. The local Hub test does **not** attest to the remote download of this release.
 
 ## Upgrade or remove
 
@@ -60,7 +73,8 @@ Keep the old reviewed release separate. Use a clean destination, do not merge ol
 
 ## خلاصة نتائج التثبيت
 
-- نجح النسخ المطابق عبر `skills` لثمانية أهداف منفصلة. هذا لا يعني أننا شغّلنا ثمانية وكلاء. تأكد من قائمة المهارات الفعالة في وكيلك ومن صلاحية تشغيل المحرّك بصورة مستقلة.
+- على Windows 11 بنواة x64، تطابقت ملفات الإصدار `0.2.0` الستة في ثماني وجهات تثبيت مستقلة بمسارات عربية. ظهرت المهارة مفعّلة في قائمة Codex CLI 0.163.0 داخل المشروع. لم نختبر محادثة أو مراقبة حية.
+- تعود نتائج Hermes و`gh` أدناه إلى اختبارات النسخة التجريبية على macOS.
 - وافق فاحص Hermes على حزمة التعليمات المحلية بعد فصل المحرّك. تحققنا من التثبيت والقراءة في بيئة تجريبية، لا من جلب هذا الإصدار من GitHub. وجود وسم للإصدار لا يضمن أن يختاره Hub. تأكّد من النسخة التي يجلبها، وتوقّف إذا رُفضت.
 - غيّر `gh` مقدمة الملف وأضاف مسارًا محليًا. رفض فحص التطابق تلك النسخة. لا تنشرها ولا تعدّلها لتبدو متطابقة. احفظ ملفات القفل والتقارير محليًا.
 - للمحرّك المستقل لا تحتاج إلى Node أو حساب. للتثبيت الاختياري اتبع [دليل البدء](start.md). المراقبة الحية تحتاج إلى مصدر أحداث موثوق ولا تعمل بمجرد التثبيت.

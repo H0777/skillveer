@@ -37,7 +37,7 @@ class Distribution(unittest.TestCase):
         for f in FILES:
             if f.startswith('references/'):
                 self.assertIn('(' + f + ')', marker)
-        for part in ('instructions only', 'owner', '0.2.0-beta.3', 'doctor', 'stop'):
+        for part in ('instructions only', 'owner', '0.2.0', 'doctor', 'stop'):
             self.assertIn(part, marker.lower())
 
     def check(self, *args, expected=0):
@@ -57,7 +57,7 @@ class Distribution(unittest.TestCase):
         self.assertNotIn('skill', self.check('--skills-root', self.tmp))
         result = self.check('--skill', target)
         self.assertEqual((result['skill'], result['gaps'], result['blocking']), ('matched', [], False))
-        self.assertEqual(result['version'], '0.2.0-beta.3')
+        self.assertEqual(result['version'], '0.2.0')
         self.assertEqual(self.check('--skill', target, '--skill', target, expected=2)['gaps'], ['usage'])
 
     def test_skill_requires_the_full_flag_and_its_value(self):
@@ -164,7 +164,7 @@ class Distribution(unittest.TestCase):
     def test_offline_kit_pairs_and_checks_a_copy_outside_its_tree(self):
         import zipfile
         build = ROOT / 'tools/build.py'
-        dest = self.tmp / 'portable kit'
+        dest = self.tmp / 'حزمة portable kit'
         cmd = PY + [str(build), 'kit', '--out', str(dest)]
         run = subprocess.run(cmd, capture_output=True, cwd=self.tmp, timeout=25)
         self.assertEqual(run.returncode, 0, run.stderr[:180])
@@ -176,7 +176,7 @@ class Distribution(unittest.TestCase):
         with zipfile.ZipFile(dest / 'skillveer.pyz') as archive:
             self.assertEqual(sorted(archive.namelist()),
                              ['LICENSE', '__main__.py', 'bundle.py', 'sv_doctor.py', 'sv_hooks.py'])
-        installed = shutil.copytree(dest / 'skills/skillveer', self.tmp / 'PRIVATE installed')
+        installed = shutil.copytree(dest / 'skills/skillveer', self.tmp / 'PRIVATE مشروع')
         for f in FILES:
             self.assertEqual((installed / f).read_bytes(), (SKILL / f).read_bytes())
         for status in (0, 3):

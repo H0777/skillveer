@@ -10,9 +10,9 @@
 
 وقبل استخدام المهارة، يمكنك [فحص ملفاتها محليًا](skills/skillveer/references/review.md) بحثًا عن تعليمات قد تعرّض بياناتك للخطر، من دون تشغيل سكربتاتها.
 
-## الإصدار التجريبي 0.2.0-beta.3 · ابدأ من دون تثبيت وكيل
+## الإصدار المستقر 0.2.0 · ابدأ من دون تثبيت وكيل
 
-**[التنزيل وملاحظات الإصدار](https://github.com/H0777/skillveer/releases/tag/v0.2.0-beta.3)** · [سجل التغييرات والترقية](CHANGELOG.md). للحصول على المحرّك والمهارة والأمثلة معًا اختر `SkillVeer-0.2.0-beta.3-kit.zip`. أما `-skill.zip` فيحتوي على **التعليمات فقط**.
+**[التنزيل وملاحظات الإصدار](https://github.com/H0777/skillveer/releases/tag/v0.2.0)** · [سجل التغييرات والترقية](CHANGELOG.md). للحصول على المحرّك والمهارة والأمثلة معًا اختر `SkillVeer-0.2.0-kit.zip`. أما `-skill.zip` فيحتوي على **التعليمات فقط**.
 
 **إذا تريد فحص مهارة، يكفي المحرّك.** تحقّق من مصدر الحزمة وفكّها داخل مجلد خاص جديد. استخدم أمرًا واحدًا حسب الملف الذي عندك. يتطلب المصدر والملف المحمول Python 3.9 أو أحدث، وعلى Windows استبدل `python3` بـ `py -3`.
 
@@ -66,7 +66,7 @@ python3 -ISB engine/skillveer.py scan --root "/sample/skills/check" --shared-fil
 
 ## فحص التوافق
 
-من داخل مجلد النسخة التجريبية، استخدم Python 3.9 أو أحدث. على Windows استبدل `python3` بـ `py -3`.
+من داخل مجلد المصدر، استخدم Python 3.9 أو أحدث. على Windows استبدل `python3` بـ `py -3`.
 
 ```sh
 python3 -ISB engine/skillveer.py doctor --lang ar
@@ -82,10 +82,10 @@ python3 -ISB engine/skillveer.py watch --policy examples/web-v2.json --events ex
 
 ## جرّبه من دون لمس مشروعك
 
-استخدم مجلد المصدر بعد فك الضغط أو استنسخ وسم الإصدار المحدد. لا يضمن استنساخ `main` الحصول على النسخة التجريبية:
+استخدم مجلد المصدر بعد فك الضغط أو استنسخ وسم الإصدار المحدد. لا يضمن استنساخ `main` الحصول على الإصدار نفسه:
 
 ```sh
-git clone --branch v0.2.0-beta.3 --single-branch https://github.com/H0777/skillveer.git
+git clone --branch v0.2.0 --single-branch https://github.com/H0777/skillveer.git
 cd skillveer
 python3 -ISB examples/host.py
 ```

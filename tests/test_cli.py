@@ -8,7 +8,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 CLI = ROOT / 'engine/skillveer.py'
-VERSION = '0.2.0-beta.3'
+VERSION = '0.2.0'
 SAMPLE = ROOT / 'examples/review.json'
 
 

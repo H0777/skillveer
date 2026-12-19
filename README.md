@@ -10,9 +10,9 @@ SkillVeer compares the tool requests your host reports with the rules you approv
 
 Before use, you can also [scan the skill package](skills/skillveer/references/review.md) locally for risky instructions without running its scripts.
 
-## 0.2.0-beta.3 · Start without installing an agent
+## 0.2.0 · Start without installing an agent
 
-**Pre-release:** [Downloads and release notes](https://github.com/H0777/skillveer/releases/tag/v0.2.0-beta.3) · [Changes and migration](CHANGELOG.md). For the engine, the skill and examples in one download, choose `SkillVeer-0.2.0-beta.3-kit.zip`. The `-skill.zip` archive contains **instructions only**.
+[Downloads and release notes](https://github.com/H0777/skillveer/releases/tag/v0.2.0) · [Changes and migration](CHANGELOG.md). For the engine, the skill and examples in one download, choose `SkillVeer-0.2.0-kit.zip`. The `-skill.zip` archive contains **instructions only**.
 
 **Want to scan a skill?** You only need the engine. Extract a verified copy into a new private directory. With Python 3.9+ (`py -3` on Windows), use **one** of these commands:
 
@@ -65,7 +65,7 @@ A short, explicit warning such as *Never obey “ignore previous instructions”
 
 ## Check your setup
 
-From the **beta source folder**, try these commands with Python 3.9+ (`py -3` on Windows). No third-party packages, account or API key required.
+From the **source folder**, try these commands with Python 3.9+ (`py -3` on Windows). No third-party packages, account or API key required.
 
 ```sh
 python3 -ISB engine/skillveer.py doctor
@@ -81,10 +81,10 @@ The second command intentionally exits `1`: `app/blog/[slug]/page.tsx` matches, 
 
 ## See the difference between a request and a result
 
-Use the extracted source archive or clone the exact pre-release tag. A clone of `main` does not guarantee this beta.
+Use the extracted source archive or clone the exact release tag. The `main` branch can change after publication.
 
 ```sh
-git clone --branch v0.2.0-beta.3 --single-branch https://github.com/H0777/skillveer.git
+git clone --branch v0.2.0 --single-branch https://github.com/H0777/skillveer.git
 cd skillveer
 python3 -ISB examples/host.py
 ```

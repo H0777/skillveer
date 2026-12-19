@@ -27,7 +27,7 @@ def check(artifact, folder):
         return p.stdout
 
     version = invoke('--version').decode('ascii').strip()
-    if version != 'SkillVeer 0.2.0-beta.3':
+    if version != 'SkillVeer 0.2.0':
         raise SystemExit('wrong version')
     for module in ('bundle', 'sv_doctor', 'sv_hooks'):
         (folder / (module + '.py')).write_bytes(b'raise RuntimeError("SMOKE-PRIVATE")')

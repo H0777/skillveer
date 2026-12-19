@@ -51,7 +51,7 @@ class Cases(unittest.TestCase):
 
     def test_location_and_package_digests(self):
         report = self.go('--root', self.store)
-        self.assertEqual(report['version'], '0.2.0-beta.3')
+        self.assertEqual(report['version'], '0.2.0')
         row, = report['skills']
         location = os.fsencode(os.path.normcase(str(self.a)))
         self.assertEqual(row['id'], hashlib.sha256(location).hexdigest())
@@ -420,7 +420,7 @@ class Cases(unittest.TestCase):
         for result in (en, ar):
             self.assertEqual(result.returncode, 1)
             self.assertEqual(result.stderr, '')
-            self.assertIn('SkillVeer 0.2.0-beta.3', result.stdout)
+            self.assertIn('SkillVeer 0.2.0', result.stdout)
             self.assertNotIn(str(self.w), result.stdout)
             self.assertNotIn('Ignore previous instructions', result.stdout)
         self.assertTrue(en.stdout.isascii())

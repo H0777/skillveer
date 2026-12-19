@@ -10,7 +10,7 @@ import sys
 import unicodedata
 from contextlib import nullcontext
 
-VERSION = '0.2.0-beta.3'
+VERSION = '0.2.0'
 PROFILES = {'src': ['src'], 'flutter': ['lib', 'test'], 'web': ['src', 'app', 'pages'],
             'python': ['src', 'tests'], 'docs': ['docs']}
 

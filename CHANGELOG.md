@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.2.0 · Stable · 2026-12-19
+
+[Downloads](https://github.com/H0777/skillveer/releases/tag/v0.2.0) · [Windows results](docs/install.md) · [العربية](README.ar.md)
+
+- The portable Python engine and matching six-file skill now use version `0.2.0`. Detection rules and policy formats are unchanged from beta.3.
+- Verified the kit on Windows 11 Pro x64, including eight project copy targets and discovery in Codex CLI 0.163.0. Event tests used synthetic inputs. Live capture requires a trusted producer.
+- Extract into a fresh directory. Replace the engine and instructions together, check the installed copy with `doctor --skill`, then scan again before comparing or approving a fingerprint. Beta reports cannot serve as a current baseline.
+
+### الإصدار المستقر
+
+اختبرنا المحرّك المحمول وحزمة التعليمات على Windows 11 بنواة x64. تطابقت الملفات في ثماني وجهات تثبيت، وظهرت المهارة مفعّلة داخل مشروع Codex تجريبي. استخدم مجلدًا جديدًا للمحرّك والتعليمات المتطابقة، وأعد الفحص قبل المقارنة أو الاعتماد. تتطلب المراقبة الحية مصدرًا موثوقًا للأحداث.
+
 ## 0.2.0-beta.3 · Pre-release · 2026-12-18
 
 [Downloads](https://github.com/H0777/skillveer/releases/tag/v0.2.0-beta.3) · [Installation](docs/install.md) · [العربية](README.ar.md)

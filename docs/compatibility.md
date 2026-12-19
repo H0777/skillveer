@@ -1,6 +1,6 @@
 # SkillVeer 0.2.0 · أسس التوافق | Compatibility plan
 
-**النطاق المستهدف، لا إعلان إصدار.** يمكن اعتماد المحرّك المحمول دون تجربة كل نظام وكل وكيل. اختر طريقة الربط حسب ما يتيحه المضيف، حتى لو لم يرد اسمه في قائمة المثبّتات. يصف [ملف التوافق](compatibility.json) المتطلبات فقط. لا يشغّل أوامر ولا يمنح إذنًا ولا يثبت أن منصة معيّنة قد اختُبرت.
+**نطاق الإصدار المستقر هو المحرّك المحمول.** راجع [نتائج الاختبارات](install.md) لمعرفة البيئات التي اختُبرت فعليًا. اختر طريقة الربط حسب ما يتيحه المضيف، حتى لو لم يرد اسمه في قائمة المثبّتات. يصف [ملف التوافق](compatibility.json) المتطلبات فقط. لا يشغّل أوامر ولا يمنح إذنًا ولا يثبت أن منصة معيّنة قد اختُبرت.
 
 ## ما الذي تحتاجه؟
 
@@ -21,7 +21,7 @@
 
 ## Integration by capability
 
-The `0.2.0` target describes the portable interface, not a published build. A new host can use any applicable row below without a host-specific importer. The [JSON descriptor](compatibility.json) is data for integrators, not an installer, a policy or a runtime input. Paths identify files relative to the source tree or, for `kit_entry`, the extracted kit. Never use the descriptor to select a trusted executable.
+The stable `0.2.0` interface covers the portable engine. See [observed results](install.md) for the environments tested. A new host can use any applicable row below without a host-specific importer. The [JSON descriptor](compatibility.json) is data for integrators, not an installer, a policy or a runtime input. Paths identify files relative to the source tree or, for `kit_entry`, the extracted kit. Never use the descriptor to select a trusted executable.
 
 | Capability | Interface | Boundary |
 | --- | --- | --- |

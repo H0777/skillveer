@@ -1,6 +1,6 @@
-# SkillVeer 0.2.0-beta.3 · Run, build and verify
+# SkillVeer 0.2.0 · Run, build and verify
 
-Use the source at tag `v0.2.0-beta.3` for this pre-release. It does not install an agent, register hooks or start a background service. Never package a local trace, policy, credential, environment or scanner report. Start with a reviewed, complete source tree and use a new output directory each time.
+Use the source at tag `v0.2.0` for this release. It does not install an agent, register hooks or start a background service. Never package a local trace, policy, credential, environment or scanner report. Start with a reviewed, complete source tree and use a new output directory each time.
 
 ## First-use kit
 

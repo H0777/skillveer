@@ -1,4 +1,4 @@
-# SkillVeer 0.2.0-beta.3 review guide
+# SkillVeer 0.2.0 review guide
 
 ## Reading the report
 

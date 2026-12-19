@@ -1,4 +1,4 @@
-# SkillVeer 0.2.0-beta.3 | ابدأ هنا · Quick start
+# SkillVeer 0.2.0 | ابدأ هنا · Quick start
 
 ## جرّب المحرّك من دون تثبيت
 
