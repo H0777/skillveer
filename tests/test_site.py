@@ -1,4 +1,5 @@
 """Keep the two static landing pages aligned with the shipped examples."""
+from hashlib import sha256
 from html.parser import HTMLParser
 import json
 from pathlib import Path
@@ -6,6 +7,7 @@ import re
 import struct
 import subprocess
 import sys
+from tempfile import TemporaryDirectory
 import unittest
 from urllib.parse import parse_qs, urljoin, urlsplit
 from xml.etree import ElementTree
@@ -133,6 +135,17 @@ class Site(unittest.TestCase):
         raw = subprocess.check_output([sys.executable, '-ISB', 'engine/skillveer.py', 'demo', '--json'],
                                       cwd=ROOT, timeout=15)
         result = json.loads(raw)
+        # The page reproduces a Windows run. Actual file modes depend on the OS and umask.
+        fixture = b'Only review source files.'
+
+        def fingerprint(mode):
+            package = b'SKILL.md\0' + str(mode).encode('ascii') + b'\0' + sha256(fixture).digest()
+            return sha256(package).hexdigest()
+
+        with TemporaryDirectory() as scratch:
+            marker = Path(scratch) / 'SKILL.md'
+            marker.write_bytes(fixture)
+            self.assertEqual(result['identity']['package_sha256'], fingerprint(marker.stat().st_mode & 0o777))
         self.assertEqual(result['violations'], {'read_only': 1})
         self.assertEqual(result['violation_outcomes'], {'ok': 1})
         self.assertEqual(result['observations'], {'alerts': 1, 'matches': 1, 'gaps': 0})
@@ -141,7 +154,7 @@ class Site(unittest.TestCase):
             with self.subTest(lang=lang):
                 page = Page(SITE / url[len(BASE):] / 'index.html')
                 self.assertIn('href="passport/"', Page(SITE / home[len(BASE):] / 'index.html').source)
-                self.assertIn(result['identity']['package_sha256'][:12], page.source)
+                self.assertIn('Windows · ' + fingerprint(0o666)[:12], page.source)
                 for token in (result['risk'], result['version'], 'read_only', 'write_file', 'src/sample.py'):
                     self.assertIn(token, page.source)
                 links = [a for tag, a in page.tags if tag == 'link']
