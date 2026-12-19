@@ -10,7 +10,7 @@ import sys
 import unicodedata
 from contextlib import nullcontext
 
-VERSION = '0.3.0'
+VERSION = '0.4.0'
 PROFILES = {'src': ['src'], 'flutter': ['lib', 'test'], 'web': ['src', 'app', 'pages'],
             'python': ['src', 'tests'], 'docs': ['docs']}
 
@@ -305,11 +305,11 @@ def draft(profile):
         data = sys.stdin.buffer.read(16 * 1024 * 1024 + 1)
         require(len(data) <= 16 * 1024 * 1024)
         report = decode(data)
-        require(report.get('version') in ('0.1.0', VERSION) and report.get('complete') is True)
+        require(report.get('version') in ('0.1.0', '0.3.0', VERSION) and report.get('complete') is True)
         require(report.get('gaps') == [] and type(report.get('exit')) is int and report['exit'] in (0, 1))
         skills = report.get('skills')
         require(isinstance(skills, list) and len(skills) == 1 and isinstance(skills[0], dict))
-        if report['version'] == VERSION:
+        if report['version'] in ('0.3.0', VERSION):
             scanner = component('bundle')
             require(scanner.VERSION == VERSION)
             scanner.verify_dependencies(report)
@@ -407,16 +407,34 @@ def main():
         lang = command.add_mutually_exclusive_group()
         lang.add_argument('--lang', choices=('en', 'ar', 'es'), default='en')
         lang.add_argument('--ar', action='store_const', dest='lang', const='ar')
-    codex = commands.add_parser('codex', allow_abbrev=False, help='project-level Codex alerts')
-    actions = codex.add_subparsers(dest='action', required=True)
-    for name in ('install', 'status', 'remove'):
-        cmd = actions.add_parser(name, allow_abbrev=False)
-        cmd.add_argument('--project', action=Once, required=True, help='absolute project directory')
-    actions.add_parser('config', help='print hook definitions for review')
-    handler = actions.add_parser('hook', allow_abbrev=False, help='Codex callback only')
-    handler.add_argument('--release', action=Once, required=True)
+    for host in ('codex', 'claude', 'gemini'):
+        native = commands.add_parser(host, allow_abbrev=False, help=host + ' project alerts')
+        actions = native.add_subparsers(dest='action', required=True)
+        for name in ('install', 'status', 'remove', 'config', 'hook'):
+            cmd = actions.add_parser(name, allow_abbrev=False)
+            cmd.add_argument('--alerts-only', action='store_true', help='hide routine reads and responses')
+            if name == 'hook':
+                cmd.add_argument('--release', action=Once, required=True)
+            elif name != 'config':
+                cmd.add_argument('--project', action=Once, required=True, help='absolute project directory')
+    passport = commands.add_parser('passport', allow_abbrev=False, help='local evidence for one skill')
+    passport.add_argument('--root', action=Once, type=Path, required=True)
+    passport.add_argument('--shared-file', action='append', type=Path, default=[])
+    for key in ('policy', 'events', 'compare'):
+        passport.add_argument('--' + key, action=Once, type=Path)
+    demo = commands.add_parser('demo', allow_abbrev=False, help='try a disposable passport with a write alert')
+    for command in (passport, demo):
+        command.add_argument('--json', action='store_true')
+        command.add_argument('--lang', choices=('en', 'ar', 'es'), default='en')
     args = parser.parse_args()
-    if args.command == 'codex':
+    if args.command in ('passport', 'demo'):
+        if getattr(args, 'events', None) and not args.policy:
+            parser.error('events require an approved policy')
+        try:
+            return component('sv_passport').main(args, component('bundle'), sys.modules[__name__])
+        except (OSError, ImportError, SyntaxError):
+            return unavailable(sys.argv[2:])
+    if args.command in ('codex', 'claude', 'gemini'):
         try:
             adapter = component('sv_codex')
             doctor = component('sv_doctor') if args.action not in ('config', 'hook') else None
@@ -425,7 +443,8 @@ def main():
                 print(json.dumps(dict(systemMessage='SkillVeer GAP missing component')))
                 return 0
             return unavailable(sys.argv[2:])
-        return adapter.main(args, VERSION, decode, Run, doctor)
+        entry = Path(sys.argv[0]) if isinstance(__loader__, zipimporter) else Path(__file__)
+        return adapter.main(args, VERSION, decode, Run, doctor, sensitive, entry)
     if args.command == 'draft':
         return draft(args.profile or 'src')
 

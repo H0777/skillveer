@@ -1,4 +1,8 @@
-# SkillVeer 0.3.0 | ابدأ هنا · Quick start
+# SkillVeer 0.4.0 | ابدأ هنا · Quick start
+
+**جرّب الجواز** من مجلد الحزمة الموثوقة عبر `py -3 -ISB skillveer.pyz demo --lang ar`. راجع [التنبيهات الحية والجواز](live.md) لإعداد Claude Code أو Gemini CLI أو Codex والتحقّق من الربط وإزالته.
+
+**Try a passport** with `python3 -ISB skillveer.pyz demo` in this verified kit. See [project hooks and passports](live.md) for Claude Code, Gemini CLI and Codex. The demo uses only disposable fixtures.
 
 **لتفعيل تنبيهات Codex التلقائية على ويندوز** افتح [دليل الربط](codex.md) داخل الحزمة. ستحتاج إلى مراجعة إعدادات الربط مرة واحدة لكل مشروع.
 

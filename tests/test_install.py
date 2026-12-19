@@ -30,14 +30,14 @@ class Distribution(unittest.TestCase):
             if f.is_file():
                 self.assertTrue(f.read_text(encoding='utf-8').strip())
         self.assertEqual({f.name for f in ENTRY.parent.iterdir() if f.is_file()},
-                         {'skillveer.py', 'bundle.py', 'sv_hooks.py', 'sv_doctor.py', 'sv_codex.py'})
+                         {'skillveer.py', 'bundle.py', 'sv_hooks.py', 'sv_doctor.py', 'sv_codex.py', 'sv_passport.py'})
         marker = (SKILL / 'SKILL.md').read_text(encoding='utf-8')
         for needle in ('scripts/', 'allowed-tools:', 'preprocess:', 'setup:'):
             self.assertNotIn(needle, marker)
         for f in FILES:
             if f.startswith('references/'):
                 self.assertIn('(' + f + ')', marker)
-        for part in ('instructions only', 'owner', '0.3.0', 'doctor', 'stop'):
+        for part in ('instructions only', 'owner', '0.4.0', 'doctor', 'stop'):
             self.assertIn(part, marker.lower())
 
     def check(self, *args, expected=0):
@@ -57,7 +57,7 @@ class Distribution(unittest.TestCase):
         self.assertNotIn('skill', self.check('--skills-root', self.tmp))
         result = self.check('--skill', target)
         self.assertEqual((result['skill'], result['gaps'], result['blocking']), ('matched', [], False))
-        self.assertEqual(result['version'], '0.3.0')
+        self.assertEqual(result['version'], '0.4.0')
         self.assertEqual(self.check('--skill', target, '--skill', target, expected=2)['gaps'], ['usage'])
 
     def test_skill_requires_the_full_flag_and_its_value(self):
@@ -169,13 +169,13 @@ class Distribution(unittest.TestCase):
         run = subprocess.run(cmd, capture_output=True, cwd=self.tmp, timeout=25)
         self.assertEqual(run.returncode, 0, run.stderr[:180])
         expected = {'skills/skillveer/' + n for n in FILES}
-        expected.update({'LICENSE', 'START-HERE.md', 'codex.md', 'skillveer.pyz',
+        expected.update({'LICENSE', 'START-HERE.md', 'codex.md', 'live.md', 'skillveer.pyz',
                          'examples/review.json', 'examples/match.jsonl', 'examples/drift.jsonl'})
         self.assertEqual({p.relative_to(dest).as_posix() for p in dest.rglob('*') if p.is_file()}, expected)
         self.assertFalse(any(p.is_symlink() for p in dest.rglob('*')))
         with zipfile.ZipFile(dest / 'skillveer.pyz') as archive:
             self.assertEqual(sorted(archive.namelist()),
-                             ['LICENSE', '__main__.py', 'bundle.py', 'sv_codex.py', 'sv_doctor.py', 'sv_hooks.py'])
+                             ['LICENSE', '__main__.py', 'bundle.py', 'sv_codex.py', 'sv_doctor.py', 'sv_hooks.py', 'sv_passport.py'])
         installed = shutil.copytree(dest / 'skills/skillveer', self.tmp / 'PRIVATE مشروع')
         for f in FILES:
             self.assertEqual((installed / f).read_bytes(), (SKILL / f).read_bytes())

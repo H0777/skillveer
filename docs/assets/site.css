@@ -89,9 +89,11 @@ code,.log strong{font-family:var(--mono);font-weight:500;direction:ltr;unicode-b
 h2{font-size:clamp(34px,3.6vw,52px);font-weight:760;line-height:1.18;letter-spacing:-.048em}
 .start>.wrap>p{color:#4b6660;max-width:700px;margin-top:18px}
 .guide,.questions{display:grid;grid-template-columns:32% 1fr;gap:7%}
+.guide{grid-template-columns:40% 1fr;gap:5%}
 .guide{margin-top:44px}
 .guide>div{min-width:0}
-.tasks button{padding:20px 12px 20px 0;gap:18px;width:100%;font-weight:730;font-size:18px;border-bottom:1px solid #c8d8d3;text-align:start}
+.tasks{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.tasks button{padding:16px 12px 20px 0;gap:8px;width:100%;font-weight:730;font-size:15px;border-bottom:1px solid #c8d8d3;text-align:start}
 .tasks span{color:#59766b;font:500 13px var(--mono)}
 .tasks .icon{margin-inline-start:auto;opacity:0}
 .tasks button[aria-pressed=true],.tasks button:hover,.hint .link:hover,footer a:hover{color:#116b51}
@@ -138,7 +140,7 @@ footer .brand{margin-inline-end:auto;font-size:21px}
   .demo{padding:20px}
   .intro p{font-size:17px}
   .guide,.questions{gap:5%}
-  .tasks button{font-size:16px}
+  .tasks button{font-size:14px}
 }
 @media(max-width:860px){
   header{height:80px;gap:22px}
@@ -178,6 +180,8 @@ footer .brand{margin-inline-end:auto;font-size:21px}
   .circuit{margin-block:12px}
   .response{margin-top:16px}
   .response p{min-height:4.95em;font-size:13px}
+  .tasks button{padding:12px 0;font-size:13px;gap:6px}
+  .tasks span,.tasks .icon{display:none}
   .terminal{padding:0 16px 20px}
   pre{font-size:13px}
   .bar{gap:14px}

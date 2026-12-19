@@ -1,4 +1,4 @@
-"""Explicit, project-local Codex hooks. No daemon, transcript access or permission decisions."""
+"""Project-local Codex, Claude Code and Gemini CLI advisory hooks. No daemon, transcript access or permission decisions."""
 from hashlib import sha256
 import json
 import os
@@ -10,6 +10,16 @@ EVENTS = ('SessionStart', 'PreToolUse', 'PostToolUse')
 TOOLS = {'apply_patch': 'patch', 'Bash': 'terminal', 'update_plan': 'todo_list',
          'request_user_input': 'clarify', 'spawn_agent': 'delegate'}
 LIMIT = 1024 * 1024
+TARGETS = {'codex': ('.codex', 'hooks.json', EVENTS),
+           'claude': ('.claude', 'settings.local.json', EVENTS + ('PostToolUseFailure',)),
+           'gemini': ('.gemini', 'settings.json', ('SessionStart', 'BeforeTool', 'AfterTool'))}
+NATIVE = {
+    'claude': {'Read': 'read', 'Write': 'write', 'Edit': 'patch', 'MultiEdit': 'patch',
+               'NotebookEdit': 'patch', 'Bash': 'terminal', 'PowerShell': 'terminal',
+               'WebFetch': 'network', 'WebSearch': 'network', 'Agent': 'delegate'},
+    'gemini': {'read_file': 'read', 'write_file': 'write', 'replace': 'patch',
+               'run_shell_command': 'terminal', 'web_fetch': 'network', 'google_web_search': 'network'},
+}
 
 
 def field(row, name):
@@ -50,24 +60,68 @@ def advisory(row, version, run_type):
     return f'SkillVeer {verdict.upper()} {tool} {reason} #{tag}'
 
 
-def hook(release, version, decode, run_type):
+def native_advisory(host, row, version, sensitive):
+    phase = field(row, 'hook_event_name')
+    session = field(row, 'session_id')
+    if phase not in TARGETS[host][2]:
+        raise ValueError
+    if phase == 'SessionStart':
+        return f'SkillVeer {version} SessionStart | {host} project alerts only'
+    name = field(row, 'tool_name')
+    args = row.get('tool_input')
+    if not isinstance(args, dict):
+        raise ValueError
+    # Gemini does not guarantee a tool-use ID. Never manufacture a correlation.
+    tag = ''
+    if host == 'claude':
+        identity = [session, field(row, 'tool_use_id'), name]
+        tag = ' #' + sha256(json.dumps(identity).encode('ascii')).hexdigest()[:16]
+    tool = NATIVE[host].get(name, 'other_tool')
+    if phase == 'PostToolUseFailure':
+        if 'error' not in row:
+            raise ValueError
+        return f'SkillVeer FAILURE {tool} host_reported' + tag
+    if phase in ('PostToolUse', 'AfterTool'):
+        if 'tool_response' not in row:
+            raise ValueError
+        return f'SkillVeer RESPONSE {tool} outcome_unverified' + tag
+    if tool == 'read':
+        path = args.get('file_path', args.get('path'))
+        if not isinstance(path, str) or not path.strip():
+            raise ValueError
+        if not sensitive(path.replace('\\\\', '/')):
+            return 'SkillVeer READ file scope_unverified' + tag
+        reason = 'sensitive_path'
+    elif tool in ('write', 'patch'):
+        reason = 'read_only'
+    else:
+        reason = 'tool_not_allowed'
+    return f'SkillVeer ALERT {tool} {reason}' + tag
+
+
+def hook(args, version, decode, run_type, sensitive):
     try:
         raw = sys.stdin.buffer.read(LIMIT + 1)
-        if len(raw) > LIMIT or release != version:
+        if len(raw) > LIMIT or args.release != version:
             raise ValueError
-        message = advisory(decode(raw), version, run_type)
+        row = decode(raw)
+        message = (advisory(row, version, run_type) if args.command == 'codex'
+                   else native_advisory(args.command, row, version, sensitive))
     except (ValueError, RecursionError, OSError):
         message = 'SkillVeer GAP unsupported event, oversized input or release mismatch'
     # Even on malformed input, the hook returns only a user-visible warning.
-    print(json.dumps({'systemMessage': message}))
+    routine = message.startswith(('SkillVeer READ ', 'SkillVeer MATCH ', 'SkillVeer RESPONSE '))
+    print(json.dumps({} if args.alerts_only and routine else {'systemMessage': message}))
     return 0
 
 
-def command(version, project):
+def command(version, project, host, entry, quiet):
     if getattr(sys, 'frozen', False):
         raise ValueError
-    paths = [Path(sys.executable).resolve(strict=True), Path(sys.argv[0]).resolve(strict=True)]
+    paths = [Path(sys.executable).resolve(strict=True), entry.resolve(strict=True)]
     for path in paths:
+        if host != 'codex' and any(symbol in str(path) for symbol in ('$', '`', '%')):
+            raise ValueError
         if not path.is_file() or not str(path).isprintable() or project in path.parents:
             raise ValueError
     if os.name == 'nt':
@@ -79,27 +133,37 @@ def command(version, project):
         interpreter = '& ' + interpreter
     else:
         interpreter, engine = (shlex.quote(str(path)) for path in paths)
-    return f'{interpreter} -ISB {engine} codex hook --release {version}'
+    suffix = ' --alerts-only' if quiet else ''
+    return f'{interpreter} -ISB {engine} {host} hook --release {version}' + suffix
 
 
-def configuration(version, project=None):
-    cmd = command(version, project)
-    handler = dict(type='command', command=cmd, timeout=10, statusMessage='SkillVeer project review')
-    return dict(hooks={event: [dict(hooks=[handler])] for event in EVENTS})
+def configuration(version, args, entry, project=None):
+    host = args.command
+    cmd = command(version, project, host, entry, args.alerts_only)
+    handler = dict(type='command', command=cmd, timeout=10)
+    if host == 'gemini':
+        handler.update(name='skillveer', timeout=10000)
+    else:
+        handler['statusMessage'] = 'SkillVeer project review'
+        if host == 'claude' and os.name == 'nt':
+            handler['shell'] = 'powershell'
+    return dict(hooks={event: [dict(hooks=[handler])] for event in TARGETS[host][2]})
 
 
-def manage(action, raw, version, doctor):
+def manage(args, version, doctor, entry):
+    raw, action = args.project, args.action
+    dirname, filename, _ = TARGETS[args.command]
     if not Path(raw).is_absolute():
         raise ValueError
     project = doctor.local_path(raw)
-    parent = project / '.codex'
-    target = parent / 'hooks.json'
-    content = (json.dumps(configuration(version, project), indent=2) + '\n').encode('ascii')
+    parent = project / dirname
+    target = parent / filename
+    content = (json.dumps(configuration(version, args, entry, project), indent=2) + '\n').encode('ascii')
     with doctor.directory(project) as root:
         if action == 'install':
             try:
                 if doctor.POSIX:
-                    os.mkdir('.codex', mode=0o700, dir_fd=root)
+                    os.mkdir(dirname, mode=0o700, dir_fd=root)
                 else:
                     parent.mkdir()
             except FileExistsError:
@@ -139,14 +203,14 @@ def manage(action, raw, version, doctor):
             raise
 
 
-def main(args, version, decode, run_type, doctor):
+def main(args, version, decode, run_type, doctor, sensitive, entry):
     if args.action == 'hook':
-        return hook(args.release, version, decode, run_type)
+        return hook(args, version, decode, run_type, sensitive)
     try:
         if args.action == 'config':
-            print(json.dumps(configuration(version), indent=2))
+            print(json.dumps(configuration(version, args, entry), indent=2))
             return 0
-        state = manage(args.action, args.project, version, doctor)
+        state = manage(args, version, doctor, entry)
     except (ValueError, OSError, RuntimeError):
         state = 'unavailable'
     print(json.dumps(dict(state=state, trust='unverified')))

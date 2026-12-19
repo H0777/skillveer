@@ -1,6 +1,10 @@
-# SkillVeer 0.3.0 · Run, build and verify
+# SkillVeer 0.4.0 · Run, build and verify
 
-Use the source at tag `v0.3.0` for this release. The build registers no hooks. Only an explicit [Codex setup command](codex.md) creates project configuration. Never package a local trace, policy, credential, environment or scanner report. Start with a reviewed, complete source tree and use a new output directory each time.
+Use the source at tag `v0.4.0` for this release. The build registers no hooks. Only an explicit [host install command](live.md) creates project configuration. Never package a local trace, policy, credential, environment or scanner report. Start with a reviewed, complete source tree and use a new output directory each time.
+
+## Wheel
+
+Run `python3 -ISB tools/build.py wheel --out out/wheel` in a trusted source checkout. This builds a deterministic, dependency-free Python 3 wheel including the six instruction files. Test in a fresh virtual environment with `python -m pip install --no-index --no-deps out/wheel/skillveer-0.4.0-py3-none-any.whl`, then run `skillveer demo`. Remove managed hooks before uninstalling the wheel. Release installation links include the wheel digest.
 
 ## First-use kit
 
@@ -15,7 +19,7 @@ The kit builder checks the instruction pins first. It creates a new folder, not 
 
 | Distribution | Run from a terminal | Requirement |
 | --- | --- | --- |
-| Source | `python3 -ISB engine/skillveer.py doctor` | Python 3.9+, standard library only. Keep the five scripts together. |
+| Source | `python3 -ISB engine/skillveer.py doctor` | Python 3.9+, standard library only. Keep the six scripts together. |
 | Starter kit | `python3 -ISB out/kit/skillveer.pyz doctor` | Python 3.9+. Includes instructions as a separate directory. |
 | Portable archive | `python3 -ISB out/portable/skillveer.pyz doctor` | Python 3.9+, no package installation. A `.pyz` is not a native executable. |
 | Native test build | `./out/native/skillveer doctor` | Matching OS and architecture; Python is bundled. On Windows use `out\native\skillveer.exe`. |

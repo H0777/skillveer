@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SkillVeer · Skill scanning and tool monitoring across agent harnesses</title>
+  <title>SkillVeer · Skill Passport and live alerts across agent harnesses</title>
   <meta name="description" content="Scan SKILL.md packages locally and check tool requests from any harness that supplies trusted events. Explore Claude Code, Gemini CLI and Codex integrations.">
   <meta name="theme-color" content="#081f1f">
   <link rel="canonical" href="https://h0777.github.io/skillveer/">
@@ -11,7 +11,7 @@
   <link rel="alternate" hreflang="ar" href="https://h0777.github.io/skillveer/ar/">
   <link rel="alternate" hreflang="x-default" href="https://h0777.github.io/skillveer/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="SkillVeer · Skill scanning and tool monitoring across agent harnesses">
+  <meta property="og:title" content="SkillVeer · Skill Passport and live alerts across agent harnesses">
   <meta property="og:description" content="Scan SKILL.md packages locally and check tool requests from any harness that supplies trusted events. Explore Claude Code, Gemini CLI and Codex integrations.">
   <meta property="og:url" content="https://h0777.github.io/skillveer/">
   <meta property="og:site_name" content="SkillVeer">
@@ -20,7 +20,7 @@
   <meta property="og:image:height" content="640">
   <meta property="og:image:alt" content="SkillVeer reviews agent skills across harnesses">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="SkillVeer · Skill scanning and tool monitoring across agent harnesses">
+  <meta name="twitter:title" content="SkillVeer · Skill Passport and live alerts across agent harnesses">
   <meta name="twitter:description" content="Scan SKILL.md packages locally and check tool requests from any harness that supplies trusted events. Explore Claude Code, Gemini CLI and Codex integrations.">
   <meta name="twitter:image" content="https://h0777.github.io/skillveer/assets/social.png">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
@@ -29,7 +29,7 @@
   <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"SkillVeer",
      "url":"https://h0777.github.io/skillveer/","codeRepository":"https://github.com/H0777/skillveer","description":"Scan SKILL.md packages locally and check tool requests from any harness that supplies trusted events. Explore Claude Code, Gemini CLI and Codex integrations.",
-     "programmingLanguage":"Python","runtimePlatform":"Python 3.9+","version":"0.3.0",
+     "programmingLanguage":"Python","runtimePlatform":"Python 3.9+","version":"0.4.0",
      "license":"https://opensource.org/license/mit","inLanguage":"en"}
   </script>
 </head>
@@ -54,11 +54,11 @@
   <div class="dark">
     <div class="hero wrap">
       <div class="intro">
-        <a class="version" href="https://github.com/H0777/skillveer/releases/tag/v0.3.0"><span dir="ltr">v0.3.0</span> Skill scanning and tool monitoring <svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a class="version" href="https://github.com/H0777/skillveer/releases/tag/v0.4.0"><span dir="ltr">v0.4.0</span> Skill Passport and live alerts <svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
         <h1>See what your AI agent <em>asks to do.</em></h1>
         <p>Scan agent skills locally before you use them. Check tool requests from any harness that sends trusted events and get alerts when a request breaks your rules.</p>
         <div class="actions">
-          <a class="button primary" href="https://github.com/H0777/skillveer/releases/download/v0.3.0/SkillVeer-0.3.0-kit.zip"><svg class="icon" aria-hidden="true"><use href="#down"/></svg>Download kit</a>
+          <a class="button primary" href="https://github.com/H0777/skillveer/releases/download/v0.4.0/SkillVeer-0.4.0-kit.zip"><svg class="icon" aria-hidden="true"><use href="#down"/></svg>Download kit</a>
           <a class="link" href="#harnesses">Check compatibility <svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
         <div class="facts" dir="ltr">Python 3.9+ <i></i> MIT <i></i> Windows · macOS · Linux</div>
@@ -95,26 +95,31 @@
 <section id="harnesses" class="wrap harnesses" aria-labelledby="harness-title">
   <div class="kicker">Agent harness compatibility</div>
   <h2 id="harness-title">What works with your agent?</h2>
-  <p>We checked eight installation targets on Windows. <a href="https://github.com/H0777/skillveer/blob/main/docs/install.md">View the test results</a>.</p>
+  <p>We checked eight installation targets on Windows. <a href="https://github.com/H0777/skillveer/blob/main/docs/install.md">View test results</a> and <a href="https://github.com/H0777/skillveer/blob/main/docs/compatibility.md">requirements</a>.</p>
   <ul class="targets" aria-label="Windows installation targets">
     <li>Claude Code</li><li>Cursor</li><li>Gemini CLI</li><li>GitHub Copilot</li><li>Codex</li><li>OpenCode</li><li>Cline</li><li>Grok</li>
   </ul>
   <div class="modes">
     <article><h3>Scan a local skill</h3><p>Use <code>scan</code> to inspect a SKILL.md package before installation. No agent or skill script needs to run. This works even if your harness is missing from the list.</p><a href="https://github.com/H0777/skillveer/blob/main/skills/skillveer/references/review.md">Read the scan guide</a></article>
     <article><h3>Connect any compatible harness</h3><p>Send trusted JSON Lines events to <code>watch</code> to check tool requests against a policy live or from a file. Installing the instructions alone does not start monitoring.</p><a href="https://github.com/H0777/skillveer/blob/main/examples/host.py">Try the example harness</a></article>
-    <article><h3>Use a host integration</h3><p>Import sanitized Claude Code or Gemini CLI observations offline with <code>adapt</code>. Codex can send automatic project alerts after you review its hooks.</p><a href="https://github.com/H0777/skillveer/blob/main/docs/compatibility.md">Check the requirements</a></article>
+    <article><h3>Enable live project alerts</h3><p>Review tool requests in Claude Code, Gemini CLI or Codex using project hooks. The separate <code>adapt</code> command imports sanitized offline events.</p><a href="https://github.com/H0777/skillveer/blob/main/docs/live.md">Setup, verification and removal</a></article>
   </div>
 </section>
 <section id="install" class="start">
   <div class="wrap">
     <div class="kicker">Quick start</div>
     <h2>Try it on your machine.</h2>
-    <p><a href="https://github.com/H0777/skillveer/releases/download/v0.3.0/SkillVeer-0.3.0-kit.zip">Download the kit</a>, <a href="https://github.com/H0777/skillveer/releases/tag/v0.3.0">verify the release</a> and extract it outside your project. Run these commands from the kit folder with Python 3.9 or newer.</p>
+    <p>Install with Python 3.9+ or <a href="https://github.com/H0777/skillveer/releases/download/v0.4.0/SkillVeer-0.4.0-kit.zip">download the portable kit</a> and verify it. Choose a task to copy its command. Live alerts are opt-in per project.</p>
     <div class="guide">
       <div class="tasks" role="group" aria-label="Choose a task">
-        <button data-task="replay" aria-pressed="true"><span>01</span>Replay an alert<svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg></button>
-        <button data-task="scan" aria-pressed="false"><span>02</span>Scan a skill<svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg></button>
-        <button data-task="codex" aria-pressed="false"><span>03</span>Enable Codex alerts<svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg></button>
+        <button data-task="install" aria-pressed="true"><span>01</span>Install the CLI<svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg></button>
+        <button data-task="demo" aria-pressed="false"><span>02</span>Try a passport<svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg></button>
+        <button data-task="passport" aria-pressed="false"><span>03</span>Skill Passport<svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg></button>
+        <button data-task="scan" aria-pressed="false"><span>04</span>Scan a skill<svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg></button>
+        <button data-task="replay" aria-pressed="false"><span>05</span>Replay an alert<svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg></button>
+        <button data-task="claude" aria-pressed="false"><span>06</span>Claude Code<svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg></button>
+        <button data-task="gemini" aria-pressed="false"><span>07</span>Gemini CLI<svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg></button>
+        <button data-task="codex" aria-pressed="false"><span>08</span>Codex<svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg></button>
       </div>
       <div>
         <div class="terminal">
@@ -123,10 +128,10 @@
             <button data-os="unix" aria-pressed="false">macOS / Linux</button>
             <button class="copy" dir="ltr"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">Copy</span></button>
           </div>
-          <pre dir="ltr"><code id="cmd">py -3 -ISB skillveer.pyz watch --policy examples/review.json --events examples/drift.jsonl</code></pre>
+          <pre dir="ltr"><code id="cmd">py -3 -m pip install --user --no-deps "https://github.com/H0777/skillveer/releases/download/v0.4.0/skillveer-0.4.0-py3-none-any.whl#sha256=35f013ef58cf4bc3bb7a54896587195cfd7b8ed87b1622d798f971a2d3f64131"</code></pre>
         </div>
-        <div class="hint" aria-live="polite"><p id="instruction">Expect one match and one alert. Exit code 1 means the sample write broke the agreement. The replay never touches the target file.</p>
-          <a class="link" id="more" href="https://github.com/H0777/skillveer/blob/main/docs/start.md">Read the guide <svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <div class="hint" aria-live="polite"><p id="instruction">Run in a trusted directory outside your project, then try a passport. The wheel includes the engine and instructions. Agent settings stay unchanged.</p>
+          <a class="link" id="more" href="https://github.com/H0777/skillveer/blob/main/docs/install.md">Read the guide <svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
         <noscript><a href="https://github.com/H0777/skillveer/blob/main/docs/codex.md">Enable Codex alerts</a> · <a href="https://github.com/H0777/skillveer/blob/main/skills/skillveer/references/review.md">Scan a skill</a></noscript>
       </div>
@@ -137,9 +142,10 @@
   <div><div class="kicker">How it works</div><h2>Questions</h2></div>
   <div><details><summary>Does SkillVeer block a write?</summary><p>No. An alert describes the request. Your host still decides whether it runs. A write can succeed even after an alert.</p></details>
     <details><summary>What does the demo check?</summary><p>It illustrates the <a href="https://github.com/H0777/skillveer/blob/main/examples/review.json">sample review agreement</a>. You can read files under <code>src/</code>. Writes and reading a project-root <code>.env</code> raise alerts. The simulation uses fixed examples and cannot access your files.</p></details>
-    <details><summary>How are Codex alerts different?</summary><p>After <a href="https://github.com/H0777/skillveer/blob/main/docs/codex.md">one-time project setup</a> and hook review, Codex calls the engine directly. The fixed profile flags all shell requests, even reads, and all patches. It cannot attribute a request to a specific skill. The separate <code>watch</code> command needs events from a trusted host.</p></details>
+    <details><summary>What does a Skill Passport tell me?</summary><p>Review findings, network hints, changes and evidence of permissions or violations. Missing behavior is marked unobserved. A passport cannot certify safety. <a href="https://github.com/H0777/skillveer/blob/main/docs/live.md">Read the guide</a>.</p></details>
+    <details><summary>Can project alerts identify a skill?</summary><p>Claude Code, Gemini CLI and Codex hooks report project activity. Skill attribution requires a trusted event producer. Use <code>--alerts-only</code> to hide routine notices.</p></details>
     <details><summary>What stays local?</summary><p>The Python engine runs locally without an account or telemetry. Scanning reads selected files without executing their scripts. Codex handles its own data and can retain warnings. A clean scan cannot guarantee safety.</p></details>
-    <details><summary>Do I need the skill or the engine?</summary><p>The kit contains both. The Python engine handles scans and Codex alerts. The separate <a href="https://github.com/H0777/skillveer/tree/main/skills/skillveer">skill</a> gives an agent review instructions. Installing those instructions alone does not start monitoring.</p></details></div>
+    <details><summary>Do I need the skill or the engine?</summary><p>The kit contains both. The Python engine handles scans and project alerts. The separate <a href="https://github.com/H0777/skillveer/tree/main/skills/skillveer">skill</a> gives an agent review instructions. Installing those instructions alone does not start monitoring.</p></details></div>
 </section>
 <section class="cta">
   <div class="wrap">

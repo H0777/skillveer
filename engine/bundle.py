@@ -12,7 +12,7 @@ import re
 import stat
 import sys
 
-VERSION = '0.3.0'
+VERSION = '0.4.0'
 LIMIT = 2 * 1024 * 1024
 MAX_TOTAL = 128 * 1024 * 1024
 MAX_ENTRIES = 30000
@@ -273,6 +273,18 @@ def quoted_warning(text, line_start, start, end):
 
 
 def triage(row, loc, text, mode):
+    # Store only a presence bit. Never include URLs or their query strings.
+    if NETWORK.search(text):
+        row['network_hint'] = True
+    if loc == 'SKILL.md' and text.startswith('---'):
+        header = text.split('---', 2)
+        if len(header) == 3:
+            tools = re.search(r'(?im)^allowed-tools:[ \t]*([^\r\n]*)', header[1])
+            if tools:
+                names = re.findall(r'[A-Za-z_]+', tools.group(1).lower())
+                row['tool_hints'] = sorted(set(names) & {
+                    'bash', 'read', 'write', 'edit', 'glob', 'grep', 'webfetch',
+                    'websearch', 'powershell', 'read_file', 'write_file', 'run_shell_command'})
     ext = Path(loc).suffix.lower()
     executable = text.startswith('#!') or (POSIX and mode & 0o111)
     if loc == 'SKILL.md':

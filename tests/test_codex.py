@@ -36,7 +36,7 @@ class Codex(unittest.TestCase):
 
     def hook(self, row):
         data = row if isinstance(row, bytes) else json.dumps(row).encode()
-        reply = self.invoke('hook', '--release', '0.3.0', data=data)
+        reply = self.invoke('hook', '--release', '0.4.0', data=data)
         self.assertEqual(set(reply), {'systemMessage'})
         return reply['systemMessage']
 
@@ -83,7 +83,7 @@ class Codex(unittest.TestCase):
         for groups in content['hooks'].values():
             command = groups[0]['hooks'][0]['command']
             self.assertIn(' -ISB ', command)
-            self.assertIn('codex hook --release 0.3.0', command)
+            self.assertIn('codex hook --release 0.4.0', command)
         self.assertEqual(self.project_cmd('remove')['state'], 'removed')
         self.assertFalse(self.config.exists())
 

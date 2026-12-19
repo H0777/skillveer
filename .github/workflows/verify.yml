@@ -36,6 +36,11 @@ jobs:
         run: python -ISB engine/skillveer.py watch --policy examples/review.json --events examples/match.jsonl
       - name: Run the temporary host example
         run: python -ISB examples/host.py
+      - name: Build the release wheel and exercise its entry point
+        run: |
+          python -ISB tools/build.py wheel --out out/wheel
+          python -m pip install --no-index --no-deps out/wheel/skillveer-0.4.0-py3-none-any.whl
+          skillveer demo --json
       - name: Verify local starter kit
         run: python -ISB tools/build.py kit --out out/kit
       - name: Exercise the starter kit independently
@@ -54,7 +59,7 @@ jobs:
           persist-credentials: false
       - name: Reproduce a private local build context on this disposable runner
         run: |
-          chmod 0600 LICENSE engine/skillveer.py engine/bundle.py engine/sv_doctor.py engine/sv_hooks.py engine/sv_codex.py \
+          chmod 0600 LICENSE engine/skillveer.py engine/bundle.py engine/sv_doctor.py engine/sv_hooks.py engine/sv_codex.py engine/sv_passport.py \
             examples/review.json examples/match.jsonl examples/web-v2.json examples/web-v2.jsonl
       - run: docker build --network=none -t skillveer-check .
       - run: docker run --rm --network=none --read-only --cap-drop=ALL --security-opt=no-new-privileges skillveer-check doctor --json

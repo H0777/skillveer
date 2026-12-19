@@ -1,9 +1,9 @@
 [![SkillVeer لفحص مهارات الوكلاء عبر بيئات التشغيل المختلفة](docs/assets/banner.png)](https://h0777.github.io/skillveer/ar/)
 
-**[جرّب العرض التفاعلي](https://h0777.github.io/skillveer/ar/#demo)** · [نزّل الحزمة](https://github.com/H0777/skillveer/releases/download/v0.3.0/SkillVeer-0.3.0-kit.zip) · [توافق بيئات التشغيل](docs/compatibility.md) · [English](README.md)
+**[جرّب العرض التفاعلي](https://h0777.github.io/skillveer/ar/#demo)** · [نزّل الحزمة](https://github.com/H0777/skillveer/releases/download/v0.4.0/SkillVeer-0.4.0-kit.zip) · [توافق بيئات التشغيل](docs/compatibility.md) · [English](README.md)
 
 [![الاختبارات](https://github.com/H0777/skillveer/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/H0777/skillveer/actions/workflows/verify.yml)
-[![الإصدار 0.3.0](https://img.shields.io/badge/release-v0.3.0-087761)](https://github.com/H0777/skillveer/releases/tag/v0.3.0)
+[![الإصدار 0.4.0](https://img.shields.io/badge/release-v0.4.0-087761)](https://github.com/H0777/skillveer/releases/tag/v0.4.0)
 [![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-17647f)](docs/compatibility.md)
 [![رخصة MIT](https://img.shields.io/badge/license-MIT-344753)](LICENSE)
 
@@ -17,15 +17,41 @@
 | إمكانية تثبيت المهارات | أضف تعليمات المراجعة الاختيارية. [تحقّقنا من التثبيت وتطابق الملفات](docs/install.md) على ويندوز لوجهات Codex وClaude Code وGemini CLI وCursor وGitHub Copilot وOpenCode وCline وGrok. |
 | أحداث أدوات من أي بيئة موثوقة | أرسلها بصيغة [JSON Lines الموحّدة](skills/skillveer/references/events.md) إلى `watch` لحظيًا أو من ملف لمقارنتها باتفاق يخص نسخة المهارة. [جرّب مضيفًا مستقلًا](examples/host.py). |
 | أحداث منقّحة من Claude Code أو Gemini CLI | [استوردها](skills/skillveer/references/hooks.md) عبر `adapt` دون اتصال حي بالبرنامج. |
-| ربط مشروع معتمد داخل Codex | [تلقَّ تنبيهات تلقائية](docs/codex.md) عند طلب أمر طرفية أو تعديل ملف. |
+| ربط معتمد في Claude Code أو Gemini CLI أو Codex | [تلقَّ تنبيهات حية](docs/live.md) لأوامر الطرفية والتعديلات، ولقراءة الملفات ذات الأسماء الحساسة في Claude Code وGemini CLI. |
 
 تثبيت تعليمات المهارة وحده لا يفعّل المراقبة الحية. [راجع متطلبات الربط مع بيئتك](docs/compatibility.md).
 
 يعمل المحرّك محليًا على Windows وmacOS وLinux باستخدام Python دون مكتبات إضافية أو مفتاح API. **التنبيه لا يمنع التنفيذ.**
 
+## التثبيت بأمر واحد
+
+على ويندوز، شغّل هذا الأمر من مجلد موثوق باستخدام Python 3.9 أو أحدث. يثبّت المحرّك وتعليمات المهارة المتطابقة ضمن بيئة المستخدم. تبقى إعدادات الوكلاء كما هي.
+
+```powershell
+py -3 -m pip install --user --no-deps "https://github.com/H0777/skillveer/releases/download/v0.4.0/skillveer-0.4.0-py3-none-any.whl#sha256=35f013ef58cf4bc3bb7a54896587195cfd7b8ed87b1622d798f971a2d3f64131"
+```
+
+جرّب `skillveer demo --lang ar` أو `py -3 -m skillveer demo --lang ar` إذا لم يكن مجلّد الأوامر في PATH. [خيارات التثبيت للأنظمة الأخرى](docs/install.md).
+
+## جواز أمان المهارة
+
+شغّل `skillveer passport --root "C:\Skills\review" --lang ar` لعرض البصمة ومؤشرات الأدوات والاتصالات وأولوية المراجعة والتوصيات. أضف فحصًا سابقًا عبر `--compare` للمقارنة. لإظهار الصلاحيات والمخالفات، قدّم اتفاقًا معتمدًا عبر `--policy` وسجلًا موثوقًا عبر `--events`. [دليل الجواز والتغطية](docs/live.md).
+
+## التنبيهات الحية للمشروع
+
+اختر أمرًا واحدًا حسب وكيلك، واستبدل المسار بمجلد مشروع تملكه. احتفظ بالمحرّك خارجه، وراجع إعدادات الربط في الوكيل ثم وافق على الموثوق منها وافتح جلسة جديدة.
+
+```powershell
+skillveer claude install --project "C:\Work\demo"
+skillveer gemini install --project "C:\Work\demo"
+skillveer codex install --project "C:\Work\demo"
+```
+
+يخفي الخيار `--alerts-only` إشعارات القراءة العادية والمطابقات والردود. عند التعارض يبقى ملف الإعدادات الموجود كما هو. [التحقق والإزالة](docs/live.md) · [نتائج ويندوز](docs/install.md)
+
 ## جرّب مراجعة للقراءة فقط
 
-[جرّب ثلاثة طلبات من المتصفح](https://h0777.github.io/skillveer/ar/#demo) أو شغّل المثال محليًا. نزّل [`SkillVeer-0.3.0-kit.zip`](https://github.com/H0777/skillveer/releases/tag/v0.3.0) ثم [تحقّق من الحزمة](docs/start.md) وفكّها في مجلد خاص جديد خارج مشروعك. يحتوي أرشيف `-skill.zip` الأصغر على التعليمات فقط.
+[جرّب ثلاثة طلبات من المتصفح](https://h0777.github.io/skillveer/ar/#demo) أو شغّل المثال محليًا. نزّل [`SkillVeer-0.4.0-kit.zip`](https://github.com/H0777/skillveer/releases/tag/v0.4.0) ثم [تحقّق من الحزمة](docs/start.md) وفكّها في مجلد خاص جديد خارج مشروعك. يحتوي أرشيف `-skill.zip` الأصغر على التعليمات فقط.
 
 **ويندوز عبر PowerShell** — شغّل الأمر من مجلد الحزمة باستخدام Python 3.9 أو أحدث.
 
@@ -134,7 +160,7 @@ python3 -ISB engine/skillveer.py watch --policy examples/web-v2.json --events ex
 استخدم مجلد المصدر بعد فك الضغط أو استنسخ وسم الإصدار المحدد. لا يضمن استنساخ `main` الحصول على الإصدار نفسه:
 
 ```sh
-git clone --branch v0.3.0 --single-branch https://github.com/H0777/skillveer.git
+git clone --branch v0.4.0 --single-branch https://github.com/H0777/skillveer.git
 cd skillveer
 python3 -ISB examples/host.py
 ```
@@ -208,7 +234,7 @@ python3 -ISB engine/skillveer.py watch --policy examples/review.json --events ex
 <details>
 <summary><strong>حدود التوافق</strong></summary>
 
-**وكيلك غير مذكور في دليل التثبيت؟** إذا كان يسمح بتشغيل محرّك محلّي راجعه المالك، يمكنك فحص مهارة ضمن النطاق المسموح حتى لو لم يرسل الوكيل أحداث أدواته. عندها لا تتوفر مراقبة السلوك. راجع [أسس التوافق للإصدار 0.3.0](docs/compatibility.md) أو [المتطلبات بصيغة JSON](docs/compatibility.json).
+**وكيلك غير مذكور في دليل التثبيت؟** إذا كان يسمح بتشغيل محرّك محلّي راجعه المالك، يمكنك فحص مهارة ضمن النطاق المسموح حتى لو لم يرسل الوكيل أحداث أدواته. عندها لا تتوفر مراقبة السلوك. راجع [أسس التوافق للإصدار 0.4.0](docs/compatibility.md) أو [المتطلبات بصيغة JSON](docs/compatibility.json).
 
 يستهدف المحرّك المحمول Linux وmacOS وWindows، ولا يعتمد على لغة مشروعك. تحدّد [خطة البناء](docs/build.md) البيئات المستهدفة، وتفصل [نتائج التثبيت](docs/install.md) بين نسخ الملفات واكتشاف المهارة وتشغيل المحرّك.
 

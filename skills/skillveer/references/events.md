@@ -4,7 +4,7 @@
 
 ## Format 2 and migration
 
-Version 1 policies are still accepted, including their original path semantics. **Do not change the version on an approved policy in place.** Review a new unapproved draft separately. `draft` accepts one complete scan from `0.1.0` or `0.3.0` and creates format 2. A comparison baseline is different: `scan --compare` still requires the current scanner version.
+Version 1 policies are still accepted, including their original path semantics. **Do not change the version on an approved policy in place.** Review a new unapproved draft separately. `draft` accepts one complete scan from `0.1.0`, `0.3.0` or `0.4.0` and creates format 2. A comparison baseline is different: `scan --compare` still requires the current scanner version.
 
 | `draft --profile` | Suggested read roots |
 | --- | --- |

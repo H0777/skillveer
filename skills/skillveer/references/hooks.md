@@ -1,5 +1,9 @@
 # Hook observations
 
+## Live project alerts in 0.4.0
+
+With explicit owner setup, Claude Code reports PreToolUse, PostToolUse and PostToolUseFailure. Gemini CLI reports BeforeTool and AfterTool. Both can report session start. These are project-wide notices, independent of the offline importer below. Review host trust, project scope and callback visibility separately. A missing callback gives no evidence. Reads use name hints only. All shell requests, writes and unknown tools require review. The optional alerts-only profile omits ordinary read notices and response notices. No commands or arguments are included in notices. Do not infer a skill identity, permission or verified outcome. Never install hooks as part of a package review.
+
 ## Local Codex alerts
 
 With separate owner setup, Codex calls the external engine for project tool requests. Its fixed profile flags patches, terminals and unrecognized tools. A response notice cannot establish success. These callbacks do not identify a skill or prove that a version was loaded. Do not associate them with a particular skill or convert them into a trusted trace. Keep host approval separate. A configured file or a session-start notice alone cannot prove tool coverage.

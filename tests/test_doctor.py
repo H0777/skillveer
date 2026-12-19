@@ -42,7 +42,7 @@ class Doctor(unittest.TestCase):
         data = json.loads(self.cli('--json', *args, code=code))
         self.assertEqual(data['exit'], code)
         self.assertEqual(data['monitoring'], 'unverified')
-        self.assertEqual(data['version'], '0.3.0')
+        self.assertEqual(data['version'], '0.4.0')
         return data
 
     def test_default_only_reports_runtime(self):
@@ -204,7 +204,7 @@ class Doctor(unittest.TestCase):
 
     def test_readable_doctor_distinguishes_hints_from_monitoring(self):
         plain = self.cli()
-        for text in ('SkillVeer 0.3.0', 'Python', 'Monitoring: unverified',
+        for text in ('SkillVeer 0.4.0', 'Python', 'Monitoring: unverified',
                      'watch requires trusted events', 'scan', 'review', 'draft'):
             self.assertIn(text, plain)
         (self.project / 'pubspec.yaml').touch()

@@ -79,6 +79,20 @@ class Site(unittest.TestCase):
                         local = SITE / full[len(BASE):]
                         self.assertTrue((local / 'index.html' if local.is_dir() else local).is_file(), full)
 
+    def test_install_and_live_guides_are_published_together(self):
+        script = (SITE / 'assets/site.js').read_text(encoding='utf-8')
+        wheel = re.search(r'https://github.com/H0777/skillveer/releases/download/v0\.4\.0/'
+                          r'skillveer-0\.4\.0-py3-none-any\.whl#sha256=[0-9a-f]{64}', script)
+        self.assertIsNotNone(wheel)
+        for url in PAGES.values():
+            page = Page(SITE / url[len(BASE):] / 'index.html')
+            tasks = [a['data-task'] for tag, a in page.tags if tag == 'button' and 'data-task' in a]
+            self.assertCountEqual(tasks, ['install', 'demo', 'passport', 'replay', 'scan', 'claude', 'gemini', 'codex'])
+            self.assertIn(wheel.group(), page.source)
+            self.assertIn(REPO + 'blob/main/docs/live.md', page.source)
+        for file in ('README.md', 'README.ar.md', 'docs/install.md'):
+            self.assertIn(wheel.group(), (ROOT / file).read_text(encoding='utf8'))
+
     def test_harness_options_link_to_evidence_in_both_languages(self):
         targets = ('Claude Code', 'Cursor', 'Gemini CLI', 'GitHub Copilot',
                    'Codex', 'OpenCode', 'Cline', 'Grok')

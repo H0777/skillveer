@@ -1,9 +1,9 @@
 [![SkillVeer — review agent skills across harnesses](docs/assets/banner.png)](https://h0777.github.io/skillveer/)
 
-**[Try the demo](https://h0777.github.io/skillveer/#demo)** · [Download the kit](https://github.com/H0777/skillveer/releases/download/v0.3.0/SkillVeer-0.3.0-kit.zip) · [Harness compatibility](docs/compatibility.md) · [العربية](README.ar.md)
+**[Try the demo](https://h0777.github.io/skillveer/#demo)** · [Download the kit](https://github.com/H0777/skillveer/releases/download/v0.4.0/SkillVeer-0.4.0-kit.zip) · [Harness compatibility](docs/compatibility.md) · [العربية](README.ar.md)
 
 [![Verify](https://github.com/H0777/skillveer/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/H0777/skillveer/actions/workflows/verify.yml)
-[![Release 0.3.0](https://img.shields.io/badge/release-v0.3.0-087761)](https://github.com/H0777/skillveer/releases/tag/v0.3.0)
+[![Release 0.4.0](https://img.shields.io/badge/release-v0.4.0-087761)](https://github.com/H0777/skillveer/releases/tag/v0.4.0)
 [![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-17647f)](docs/compatibility.md)
 [![MIT license](https://img.shields.io/badge/license-MIT-344753)](LICENSE)
 
@@ -17,15 +17,41 @@
 | Support for installing agent skills | Add the optional review instructions. We [verified the installer and files](docs/install.md) for Codex, Claude Code, Gemini CLI, Cursor, GitHub Copilot, OpenCode, Cline and Grok on Windows. |
 | Tool events from any trusted harness | Stream [normalized JSON Lines](skills/skillveer/references/events.md) to `watch` or replay them against a version-specific policy. Try the [standalone example harness](examples/host.py). |
 | Sanitized Claude Code or Gemini CLI observations | [Import offline](skills/skillveer/references/hooks.md) using `adapt`. |
-| Approved Codex project hooks | [Receive automatic project alerts](docs/codex.md) for shell commands and patches. |
+| Trusted Claude Code, Gemini CLI or Codex hooks | [Receive live project alerts](docs/live.md) for writes and shell requests, plus sensitive native file reads on Claude Code and Gemini CLI. |
 
 Installing the instructions alone does not start live monitoring. [Check the requirements for your harness](docs/compatibility.md).
 
 The Python CLI runs locally on Windows, macOS and Linux. It needs no API key or third-party runtime packages. **Alerts do not block execution.**
 
+## Install in one command
+
+Run in a trusted directory with Python 3.9+ on Windows. The wheel includes the CLI and matching instruction files. Host registration is optional.
+
+```powershell
+py -3 -m pip install --user --no-deps "https://github.com/H0777/skillveer/releases/download/v0.4.0/skillveer-0.4.0-py3-none-any.whl#sha256=35f013ef58cf4bc3bb7a54896587195cfd7b8ed87b1622d798f971a2d3f64131"
+```
+
+Run `skillveer demo` for a disposable example or `py -3 -m skillveer demo` if Scripts is outside PATH. See [installation options for Linux, macOS and Windows](docs/install.md).
+
+## Skill Passport
+
+Run `skillveer passport --root "C:\Skills\review"` to see the fingerprint, tool hints, network indicators, review priority and next steps. Supply a trusted previous scan with `--compare`, or an approved `--policy` with normalized `--events` for version-bound permissions and observed violations. [Read the passport guide](docs/live.md).
+
+## Live project alerts
+
+Choose one command. Keep the engine outside the project, replace the example path, inspect the settings, approve trusted hooks in the host and start a new session.
+
+```powershell
+skillveer claude install --project "C:\Work\demo"
+skillveer gemini install --project "C:\Work\demo"
+skillveer codex install --project "C:\Work\demo"
+```
+
+Use `--alerts-only` to hide routine reads, matches and response notices. Existing settings are preserved on conflict. [Verification and removal](docs/live.md) · [Windows test results](docs/install.md)
+
 ## Try a read-only review
 
-[Try three sample requests in your browser](https://h0777.github.io/skillveer/#demo) or run the same policy offline. Download [`SkillVeer-0.3.0-kit.zip`](https://github.com/H0777/skillveer/releases/tag/v0.3.0), [verify the archive](docs/start.md) and extract it into a new private directory outside your project. The smaller `-skill.zip` contains instructions only.
+[Try three sample requests in your browser](https://h0777.github.io/skillveer/#demo) or run the same policy offline. Download [`SkillVeer-0.4.0-kit.zip`](https://github.com/H0777/skillveer/releases/tag/v0.4.0), [verify the archive](docs/start.md) and extract it into a new private directory outside your project. The smaller `-skill.zip` contains instructions only.
 
 **Windows · PowerShell** — run from the extracted kit with Python 3.9+.
 
@@ -133,7 +159,7 @@ The second command intentionally exits `1`: `app/blog/[slug]/page.tsx` matches, 
 Use the extracted source archive or clone the exact release tag. The `main` branch can change after publication.
 
 ```sh
-git clone --branch v0.3.0 --single-branch https://github.com/H0777/skillveer.git
+git clone --branch v0.4.0 --single-branch https://github.com/H0777/skillveer.git
 cd skillveer
 python3 -ISB examples/host.py
 ```
@@ -203,7 +229,7 @@ A missing policy, changed fingerprint or unfinished trace produces a coverage ga
 <details>
 <summary><strong>What works where</strong></summary>
 
-**Host not listed in the install guide?** If it permits a trusted local CLI, you can review a skill in the approved scope even when the host cannot report tool events. In that case, behavior remains unobserved. See the [0.3.0 compatibility plan](docs/compatibility.md) or the [machine-readable requirements](docs/compatibility.json).
+**Host not listed in the install guide?** If it permits a trusted local CLI, you can review a skill in the approved scope even when the host cannot report tool events. In that case, behavior remains unobserved. See the [0.4.0 compatibility plan](docs/compatibility.md) or the [machine-readable requirements](docs/compatibility.json).
 
 The portable engine targets Linux, macOS and Windows regardless of project language. The [build matrix](docs/build.md) lists targets; the [installation results](docs/install.md) distinguish copying files, discovering a skill and running the engine.
 

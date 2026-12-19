@@ -10,7 +10,7 @@ import stat
 import sys
 from unicodedata import normalize
 
-VERSION = '0.3.0'
+VERSION = '0.4.0'
 MAX_ENTRIES = 1024
 POSIX = os.name == 'posix'
 AGENTS = {'hermes': 'Hermes', 'codex': 'Codex', 'claude': 'Claude', 'gemini': 'Gemini',
@@ -145,11 +145,11 @@ def skills(raw):
 # Pin the published instructions, not data from the inspected directory.
 INSTRUCTIONS = {
     'LICENSE': '5ef31cc10ed297a659a5ff9a0fb1ea4cc0ab8457c7088273f324e5695cec947d',
-    'SKILL.md': 'fb82aaa435abbe95dca42c0992e7026bb5a4c71962610ae1052e2d56a6158cb6',
-    'references/doctor.md': '222941408c9a710b46c683c74af0bff2c7c4df9c08c8259dad16ce5154cbf159',
-    'references/events.md': 'cd78228514a9949700c15004b518832ba7720f6a0111adf6846405eafc0f91ae',
-    'references/hooks.md': 'e689a26b7d54b7c4a15a3ca72dbc40449670adf8fcbedbf0bf05401179b79600',
-    'references/review.md': 'd3a8afa59ba174ac28ea93abc8be5fbabaa7e8ca6a990a7a843d355877369573',
+    'SKILL.md': '2ea9283bd8d68d703a2c18600e19fc74f6b7dbc1e2dbc8b3b832775491b85363',
+    'references/doctor.md': '559bffb6b28939aaeb41935c8465f9024020ceb84563bac949141804df512e35',
+    'references/events.md': '80cf5eabf0803dab6bd09a644ee9225474e866a2a824c60e47802972c29b5227',
+    'references/hooks.md': 'de612c584cbf420e7d80fafb258183cd3f6b8d0000a7b3fb472bc25ec7aaafee',
+    'references/review.md': '141b02f5ffeb870ed987defc63644e2c90fde6ae555e4d616bcd7ae649bb581c',
 }
 MAX_DOCUMENT = 64 * 1024
 

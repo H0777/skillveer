@@ -1,4 +1,4 @@
-# SkillVeer 0.3.0 · أسس التوافق | Compatibility plan
+# SkillVeer 0.4.0 · أسس التوافق | Compatibility plan
 
 **نطاق الإصدار المستقر هو المحرّك المحمول.** راجع [نتائج الاختبارات](install.md) لمعرفة البيئات التي اختُبرت فعليًا. اختر طريقة الربط حسب ما يتيحه المضيف، حتى لو لم يرد اسمه في قائمة المثبّتات. يصف [ملف التوافق](compatibility.json) المتطلبات فقط. لا يشغّل أوامر ولا يمنح إذنًا ولا يثبت أن منصة معيّنة قد اختُبرت.
 
@@ -8,7 +8,7 @@
 | --- | --- | --- |
 | Python 3.9 أو أحدث ومكتبة Python القياسية | المصدر أو `skillveer.pyz` للفحص المحلي وإعداد مسودة. لا تحتاج إلى وكيل أو حساب أو شبكة. | لغة المشروع لا تحدد صلاحيات القراءة. المسودة غير معتمدة. |
 | مضيف يقبل `SKILL.md` ومراجعه | ثبّت التعليمات وحدها بموافقة المضيف. ليجري الوكيل فحصًا يحتاج إلى محرّك مطابق راجعه المالك، وإذن تشغيل ونطاق محدد. | ظهور المهارة لا يعني أن المحرّك موجود أو أن المراقبة تعمل. |
-| مضيف Codex محلي يسمح بربط الأدوات | [تنبيهات المشروع](codex.md) بعد مراجعة المالك | لا يثبت الحدث هوية المهارة أو نجاح التنفيذ. |
+| مشروع موثوق في Claude Code أو Gemini CLI أو Codex | [تنبيهات المشروع](live.md) بعد مراجعة المالك | لا يثبت الحدث هوية المهارة أو نجاح التنفيذ. |
 | مصدر موثوق يربط الطلبات ونتائجها بالنسخة المحمّلة | يقارن `watch` الأحداث الموحّدة باتفاق اعتمده المالك، من ملف أو تدفّق. | من دون المصدر لا يمكن الحكم على سلوك الوكيل. غياب الأحداث ليس نجاحًا. |
 | أحداث منقّحة من مصدر موثوق بصيغة `claude` أو `gemini` | يقارن `adapt` البيانات المحدّدة في [دليل الاستيراد](../skills/skillveer/references/hooks.md) باتفاق اعتمده المالك. | لا تُرسل المحادثات الخام. الاستيراد ليس ربطًا حيًا. |
 
@@ -22,13 +22,13 @@
 
 ## Integration by capability
 
-The stable `0.3.0` interface covers the portable engine. See [observed results](install.md) for the environments tested. A new host can use any applicable row below without a host-specific importer. The [JSON descriptor](compatibility.json) is data for integrators, not an installer, a policy or a runtime input. Paths identify files relative to the source tree or, for `kit_entry`, the extracted kit. Never use the descriptor to select a trusted executable.
+The stable `0.4.0` interface covers the portable engine. See [observed results](install.md) for the environments tested. A new host can use any applicable row below without a host-specific importer. The [JSON descriptor](compatibility.json) is data for integrators, not an installer, a policy or a runtime input. Paths identify files relative to the source tree or, for `kit_entry`, the extracted kit. Never use the descriptor to select a trusted executable.
 
 | Capability | Interface | Boundary |
 | --- | --- | --- |
-| Local Python 3.9+ and standard library | Source or `.pyz`: `doctor`, `scan`, `draft` | No host, network or account required. A draft is never approval. |
+| Local Python 3.9+ and standard library | Source or `.pyz`: `doctor`, `scan`, `draft`, `passport`, `demo` | No host, network or account required. A draft is never approval. |
 | Host accepts the instruction directory | Install only `skills/skillveer`. Agent execution needs a matching, independently trusted engine, permission and an explicit scope. | Discovery, permission to run and event capture are separate. Stop on refusal. |
-| Local Codex with trusted project hooks | [Project alerts](codex.md) use native callbacks. | No skill attribution or verified outcomes. |
+| Claude Code, Gemini CLI or Codex with trusted project hooks | [Project alerts](live.md) use native callbacks. | No skill attribution or verified outcomes. |
 | Trusted producer and owner-approved agreement | `watch` accepts normalized UTF-8 JSON Lines from a file or stdin. | No events means no behavioral evidence. A replay does not demonstrate live capture. |
 | Trusted, sanitized `claude` or `gemini` observations and agreement | `adapt` accepts only the documented [offline projections](../skills/skillveer/references/hooks.md). | Not raw logs, a live hook or proof that a host is connected. |
 

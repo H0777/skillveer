@@ -29,7 +29,7 @@
   <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"SkillVeer",
      "url":"https://h0777.github.io/skillveer/ar/","codeRepository":"https://github.com/H0777/skillveer","description":"افحص مهارات الوكلاء محليًا وقارن طلبات الأدوات باتفاقك عبر أي بيئة ترسل أحداثًا موثوقة. تعرّف على طرق الربط مع Claude Code وGemini CLI وCodex.",
-     "programmingLanguage":"Python","runtimePlatform":"Python 3.9+","version":"0.3.0",
+     "programmingLanguage":"Python","runtimePlatform":"Python 3.9+","version":"0.4.0",
      "license":"https://opensource.org/license/mit","inLanguage":"ar"}
   </script>
 </head>
@@ -54,11 +54,11 @@
   <div class="dark">
     <div class="hero wrap">
       <div class="intro">
-        <a class="version" href="https://github.com/H0777/skillveer/releases/tag/v0.3.0"><span dir="ltr">v0.3.0</span> فحص المهارات ومراقبة الأدوات <svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a class="version" href="https://github.com/H0777/skillveer/releases/tag/v0.4.0"><span dir="ltr">v0.4.0</span> جواز أمان المهارة والتنبيهات الحية <svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
         <h1>اعرف ما يطلبه وكيلك <em>قبل التنفيذ.</em></h1>
         <p>افحص مهارات الوكلاء محليًا قبل استخدامها. راقب طلبات الأدوات من أي بيئة تشغيل ترسل أحداثًا موثوقة، وتلقَّ تنبيهًا عند تجاوز حدود المهمة.</p>
         <div class="actions">
-          <a class="button primary" href="https://github.com/H0777/skillveer/releases/download/v0.3.0/SkillVeer-0.3.0-kit.zip"><svg class="icon" aria-hidden="true"><use href="#down"/></svg>تحميل الحزمة</a>
+          <a class="button primary" href="https://github.com/H0777/skillveer/releases/download/v0.4.0/SkillVeer-0.4.0-kit.zip"><svg class="icon" aria-hidden="true"><use href="#down"/></svg>تحميل الحزمة</a>
           <a class="link" href="#harnesses">توافق الوكلاء <svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
         <div class="facts" dir="ltr">Python 3.9+ <i></i> MIT <i></i> Windows · macOS · Linux</div>
@@ -95,26 +95,31 @@
 <section id="harnesses" class="wrap harnesses" aria-labelledby="harness-title">
   <div class="kicker">توافق بيئات تشغيل الوكلاء</div>
   <h2 id="harness-title">كيف يعمل مع وكيلك؟</h2>
-  <p>اختبرنا تثبيت ملفات المهارة على ويندوز لثماني وجهات. <a href="https://github.com/H0777/skillveer/blob/main/docs/install.md">نتائج التثبيت والفحص</a> توضّح ما تحقّقنا منه لكل وجهة.</p>
+  <p>اختبرنا تثبيت ملفات المهارة على ويندوز لثماني وجهات. <a href="https://github.com/H0777/skillveer/blob/main/docs/install.md">راجع نتائج التثبيت</a> و<a href="https://github.com/H0777/skillveer/blob/main/docs/compatibility.md">متطلبات الربط</a>.</p>
   <ul class="targets" dir="ltr" aria-label="وجهات تثبيت المهارة على ويندوز">
     <li>Claude Code</li><li>Cursor</li><li>Gemini CLI</li><li>GitHub Copilot</li><li>Codex</li><li>OpenCode</li><li>Cline</li><li>Grok</li>
   </ul>
   <div class="modes">
     <article><h3>فحص أي مهارة محلية</h3><p>افحص حزمة <bdi>SKILL.md</bdi> عبر <code>scan</code> قبل تثبيتها دون تشغيل الوكيل أو سكربتات المهارة. يعمل الفحص حتى لو لم تُذكر بيئتك هنا.</p><a href="https://github.com/H0777/skillveer/blob/main/skills/skillveer/references/review.md">دليل الفحص المحلي</a></article>
     <article><h3>مراقبة من أي بيئة متوافقة</h3><p>أرسل أحداث الأدوات الموثوقة بصيغة <bdi>JSON Lines</bdi> إلى <code>watch</code> لمقارنتها بالاتفاق لحظيًا أو من ملف. تثبيت التعليمات وحده لا يبدأ المراقبة.</p><a href="https://github.com/H0777/skillveer/blob/main/examples/host.py">مثال عملي لمضيف مستقل</a></article>
-    <article><h3>الربط مع وكيل محدّد</h3><p>يستورد <code>adapt</code> أحداثًا منقّحة من Claude Code وGemini CLI دون اتصال حي. يوفّر Codex تنبيهات تلقائية للمشروع بعد مراجعة إعدادات الربط.</p><a href="https://github.com/H0777/skillveer/blob/main/docs/compatibility.md">متطلبات الربط</a></article>
+    <article><h3>تنبيهات المشروع الحية</h3><p>فعّل الربط في Claude Code أو Gemini CLI أو Codex لمراجعة طلبات الأدوات. ويستورد <code>adapt</code> سجلات منقّحة بشكل منفصل.</p><a href="https://github.com/H0777/skillveer/blob/main/docs/live.md">الربط والتحقّق والإزالة</a></article>
   </div>
 </section>
 <section id="install" class="start">
   <div class="wrap">
     <div class="kicker">البدء السريع</div>
     <h2>جرّبه على جهازك.</h2>
-    <p><a href="https://github.com/H0777/skillveer/releases/download/v0.3.0/SkillVeer-0.3.0-kit.zip">حمّل الحزمة</a> و<a href="https://github.com/H0777/skillveer/releases/tag/v0.3.0">تحقّق من الإصدار</a>، ثم فك الضغط خارج مشروعك. شغّل الأوامر من مجلد الحزمة باستخدام <bdi>Python 3.9</bdi> أو أحدث.</p>
+    <p>ثبّت المحرّك باستخدام Python 3.9 أو أحدث، أو <a href="https://github.com/H0777/skillveer/releases/download/v0.4.0/SkillVeer-0.4.0-kit.zip">حمّل الحزمة المحمولة</a> وتحقّق منها. اختر مهمة لنسخ أمرها. فعّل الربط لكل مشروع على حدة.</p>
     <div class="guide">
       <div class="tasks" role="group" aria-label="اختر المهمة">
-        <button data-task="replay" aria-pressed="true"><span>01</span>تجربة تنبيه<svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg></button>
-        <button data-task="scan" aria-pressed="false"><span>02</span>فحص مهارة<svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg></button>
-        <button data-task="codex" aria-pressed="false"><span>03</span>تفعيل تنبيهات Codex<svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg></button>
+        <button data-task="install" aria-pressed="true"><span>01</span>تثبيت المحرّك<svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg></button>
+        <button data-task="demo" aria-pressed="false"><span>02</span>تجربة الجواز<svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg></button>
+        <button data-task="passport" aria-pressed="false"><span>03</span>جواز مهارة<svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg></button>
+        <button data-task="scan" aria-pressed="false"><span>04</span>فحص مهارة<svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg></button>
+        <button data-task="replay" aria-pressed="false"><span>05</span>تجربة تنبيه<svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg></button>
+        <button data-task="claude" aria-pressed="false"><span>06</span>Claude Code<svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg></button>
+        <button data-task="gemini" aria-pressed="false"><span>07</span>Gemini CLI<svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg></button>
+        <button data-task="codex" aria-pressed="false"><span>08</span>Codex<svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg></button>
       </div>
       <div>
         <div class="terminal">
@@ -123,10 +128,10 @@
             <button data-os="unix" aria-pressed="false">macOS / Linux</button>
             <button class="copy" dir="rtl"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">نسخ</span></button>
           </div>
-          <pre dir="ltr"><code id="cmd">py -3 -ISB skillveer.pyz watch --policy examples/review.json --events examples/drift.jsonl --lang ar</code></pre>
+          <pre dir="ltr"><code id="cmd">py -3 -m pip install --user --no-deps "https://github.com/H0777/skillveer/releases/download/v0.4.0/skillveer-0.4.0-py3-none-any.whl#sha256=35f013ef58cf4bc3bb7a54896587195cfd7b8ed87b1622d798f971a2d3f64131"</code></pre>
         </div>
-        <div class="hint" aria-live="polite"><p id="instruction">سترى مطابقة واحدة وتنبيهًا واحدًا. يعني رمز الخروج 1 أن طلب الكتابة خالف الاتفاق. لا تلمس التجربة الملف المذكور في السجل.</p>
-          <a class="link" id="more" href="https://github.com/H0777/skillveer/blob/main/docs/start.md">اقرأ الدليل <svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <div class="hint" aria-live="polite"><p id="instruction">يثبّت الأمر المحرّك والتعليمات معًا. شغّله من مجلد موثوق خارج المشروع، ثم اختر تجربة الجواز. لا يغيّر التثبيت إعدادات الوكلاء.</p>
+          <a class="link" id="more" href="https://github.com/H0777/skillveer/blob/main/docs/install.md">اقرأ الدليل <svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
         <noscript><a href="https://github.com/H0777/skillveer/blob/main/docs/codex.md">تفعيل تنبيهات Codex</a> · <a href="https://github.com/H0777/skillveer/blob/main/skills/skillveer/references/review.md">فحص مهارة</a></noscript>
       </div>
@@ -137,9 +142,10 @@
   <div><div class="kicker">طريقة العمل</div><h2>أسئلة شائعة</h2></div>
   <div><details><summary>هل يمنع SkillVeer تعديل الملف؟</summary><p>لا. يصف التنبيه الطلب، ويقرر البرنامج المضيف السماح بالتنفيذ أو منعه. قد ينجح التعديل بعد ظهور التنبيه.</p></details>
     <details><summary>ما الذي تفحصه التجربة؟</summary><p>توضح التجربة <a href="https://github.com/H0777/skillveer/blob/main/examples/review.json">اتفاقًا نموذجيًا</a> يسمح بقراءة الملفات داخل <code>src/</code>. يظهر تنبيه عند طلب الكتابة أو قراءة ملف <code>.env</code> من جذر المشروع. تستخدم المحاكاة أمثلة ثابتة ولا تصل إلى ملفاتك.</p></details>
-    <details><summary>كيف تختلف تنبيهات Codex؟</summary><p>بعد <a href="https://github.com/H0777/skillveer/blob/main/docs/codex.md">الإعداد ومراجعة الربط</a>، يستدعي Codex المحرّك تلقائيًا. تشمل التنبيهات طلبات التعديل وكل أوامر الطرفية حتى عند القراءة. لا تحدد هذه التنبيهات المهارة المسؤولة عن الطلب. أما أمر <code>watch</code> فيحتاج إلى أحداث يرسلها مصدر موثوق.</p></details>
+    <details><summary>ماذا يوضّح جواز أمان المهارة؟</summary><p>يجمع مؤشرات الفحص والتغييرات والصلاحيات والمخالفات وفق الأدلة التي تقدّمها. لا يضمن سلامة المهارة. <a href="https://github.com/H0777/skillveer/blob/main/docs/live.md">دليل الجواز</a></p></details>
+    <details><summary>هل تكشف التنبيهات هوية المهارة؟</summary><p>تنبيهات Claude Code وGemini CLI وCodex تخص المشروع. لمراقبة نسخة محدّدة من المهارة يحتاج المحرّك إلى أحداث موثوقة تربط الطلبات بها. الخيار <code>--alerts-only</code> يخفي الإشعارات الروتينية.</p></details>
     <details><summary>هل تغادر بياناتي الجهاز؟</summary><p>يعمل محرّك Python محليًا دون حساب أو إرسال بيانات استخدام. يقرأ ملفات الفحص المحددة دون تشغيل سكربتاتها. يدير Codex بياناته بنفسه وقد يحتفظ بالتنبيهات. لا تضمن نتيجة الفحص سلامة الملفات.</p></details>
-    <details><summary>هل أحتاج إلى المهارة أم المحرّك؟</summary><p>تضم الحزمة كليهما. استخدم المحرّك للفحص وتنبيهات Codex. <a href="https://github.com/H0777/skillveer/tree/main/skills/skillveer">المهارة المنفصلة</a> تعليمات مراجعة للوكيل، ولا يبدأ الرصد بتثبيتها وحدها.</p></details></div>
+    <details><summary>هل أحتاج إلى المهارة أم المحرّك؟</summary><p>تضم الحزمة كليهما. استخدم المحرّك للفحص وتنبيهات المشروع. <a href="https://github.com/H0777/skillveer/tree/main/skills/skillveer">المهارة المنفصلة</a> تعليمات مراجعة للوكيل، ولا يبدأ الرصد بتثبيتها وحدها.</p></details></div>
 </section>
 <section class="cta">
   <div class="wrap">

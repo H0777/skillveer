@@ -5,6 +5,7 @@
 !engine/sv_doctor.py
 !engine/sv_hooks.py
 !engine/sv_codex.py
+!engine/sv_passport.py
 !LICENSE
 !examples/
 !examples/review.json

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.0 · 2026-12-19
+
+- Added Skill Passport for a single local package. Combine static findings, effective version, shared-file changes, approved scopes, tool hints, possible network references and attributed trace outcomes. Missing evidence is explicit. The disposable `demo` exercises a successful but disallowed write.
+- Added project-local Claude Code and Gemini CLI hooks alongside Codex. Each host supports install, config, status, removal and optional `--alerts-only`. No callback blocks execution or claims skill attribution. See [the live guide](docs/live.md).
+- Added a dependency-free wheel for one-command installation from GitHub. Keep host registration and hook trust explicit. The portable kit remains available.
+- Upgrade in a clean directory. Remove previous managed hooks with the old engine and options first. Use the matching instructions. Re-scan for comparisons. Draft accepts structurally compatible 0.3.0 scans as well as 0.1.0 and 0.4.0 inputs. A version change never transfers approval.
+- Tested native CLI dispatch with Claude Code 2.1.353 and Gemini CLI 0.74.1 on Windows 11 x64 using local model fixtures. See [test boundaries](docs/install.md).
+
 ## 0.3.0 · Stable · 2026-12-19
 
 [Downloads](https://github.com/H0777/skillveer/releases/tag/v0.3.0) · [Codex setup / تفعيل التنبيهات](docs/codex.md)

@@ -1,6 +1,6 @@
 # SkillVeer · Press kit and community guide
 
-[Harness compatibility](https://h0777.github.io/skillveer/#harnesses) · [Interactive demo](https://h0777.github.io/skillveer/#demo) · [تجربة بالعربية](https://h0777.github.io/skillveer/ar/#demo) · [Source](https://github.com/H0777/skillveer) · [Release kit](https://github.com/H0777/skillveer/releases/tag/v0.3.0)
+[Harness compatibility](https://h0777.github.io/skillveer/#harnesses) · [Interactive demo](https://h0777.github.io/skillveer/#demo) · [تجربة بالعربية](https://h0777.github.io/skillveer/ar/#demo) · [Source](https://github.com/H0777/skillveer) · [Release kit](https://github.com/H0777/skillveer/releases/tag/v0.4.0)
 
 [![SkillVeer social card](../assets/social.png)](https://h0777.github.io/skillveer/assets/social.png)
 
@@ -73,7 +73,7 @@ Follow the [Show HN guidelines](https://news.ycombinator.com/showhn.html) and [s
 
 Start with two questions. Did the agent request an allowed operation? Did the host complete it? A single success indicator cannot answer both.
 
-[Download and verify the starter kit](https://github.com/H0777/skillveer/releases/tag/v0.3.0). Extract it outside your projects, open that directory and use Python 3.9 or later. On Windows, replace `python3` with `py -3`.
+[Download and verify the starter kit](https://github.com/H0777/skillveer/releases/tag/v0.4.0). Extract it outside your projects, open that directory and use Python 3.9 or later. On Windows, replace `python3` with `py -3`.
 
 ```sh
 python3 -ISB skillveer.pyz watch --policy examples/review.json --events examples/match.jsonl
@@ -90,7 +90,7 @@ Live [Codex project hooks](https://github.com/H0777/skillveer/blob/main/docs/cod
 
 - **Name** — SkillVeer
 - **Tagline** — Review skills and tool requests across agent harnesses
-- **Description** — Scan skills locally. Check trusted tool events from any compatible harness against a policy. Explore offline Claude Code and Gemini CLI examples or opt into live Codex project alerts. Try three requests in English or Arabic, then replay the examples offline on Windows, macOS or Linux.
+- **Description** — Scan skills locally. Check trusted tool events from any compatible harness against a policy. Create a Skill Passport or opt into live Claude Code, Gemini CLI and Codex project alerts. Try three requests in English or Arabic, then replay the examples offline on Windows, macOS or Linux.
 - **Gallery** — Use the social card, then the Windows replay. Label the browser simulation and live hook reconstruction separately.
 - **Discussion prompt** — Which tool requests deserve an immediate alert, and which would you prefer to review later?
 

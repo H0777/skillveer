@@ -1,6 +1,24 @@
-# Install and check SkillVeer 0.3.0
+# Install and check SkillVeer 0.4.0
 
 [English overview](../README.md) · [العربية](../README.ar.md) · [دليل الحزمة / Starter kit](start.md)
+
+## Install the published wheel · التثبيت بأمر واحد
+
+Windows PowerShell with Python 3.9+ from a trusted directory outside the project, without an active virtual environment.
+
+```powershell
+py -3 -m pip install --user --no-deps "https://github.com/H0777/skillveer/releases/download/v0.4.0/skillveer-0.4.0-py3-none-any.whl#sha256=35f013ef58cf4bc3bb7a54896587195cfd7b8ed87b1622d798f971a2d3f64131"
+```
+
+With pipx on macOS or Linux use the following command. On Windows you can also use pipx if already installed.
+
+```sh
+pipx install "https://github.com/H0777/skillveer/releases/download/v0.4.0/skillveer-0.4.0-py3-none-any.whl#sha256=35f013ef58cf4bc3bb7a54896587195cfd7b8ed87b1622d798f971a2d3f64131"
+```
+
+Run `skillveer demo` or `py -3 -m skillveer demo --lang ar` on Windows. A dedicated virtual environment can use `python -m pip install --no-deps` with the same URL. The URL pins the GitHub artifact. No PyPI publication is required. To find the bundled instruction directory, use the installing Python's `-m pip show -f skillveer` and look under `Location` for `skillveer/skills/skillveer`. Do not install the engine inside a skills store. Host registration and hook permissions are separate, explicit choices. Remove managed hooks before switching versions or using `py -3 -m pip uninstall skillveer` or `pipx uninstall skillveer`.
+
+يثبّت الأمر المحرّك وتعليمات المهارة ضمن حزمة Python. لتفعيل تنبيهات المشروع راجع [الربط والإزالة](live.md) واختر الوكيل المطلوب. أزل الربط بالنسخة القديمة قبل الترقية.
 
 ## Choose the smallest setup
 
@@ -8,16 +26,16 @@ If your host is not listed, use the [capability guide / أسس التوافق](c
 
 | Goal | Required | Not required |
 | --- | --- | --- |
-| Scan a local package or replay a trace | Verified `skillveer.pyz` with Python 3.9+, a matching native build, or the five files in `engine/` | A host, Node, credentials or installing a skill |
+| Scan a local package or replay a trace | Verified `skillveer.pyz` with Python 3.9+, a matching native build, or the six files in `engine/` | A host, Node, credentials or installing a skill |
 | Give an agent the review procedure | A host-approved install of `skills/skillveer`, permission to run the separately verified CLI, and a specific scope | A plugin, a service or a download on first use |
-| Get automatic Codex project alerts | [Review and enable project hooks](codex.md) with the separate CLI | A background service or manual event bridge |
+| Get live alerts in Claude Code, Gemini CLI or Codex | [Review and enable project hooks](live.md) with the separate CLI | A background service or manual event bridge |
 | Compare skill-specific behavior as it happens | A trusted producer of correctly attributed and sanitized events and a reviewed agreement | No capture is bundled; do not substitute raw hook logs |
 
 The instructions follow the Agent Skills layout.[1] The directory is deliberately **not a Python application**. It contains `SKILL.md`, `LICENSE` and four files in `references/`. The source of the standalone scanner, including the rules that recognize sensitive operations, is [visible here](../engine/bundle.py). Host approval of one component is **not** approval of the other. If an owner or host blocks a component, stop. Never change source trust, force installation, or use a different installer to override the decision.
 
 ## Use a verified release pair
 
-Choose `SkillVeer-0.3.0-kit.zip` from the [tagged release](https://github.com/H0777/skillveer/releases/tag/v0.3.0). It contains the portable engine, the matching instruction directory, a bilingual guide and synthetic examples. For instructions only, choose `SkillVeer-0.3.0-skill.zip`. The source archive contains `engine/` instead of the built `skillveer.pyz`.
+Choose `SkillVeer-0.4.0-kit.zip` from the [tagged release](https://github.com/H0777/skillveer/releases/tag/v0.4.0). It contains the portable engine, the matching instruction directory, a bilingual guide and synthetic examples. For instructions only, choose `SkillVeer-0.4.0-skill.zip`. The source archive contains `engine/` instead of the built `skillveer.pyz`.
 
 1. Verify the origin of the archive first. If supplied separately by a trusted maintainer, compare SHA-256 before extraction. A checksum from the same download is a corruption check, not proof of origin. Do not run an unknown binary just to see what version it prints. Use a new private directory outside the destination and any review targets. Do not overlay older releases.
 2. Test the engine with `python3 -ISB skillveer.pyz doctor --json` in the kit, `python3 -ISB engine/skillveer.py doctor --json` in the source tree, or `./skillveer doctor --json` in the macOS test build. On Windows use `py -3` in place of `python3`. Check `version`, `exit` and `gaps`. The standalone engine requires no agent. For a no-install walkthrough see [the quick start](start.md).
@@ -37,7 +55,13 @@ Require `skill: matched`, exit `0` and `gaps: []`. This opt-in check reads six d
 
 5. Check the host's enabled list in a fresh session. Confirm it can read the marker and `references/doctor.md`. Give it the absolute path of the independently trusted engine, an approved Python interpreter if needed, and a single approved folder. A useful first request: “Use SkillVeer only on this test skill. Check the engine version and report coverage and gaps. Do not run anything in the target, install software, or alter settings.” Check the resulting report yourself. A trace is not available unless a trusted producer actually supplies one.
 
-## Windows 11 Pro x64 · 0.3.0
+## Windows 11 Pro x64 · 0.4.0
+
+We exercised the real Claude Code 2.1.353 and Gemini CLI 0.74.1 command-line programs in isolated project directories. A local test endpoint supplied deterministic model responses with dummy credentials. Each CLI ran its native file reader against ordinary text in a disposable file named `sample.pem`. Both reported session start, a sensitive-path alert and an unverified post-tool notice. The next model request contained the expected dummy file contents. We checked installation, status and removal. This tests native host dispatch on Windows. It does not exercise a hosted model account, a real credential or every interactive UI. No raw host logs are published.
+
+اختبرنا برنامجي Claude Code وGemini CLI الفعليين على ويندوز باستخدام ردود نموذج محليّة محاكية. نفّذ كل منهما قراءة ملف تجريبي وظهرت تنبيهات الخطافات. لا تعني هذه النتيجة اختبار حسابات سحابية أو جميع أنواع الأدوات.
+
+## Previous Windows 11 Pro x64 results · 0.3.0
 
 Verified [direct Codex project alerts](codex.md) with CLI 0.163.0 and Python 3.12.10. The native shell and patch raised alerts before execution. Removing the configuration cleared all three project hooks on reload.
 

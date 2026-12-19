@@ -8,6 +8,12 @@ Review the engine independently of the six-file instruction package. Keep it out
 
 Check release provenance separately. `doctor --skill` compares the file names and bytes in one explicitly approved, stationary directory against the pins in the running engine. It neither executes those files nor proves that the engine itself, filesystem permissions, installer, publisher or host are trustworthy. A manager that edits metadata can break the match and include private local paths. Review such differences locally and do not publish them.
 
+## Skill passports and live integrations
+
+Treat passports as private evidence. They can contain local filenames, project-relative roots, findings and fingerprints. A network indicator can be a documentation link. A policy lists the owner's approved scope, independent of tools mentioned in a skill. Only a trusted normalized producer can attribute activity to the reviewed version. Local scans cannot certify a skill as safe.
+
+Claude Code and Gemini CLI integrations are optional, project-wide and advisory. A trusted project hook executes with your local rights. Review paths and generated commands before accepting, keep them outside version control, and remove them before moving or uninstalling the engine. Existing settings are left untouched on a conflict. Do not publish host logs. See [installation and removal](docs/live.md).
+
 ## Optional Codex project integration
 
 Only `codex install --project ABS_DIR` creates a local project hooks file. Keep its absolute paths private. The app never grants hook trust. Inspect the commands in Codex and protect the external interpreter and engine against replacement. Work only on an owner-controlled, stationary tree. Directory checks cannot prevent every concurrent change. The installer refuses to overwrite an existing configuration. Removal requires an unchanged, single-link file matching the original command paths.
