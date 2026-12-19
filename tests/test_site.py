@@ -79,6 +79,20 @@ class Site(unittest.TestCase):
                         local = SITE / full[len(BASE):]
                         self.assertTrue((local / 'index.html' if local.is_dir() else local).is_file(), full)
 
+    def test_harness_options_link_to_evidence_in_both_languages(self):
+        targets = ('Claude Code', 'Cursor', 'Gemini CLI', 'GitHub Copilot',
+                   'Codex', 'OpenCode', 'Cline', 'Grok')
+        for lang, url in PAGES.items():
+            with self.subTest(lang=lang):
+                page = Page(SITE / url[len(BASE):] / 'index.html')
+                self.assertIn('href="#harnesses"', page.source)
+                section = page.source.split('<section id="harnesses"', 1)[1].split('</section>', 1)[0]
+                self.assertCountEqual(re.findall(r'<li>(.*?)</li>', section), targets)
+                for guide in ('docs/install.md', 'docs/compatibility.md', 'examples/host.py'):
+                    self.assertIn(REPO + 'blob/main/' + guide, section)
+                for command in ('scan', 'watch', 'adapt'):
+                    self.assertIn('<code>' + command + '</code>', section)
+
     def test_browser_examples_match_engine(self):
         script = (SITE / 'assets/site.js').read_text(encoding='utf-8')
         trace = (ROOT / 'examples/match.jsonl').read_text(encoding='utf-8')

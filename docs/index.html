@@ -3,32 +3,32 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SkillVeer · Local AI agent skill scanner and Codex alerts</title>
-  <meta name="description" content="Review SKILL.md packages without running their scripts. See tool requests that break a read-only agreement and get live alerts in Codex projects.">
+  <title>SkillVeer · Skill scanning and tool monitoring across agent harnesses</title>
+  <meta name="description" content="Scan SKILL.md packages locally and check tool requests from any harness that supplies trusted events. Explore Claude Code, Gemini CLI and Codex integrations.">
   <meta name="theme-color" content="#081f1f">
   <link rel="canonical" href="https://h0777.github.io/skillveer/">
   <link rel="alternate" hreflang="en" href="https://h0777.github.io/skillveer/">
   <link rel="alternate" hreflang="ar" href="https://h0777.github.io/skillveer/ar/">
   <link rel="alternate" hreflang="x-default" href="https://h0777.github.io/skillveer/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="SkillVeer · Local AI agent skill scanner and Codex alerts">
-  <meta property="og:description" content="Review SKILL.md packages without running their scripts. See tool requests that break a read-only agreement and get live alerts in Codex projects.">
+  <meta property="og:title" content="SkillVeer · Skill scanning and tool monitoring across agent harnesses">
+  <meta property="og:description" content="Scan SKILL.md packages locally and check tool requests from any harness that supplies trusted events. Explore Claude Code, Gemini CLI and Codex integrations.">
   <meta property="og:url" content="https://h0777.github.io/skillveer/">
   <meta property="og:site_name" content="SkillVeer">
   <meta property="og:image" content="https://h0777.github.io/skillveer/assets/social.png">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="640">
-  <meta property="og:image:alt" content="SkillVeer flags an unexpected patch before it runs">
+  <meta property="og:image:alt" content="SkillVeer reviews agent skills across harnesses">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="SkillVeer · Local AI agent skill scanner and Codex alerts">
-  <meta name="twitter:description" content="Review SKILL.md packages without running their scripts. See tool requests that break a read-only agreement and get live alerts in Codex projects.">
+  <meta name="twitter:title" content="SkillVeer · Skill scanning and tool monitoring across agent harnesses">
+  <meta name="twitter:description" content="Scan SKILL.md packages locally and check tool requests from any harness that supplies trusted events. Explore Claude Code, Gemini CLI and Codex integrations.">
   <meta name="twitter:image" content="https://h0777.github.io/skillveer/assets/social.png">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/site.css">
   <script src="assets/site.js" defer></script>
   <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"SkillVeer",
-     "url":"https://h0777.github.io/skillveer/","codeRepository":"https://github.com/H0777/skillveer","description":"Review SKILL.md packages without running their scripts. See tool requests that break a read-only agreement and get live alerts in Codex projects.",
+     "url":"https://h0777.github.io/skillveer/","codeRepository":"https://github.com/H0777/skillveer","description":"Scan SKILL.md packages locally and check tool requests from any harness that supplies trusted events. Explore Claude Code, Gemini CLI and Codex integrations.",
      "programmingLanguage":"Python","runtimePlatform":"Python 3.9+","version":"0.3.0",
      "license":"https://opensource.org/license/mit","inLanguage":"en"}
   </script>
@@ -54,12 +54,12 @@
   <div class="dark">
     <div class="hero wrap">
       <div class="intro">
-        <a class="version" href="https://github.com/H0777/skillveer/releases/tag/v0.3.0"><span dir="ltr">v0.3.0</span> Live alerts for Codex <svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a class="version" href="https://github.com/H0777/skillveer/releases/tag/v0.3.0"><span dir="ltr">v0.3.0</span> Skill scanning and tool monitoring <svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
         <h1>See what your AI agent <em>asks to do.</em></h1>
-        <p>Scan agent skills locally before you use them. Get an alert when Codex requests a patch or a shell command. You stay in control of permissions.</p>
+        <p>Scan agent skills locally before you use them. Check tool requests from any harness that sends trusted events and get alerts when a request breaks your rules.</p>
         <div class="actions">
           <a class="button primary" href="https://github.com/H0777/skillveer/releases/download/v0.3.0/SkillVeer-0.3.0-kit.zip"><svg class="icon" aria-hidden="true"><use href="#down"/></svg>Download kit</a>
-          <a class="link" href="#install">Get started <svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="link" href="#harnesses">Check compatibility <svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
         <div class="facts" dir="ltr">Python 3.9+ <i></i> MIT <i></i> Windows · macOS · Linux</div>
       </div>
@@ -92,6 +92,19 @@
       </section>
     </div>
 </div>
+<section id="harnesses" class="wrap harnesses" aria-labelledby="harness-title">
+  <div class="kicker">Agent harness compatibility</div>
+  <h2 id="harness-title">What works with your agent?</h2>
+  <p>We checked eight installation targets on Windows. <a href="https://github.com/H0777/skillveer/blob/main/docs/install.md">View the test results</a>.</p>
+  <ul class="targets" aria-label="Windows installation targets">
+    <li>Claude Code</li><li>Cursor</li><li>Gemini CLI</li><li>GitHub Copilot</li><li>Codex</li><li>OpenCode</li><li>Cline</li><li>Grok</li>
+  </ul>
+  <div class="modes">
+    <article><h3>Scan a local skill</h3><p>Use <code>scan</code> to inspect a SKILL.md package before installation. No agent or skill script needs to run. This works even if your harness is missing from the list.</p><a href="https://github.com/H0777/skillveer/blob/main/skills/skillveer/references/review.md">Read the scan guide</a></article>
+    <article><h3>Connect any compatible harness</h3><p>Send trusted JSON Lines events to <code>watch</code> to check tool requests against a policy live or from a file. Installing the instructions alone does not start monitoring.</p><a href="https://github.com/H0777/skillveer/blob/main/examples/host.py">Try the example harness</a></article>
+    <article><h3>Use a host integration</h3><p>Import sanitized Claude Code or Gemini CLI observations offline with <code>adapt</code>. Codex can send automatic project alerts after you review its hooks.</p><a href="https://github.com/H0777/skillveer/blob/main/docs/compatibility.md">Check the requirements</a></article>
+  </div>
+</section>
 <section id="install" class="start">
   <div class="wrap">
     <div class="kicker">Quick start</div>

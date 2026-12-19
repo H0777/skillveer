@@ -1,6 +1,6 @@
-[![SkillVeer لفحص مهارات الوكلاء محليًا وتلقّي تنبيهات Codex](docs/assets/banner.png)](https://h0777.github.io/skillveer/ar/)
+[![SkillVeer لفحص مهارات الوكلاء عبر بيئات التشغيل المختلفة](docs/assets/banner.png)](https://h0777.github.io/skillveer/ar/)
 
-**[جرّب العرض التفاعلي](https://h0777.github.io/skillveer/ar/#demo)** · [نزّل الحزمة](https://github.com/H0777/skillveer/releases/download/v0.3.0/SkillVeer-0.3.0-kit.zip) · [إعداد Codex](docs/codex.md) · [English](README.md)
+**[جرّب العرض التفاعلي](https://h0777.github.io/skillveer/ar/#demo)** · [نزّل الحزمة](https://github.com/H0777/skillveer/releases/download/v0.3.0/SkillVeer-0.3.0-kit.zip) · [توافق بيئات التشغيل](docs/compatibility.md) · [English](README.md)
 
 [![الاختبارات](https://github.com/H0777/skillveer/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/H0777/skillveer/actions/workflows/verify.yml)
 [![الإصدار 0.3.0](https://img.shields.io/badge/release-v0.3.0-087761)](https://github.com/H0777/skillveer/releases/tag/v0.3.0)
@@ -9,13 +9,17 @@
 
 # مهارة SkillVeer
 
-طلبت من الوكيل مراجعة الكود بالقراءة فقط، ثم طلب تعديل ملف. **ينبّهك SkillVeer قبل التعديل.** يتحكم البرنامج المضيف في السماح بتنفيذ الطلب.
+**يفحص SkillVeer مهارات الوكلاء وطلبات الأدوات عبر بيئات تشغيل الوكلاء المختلفة (Agent Harnesses).** يمكنك فحص المهارة محليًا قبل تثبيتها. وإذا أرسلت بيئتك أحداثًا موثوقة وقت الطلب، يستطيع المحرّك تنبيهك قبل الكتابة في مهمة مخصّصة للقراءة فقط.
 
-| متى تستخدمه؟ | ماذا يفحص؟ |
+| ما الذي توفره بيئتك؟ | كيف تستفيد من SkillVeer؟ |
 | --- | --- |
-| قبل تثبيت مهارة | [يفحص حزمة محلية](skills/skillveer/references/review.md) تحتوي على `SKILL.md` بحثًا عن تعليمات خطرة وإشارات إلى ملفات مشتركة، دون تشغيل سكربتات المهارة. |
-| أثناء العمل في Codex | [يرتبط بالمشروع](docs/codex.md) وينبّهك تلقائيًا عند طلب أمر طرفية أو تعديل ملف، دون تشغيل خدمة إضافية. |
-| عند توفر مصدر موثوق للأحداث | [يقارن طلبات الأدوات باتفاق](skills/skillveer/references/events.md) يخص نسخة محددة من المهارة، ويكشف تجاوز المسارات أو طلب الكتابة أو تخطّي خطوة. |
+| مجلد محلي يحتوي على `SKILL.md` | [افحص الملفات](skills/skillveer/references/review.md) دون تشغيل الوكيل أو سكربتات المهارة. |
+| إمكانية تثبيت المهارات | أضف تعليمات المراجعة الاختيارية. [تحقّقنا من التثبيت وتطابق الملفات](docs/install.md) على ويندوز لوجهات Codex وClaude Code وGemini CLI وCursor وGitHub Copilot وOpenCode وCline وGrok. |
+| أحداث أدوات من أي بيئة موثوقة | أرسلها بصيغة [JSON Lines الموحّدة](skills/skillveer/references/events.md) إلى `watch` لحظيًا أو من ملف لمقارنتها باتفاق يخص نسخة المهارة. [جرّب مضيفًا مستقلًا](examples/host.py). |
+| أحداث منقّحة من Claude Code أو Gemini CLI | [استوردها](skills/skillveer/references/hooks.md) عبر `adapt` دون اتصال حي بالبرنامج. |
+| ربط مشروع معتمد داخل Codex | [تلقَّ تنبيهات تلقائية](docs/codex.md) عند طلب أمر طرفية أو تعديل ملف. |
+
+تثبيت تعليمات المهارة وحده لا يفعّل المراقبة الحية. [راجع متطلبات الربط مع بيئتك](docs/compatibility.md).
 
 يعمل المحرّك محليًا على Windows وmacOS وLinux باستخدام Python دون مكتبات إضافية أو مفتاح API. **التنبيه لا يمنع التنفيذ.**
 
@@ -37,7 +41,7 @@ python3 -ISB skillveer.pyz watch --policy examples/review.json --events examples
 
 سترى طلبًا مطابقًا وتنبيهًا واحدًا برمز `read_only`. رمز الخروج `1` متوقّع بسبب طلب الكتابة. استبدل `drift.jsonl` بملف `match.jsonl` لتجربة تنتهي بالرمز `0`. لا يفتح المحرّك الملفات المذكورة في سجل المثال.
 
-## المراقبة الحية داخل Codex على ويندوز
+## مثال على الربط المباشر داخل Codex على ويندوز
 
 ![تنبيه عند طلب أمر طرفية وتنبيه قبل تعديل ملف ثم استجابة Codex لكل طلب](docs/assets/codex.gif)
 

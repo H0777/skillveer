@@ -3,32 +3,32 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SkillVeer · فحص مهارات الوكلاء وتنبيهات Codex</title>
-  <meta name="description" content="افحص مهارات وكلاء الذكاء الاصطناعي محليًا دون تشغيل سكربتاتها، وتلقَّ تنبيهات مباشرة عند طلب تعديل الملفات أو تشغيل أوامر الطرفية داخل Codex.">
+  <title>SkillVeer · فحص المهارات ومراقبة طلبات الأدوات عبر بيئات الوكلاء</title>
+  <meta name="description" content="افحص مهارات الوكلاء محليًا وقارن طلبات الأدوات باتفاقك عبر أي بيئة ترسل أحداثًا موثوقة. تعرّف على طرق الربط مع Claude Code وGemini CLI وCodex.">
   <meta name="theme-color" content="#081f1f">
   <link rel="canonical" href="https://h0777.github.io/skillveer/ar/">
   <link rel="alternate" hreflang="en" href="https://h0777.github.io/skillveer/">
   <link rel="alternate" hreflang="ar" href="https://h0777.github.io/skillveer/ar/">
   <link rel="alternate" hreflang="x-default" href="https://h0777.github.io/skillveer/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="SkillVeer · فحص مهارات الوكلاء وتنبيهات Codex">
-  <meta property="og:description" content="افحص مهارات وكلاء الذكاء الاصطناعي محليًا دون تشغيل سكربتاتها، وتلقَّ تنبيهات مباشرة عند طلب تعديل الملفات أو تشغيل أوامر الطرفية داخل Codex.">
+  <meta property="og:title" content="SkillVeer · فحص المهارات ومراقبة طلبات الأدوات عبر بيئات الوكلاء">
+  <meta property="og:description" content="افحص مهارات الوكلاء محليًا وقارن طلبات الأدوات باتفاقك عبر أي بيئة ترسل أحداثًا موثوقة. تعرّف على طرق الربط مع Claude Code وGemini CLI وCodex.">
   <meta property="og:url" content="https://h0777.github.io/skillveer/ar/">
   <meta property="og:site_name" content="SkillVeer">
   <meta property="og:image" content="https://h0777.github.io/skillveer/assets/social.png">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="640">
-  <meta property="og:image:alt" content="تنبيه SkillVeer قبل تنفيذ تعديل على ملف">
+  <meta property="og:image:alt" content="فحص مهارات الوكلاء عبر بيئات التشغيل المختلفة مع SkillVeer">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="SkillVeer · فحص مهارات الوكلاء وتنبيهات Codex">
-  <meta name="twitter:description" content="افحص مهارات وكلاء الذكاء الاصطناعي محليًا دون تشغيل سكربتاتها، وتلقَّ تنبيهات مباشرة عند طلب تعديل الملفات أو تشغيل أوامر الطرفية داخل Codex.">
+  <meta name="twitter:title" content="SkillVeer · فحص المهارات ومراقبة طلبات الأدوات عبر بيئات الوكلاء">
+  <meta name="twitter:description" content="افحص مهارات الوكلاء محليًا وقارن طلبات الأدوات باتفاقك عبر أي بيئة ترسل أحداثًا موثوقة. تعرّف على طرق الربط مع Claude Code وGemini CLI وCodex.">
   <meta name="twitter:image" content="https://h0777.github.io/skillveer/assets/social.png">
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/site.css">
   <script src="../assets/site.js" defer></script>
   <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"SkillVeer",
-     "url":"https://h0777.github.io/skillveer/ar/","codeRepository":"https://github.com/H0777/skillveer","description":"افحص مهارات وكلاء الذكاء الاصطناعي محليًا دون تشغيل سكربتاتها، وتلقَّ تنبيهات مباشرة عند طلب تعديل الملفات أو تشغيل أوامر الطرفية داخل Codex.",
+     "url":"https://h0777.github.io/skillveer/ar/","codeRepository":"https://github.com/H0777/skillveer","description":"افحص مهارات الوكلاء محليًا وقارن طلبات الأدوات باتفاقك عبر أي بيئة ترسل أحداثًا موثوقة. تعرّف على طرق الربط مع Claude Code وGemini CLI وCodex.",
      "programmingLanguage":"Python","runtimePlatform":"Python 3.9+","version":"0.3.0",
      "license":"https://opensource.org/license/mit","inLanguage":"ar"}
   </script>
@@ -54,12 +54,12 @@
   <div class="dark">
     <div class="hero wrap">
       <div class="intro">
-        <a class="version" href="https://github.com/H0777/skillveer/releases/tag/v0.3.0"><span dir="ltr">v0.3.0</span> تنبيهات مباشرة في Codex <svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a class="version" href="https://github.com/H0777/skillveer/releases/tag/v0.3.0"><span dir="ltr">v0.3.0</span> فحص المهارات ومراقبة الأدوات <svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
         <h1>اعرف ما يطلبه وكيلك <em>قبل التنفيذ.</em></h1>
-        <p>افحص المهارات على جهازك قبل استخدامها. تلقَّ تنبيهًا عندما يطلب Codex تعديل ملف أو تشغيل أمر في الطرفية. تبقى صلاحيات التنفيذ بيدك.</p>
+        <p>افحص مهارات الوكلاء محليًا قبل استخدامها. راقب طلبات الأدوات من أي بيئة تشغيل ترسل أحداثًا موثوقة، وتلقَّ تنبيهًا عند تجاوز حدود المهمة.</p>
         <div class="actions">
           <a class="button primary" href="https://github.com/H0777/skillveer/releases/download/v0.3.0/SkillVeer-0.3.0-kit.zip"><svg class="icon" aria-hidden="true"><use href="#down"/></svg>تحميل الحزمة</a>
-          <a class="link" href="#install">ابدأ الآن <svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="link" href="#harnesses">توافق الوكلاء <svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
         <div class="facts" dir="ltr">Python 3.9+ <i></i> MIT <i></i> Windows · macOS · Linux</div>
       </div>
@@ -92,6 +92,19 @@
       </section>
     </div>
 </div>
+<section id="harnesses" class="wrap harnesses" aria-labelledby="harness-title">
+  <div class="kicker">توافق بيئات تشغيل الوكلاء</div>
+  <h2 id="harness-title">كيف يعمل مع وكيلك؟</h2>
+  <p>اختبرنا تثبيت ملفات المهارة على ويندوز لثماني وجهات. <a href="https://github.com/H0777/skillveer/blob/main/docs/install.md">نتائج التثبيت والفحص</a> توضّح ما تحقّقنا منه لكل وجهة.</p>
+  <ul class="targets" dir="ltr" aria-label="وجهات تثبيت المهارة على ويندوز">
+    <li>Claude Code</li><li>Cursor</li><li>Gemini CLI</li><li>GitHub Copilot</li><li>Codex</li><li>OpenCode</li><li>Cline</li><li>Grok</li>
+  </ul>
+  <div class="modes">
+    <article><h3>فحص أي مهارة محلية</h3><p>افحص حزمة <bdi>SKILL.md</bdi> عبر <code>scan</code> قبل تثبيتها دون تشغيل الوكيل أو سكربتات المهارة. يعمل الفحص حتى لو لم تُذكر بيئتك هنا.</p><a href="https://github.com/H0777/skillveer/blob/main/skills/skillveer/references/review.md">دليل الفحص المحلي</a></article>
+    <article><h3>مراقبة من أي بيئة متوافقة</h3><p>أرسل أحداث الأدوات الموثوقة بصيغة <bdi>JSON Lines</bdi> إلى <code>watch</code> لمقارنتها بالاتفاق لحظيًا أو من ملف. تثبيت التعليمات وحده لا يبدأ المراقبة.</p><a href="https://github.com/H0777/skillveer/blob/main/examples/host.py">مثال عملي لمضيف مستقل</a></article>
+    <article><h3>الربط مع وكيل محدّد</h3><p>يستورد <code>adapt</code> أحداثًا منقّحة من Claude Code وGemini CLI دون اتصال حي. يوفّر Codex تنبيهات تلقائية للمشروع بعد مراجعة إعدادات الربط.</p><a href="https://github.com/H0777/skillveer/blob/main/docs/compatibility.md">متطلبات الربط</a></article>
+  </div>
+</section>
 <section id="install" class="start">
   <div class="wrap">
     <div class="kicker">البدء السريع</div>

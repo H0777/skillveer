@@ -1,14 +1,16 @@
 # SkillVeer · Press kit and community guide
 
-[Interactive demo](https://h0777.github.io/skillveer/#demo) · [تجربة بالعربية](https://h0777.github.io/skillveer/ar/#demo) · [Source](https://github.com/H0777/skillveer) · [Release kit](https://github.com/H0777/skillveer/releases/tag/v0.3.0)
+[Harness compatibility](https://h0777.github.io/skillveer/#harnesses) · [Interactive demo](https://h0777.github.io/skillveer/#demo) · [تجربة بالعربية](https://h0777.github.io/skillveer/ar/#demo) · [Source](https://github.com/H0777/skillveer) · [Release kit](https://github.com/H0777/skillveer/releases/tag/v0.3.0)
 
 [![SkillVeer social card](../assets/social.png)](https://h0777.github.io/skillveer/assets/social.png)
 
 ## What it does · نبذة عن المشروع
 
-SkillVeer is an open-source Python CLI for reviewing AI agent skills locally. Scan an unpacked skill before running it, replay tool requests against an approved policy, or enable project alerts inside Codex.
+SkillVeer is an open-source Python CLI for reviewing skills across agent harnesses. Scan an unpacked skill without starting an agent. Compare tool requests against an approved policy in real time from any harness that supplies trusted, normalized events.
 
-أداة مفتوحة المصدر لفحص مهارات وكلاء البرمجة محليًا. افحص حزمة المهارة قبل استخدامها، وقارن طلبات الأدوات باتفاق تحدده، أو فعّل التنبيهات الحية داخل مشروع Codex.
+يفحص SkillVeer مهارات الوكلاء محليًا عبر بيئات التشغيل المختلفة. افحص حزمة المهارة قبل استخدامها دون تشغيل الوكيل، وقارن طلبات الأدوات باتفاقك لحظيًا مع أي بيئة ترسل أحداثًا موثوقة بالصيغة الموحّدة.
+
+[Windows installation results](../install.md) cover Claude Code, Cursor, Gemini CLI, GitHub Copilot, Codex, OpenCode, Cline and Grok. Live capture depends on the harness. [Try the standalone example](../../examples/host.py) or review the [integration options](../compatibility.md).
 
 - [SVG mark](../assets/mark.svg) · [README banner](../assets/banner.png) · [Social image, 1280 × 640](../assets/social.png)
 - [15-second Windows replay](../assets/codex.gif) · [Text description and verification steps](../codex.md)
@@ -17,13 +19,13 @@ SkillVeer is an open-source Python CLI for reviewing AI agent skills locally. Sc
 
 ## X
 
-> A read-only review turns into a patch request. What would you want to know before it runs? SkillVeer shows live alerts in Codex and scans agent skills locally. Try three sample requests without installing anything. https://h0777.github.io/skillveer/#demo
+> A read-only review turns into a patch request. What would you want to know before it runs? SkillVeer scans skills locally and checks tool events across agent harnesses. Try three sample requests without installing anything. https://h0777.github.io/skillveer/#demo
 
-> طلبت من وكيل البرمجة مراجعة الكود فقط، ثم طلب تعديل ملف. متى تحب تعرف؟ ينبهك SkillVeer قبل التعديل في Codex ويفحص المهارات محليًا. جرّب ثلاثة طلبات بالعربية دون تثبيت. https://h0777.github.io/skillveer/ar/#demo
+> طلبت من وكيل البرمجة مراجعة الكود فقط، ثم طلب تعديل ملف. متى تحب تعرف؟ يفحص SkillVeer المهارات محليًا ويراقب الطلبات من أي بيئة ترسل أحداثًا موثوقة. جرّب ثلاثة طلبات بالعربية دون تثبيت. https://h0777.github.io/skillveer/ar/#demo
 
 ## LinkedIn
 
-> A patch can succeed and still break a read-only agreement. That distinction shaped SkillVeer, an open-source tool for reviewing AI agent skills.
+> A patch can succeed and still break a read-only agreement. SkillVeer checks both across agent harnesses that supply trusted request and result events.
 >
 > Try the same file twice in the demo. A read matches the policy. A write triggers an alert. Then move the read to a file outside the allowed directory and see why the result changes.
 >
@@ -33,13 +35,21 @@ SkillVeer is an open-source Python CLI for reviewing AI agent skills locally. Sc
 
 > قد ينجح تعديل الملف رغم أن المهمة التي طلبتها كانت القراءة فقط. لهذا يفصل SkillVeer بين سؤالين. هل الطلب ضمن الاتفاق؟ وماذا حدث عند التنفيذ؟
 >
-> جرّب قراءة ملف ثم تعديله في العرض التفاعلي. غيّر الطلب إلى قراءة ملف خارج المجلد المسموح وشاهد كيف يتغير سبب التنبيه. وفي Codex يمكنك بعد إعداد المشروع تلقّي التنبيهات مباشرة. يبقى قرار السماح بالتنفيذ لدى البرنامج المضيف.
+> جرّب قراءة ملف ثم تعديله في العرض التفاعلي. غيّر الطلب إلى قراءة ملف خارج المجلد المسموح وشاهد كيف يتغير سبب التنبيه. يمكن ربط أي بيئة ترسل أحداثًا موثوقة، ومن أمثلة الربط المباشر تنبيهات Codex بعد إعداد المشروع. يبقى قرار السماح بالتنفيذ لدى البرنامج المضيف.
 >
 > ما التنبيه الذي سيساعدك فعلًا أثناء مراجعة الكود؟
 >
 > https://h0777.github.io/skillveer/ar/#demo
 
 ## Developer communities
+
+### Agent harness developers
+
+**How does your harness distinguish a tool request from a successful action?**
+
+> I maintain SkillVeer. Its local scanner works before an agent starts. The event interface lets a harness report a skill load, tool request, result and end of run. In a [small working example](https://github.com/H0777/skillveer/blob/main/examples/host.py), the harness receives an alert, performs the write and verifies it. That is a successful write and a policy violation at the same time.
+>
+> What evidence can your harness supply before a tool runs? Which parts are hard to attribute to the active skill? Synthetic examples only, please.
 
 ### Reddit · Codex users
 
@@ -79,8 +89,8 @@ Live [Codex project hooks](https://github.com/H0777/skillveer/blob/main/docs/cod
 ### Product Hunt
 
 - **Name** — SkillVeer
-- **Tagline** — Scan AI agent skills locally and see live Codex alerts
-- **Description** — Review an unpacked skill before use. Compare tool requests to a read-only policy or enable project-wide alerts in Codex. Try three requests in English or Arabic, then replay the examples offline on Windows, macOS or Linux.
+- **Tagline** — Review skills and tool requests across agent harnesses
+- **Description** — Scan skills locally. Check trusted tool events from any compatible harness against a policy. Explore offline Claude Code and Gemini CLI examples or opt into live Codex project alerts. Try three requests in English or Arabic, then replay the examples offline on Windows, macOS or Linux.
 - **Gallery** — Use the social card, then the Windows replay. Label the browser simulation and live hook reconstruction separately.
 - **Discussion prompt** — Which tool requests deserve an immediate alert, and which would you prefer to review later?
 
@@ -98,7 +108,7 @@ Install and verify the engine separately. Installing instructions alone does not
 
 For a relevant Awesome list, check its inclusion criteria and existing entries before proposing a single addition. Disclose your affiliation. Suggested entry follows.
 
-- [SkillVeer](https://github.com/H0777/skillveer) — Local Python CLI for scanning agent skill packages, replaying tool requests against a policy and receiving live project alerts in Codex. MIT.
+- [SkillVeer](https://github.com/H0777/skillveer) — Local Python CLI for scanning agent skills and checking live or recorded tool requests from compatible harnesses against a policy. MIT.
 
 ## Sharing responsibly · المشاركة
 

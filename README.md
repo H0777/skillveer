@@ -1,6 +1,6 @@
-[![SkillVeer — scan agent skills locally and get live Codex alerts](docs/assets/banner.png)](https://h0777.github.io/skillveer/)
+[![SkillVeer — review agent skills across harnesses](docs/assets/banner.png)](https://h0777.github.io/skillveer/)
 
-**[Try the demo](https://h0777.github.io/skillveer/#demo)** · [Download the kit](https://github.com/H0777/skillveer/releases/download/v0.3.0/SkillVeer-0.3.0-kit.zip) · [Codex setup](docs/codex.md) · [العربية](README.ar.md)
+**[Try the demo](https://h0777.github.io/skillveer/#demo)** · [Download the kit](https://github.com/H0777/skillveer/releases/download/v0.3.0/SkillVeer-0.3.0-kit.zip) · [Harness compatibility](docs/compatibility.md) · [العربية](README.ar.md)
 
 [![Verify](https://github.com/H0777/skillveer/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/H0777/skillveer/actions/workflows/verify.yml)
 [![Release 0.3.0](https://img.shields.io/badge/release-v0.3.0-087761)](https://github.com/H0777/skillveer/releases/tag/v0.3.0)
@@ -9,13 +9,17 @@
 
 # SkillVeer
 
-You asked for a read-only code review. Your agent requests a patch. **SkillVeer alerts you before the edit.** The host controls whether it runs.
+**SkillVeer checks agent skills and tool requests across agent harnesses.** Scan a local skill before installing it. If your harness streams trusted events, SkillVeer can flag a write during a read-only review before the host performs it.
 
-| When | What you can check |
+| What your harness provides | What SkillVeer can do |
 | --- | --- |
-| Before installing a skill | [Scan a local `SKILL.md` package](skills/skillveer/references/review.md) for risky instructions and references to shared files without running its scripts. |
-| While using Codex | [Enable project hooks](docs/codex.md) for automatic alerts on shell commands and patches. No separate process to start. |
-| With a trusted event source | [Compare requests to a policy](skills/skillveer/references/events.md) for a specific skill version. Flag unexpected tools, paths, writes and skipped steps. |
+| A local `SKILL.md` package | [Scan](skills/skillveer/references/review.md) the files without starting an agent or executing the skill's scripts. |
+| Support for installing agent skills | Add the optional review instructions. We [verified the installer and files](docs/install.md) for Codex, Claude Code, Gemini CLI, Cursor, GitHub Copilot, OpenCode, Cline and Grok on Windows. |
+| Tool events from any trusted harness | Stream [normalized JSON Lines](skills/skillveer/references/events.md) to `watch` or replay them against a version-specific policy. Try the [standalone example harness](examples/host.py). |
+| Sanitized Claude Code or Gemini CLI observations | [Import offline](skills/skillveer/references/hooks.md) using `adapt`. |
+| Approved Codex project hooks | [Receive automatic project alerts](docs/codex.md) for shell commands and patches. |
+
+Installing the instructions alone does not start live monitoring. [Check the requirements for your harness](docs/compatibility.md).
 
 The Python CLI runs locally on Windows, macOS and Linux. It needs no API key or third-party runtime packages. **Alerts do not block execution.**
 
@@ -37,7 +41,7 @@ python3 -ISB skillveer.pyz watch --policy examples/review.json --events examples
 
 Expect one match and one `read_only` alert. Exit code `1` means the sample write broke the agreement. Replace `drift.jsonl` with `match.jsonl` for exit `0`. Replay never opens the files named in these events.
 
-## Live Codex alerts on Windows
+## Integration example · Live Codex alerts on Windows
 
 ![Windows replay showing a shell request and a patch alert, each followed by a Codex response](docs/assets/codex.gif)
 

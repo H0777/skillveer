@@ -41,6 +41,22 @@ Require `skill: matched`, exit `0` and `gaps: []`. This opt-in check reads six d
 
 Verified [direct Codex project alerts](codex.md) with CLI 0.163.0 and Python 3.12.10. The native shell and patch raised alerts before execution. Removing the configuration cleared all three project hooks on reload.
 
+### Instruction package checks across eight agent harnesses
+
+Using the published `SkillVeer-0.3.0-kit.zip`, we tested each target independently with `skills@1.11.0`, Node 24.19.0 and CPython 3.12.10. Each test copied the local skill into an empty Git project under a separate temporary profile. No global installation was used. The source and destination paths included Arabic characters and spaces.
+
+| Installer targets | Project destination | Verified by the standalone engine |
+| --- | --- | --- |
+| Codex, Cursor, Gemini CLI, GitHub Copilot, OpenCode, Cline | `.agents/skills/skillveer` | All six files matched at each target |
+| Claude Code | `.claude/skills/skillveer` | All six files matched |
+| Grok | `.grok/skills/skillveer` | All six files matched |
+
+For each copy, `doctor --skill` reported `matched`, the local scan finished with six files and no gaps, and replaying the same bundled synthetic trace produced one expected alert. These checks cover the installer and engine. They do not establish live capture, discovery or a conversation inside each application.
+
+### Event processing without Codex
+
+The [example harness](../examples/host.py) streamed requests to `watch` on Windows. It received a read-only alert before writing to a temporary file and verified the change afterwards. Separately, `adapt` checked the synthetic [Claude Code](../examples/claude.jsonl) and [Gemini CLI](../examples/gemini.jsonl) fixtures with zero gaps. The former raised one expected alert and the latter matched. Both were offline replays.
+
 ## Earlier tests · Windows 11 Pro x64 · 0.2.0
 
 Tested with CPython 3.12.10, Node 24.19.0 and `skills@1.11.0`. Each copy used the local kit, a separate disposable profile and an empty Git project. Both source and destination paths included Arabic text and spaces.
@@ -78,7 +94,9 @@ Keep the old reviewed release separate. Use a clean destination, do not merge ol
 
 ## خلاصة نتائج التثبيت
 
-- لاختبار تنبيهات المشروع الحية في الإصدار `0.3.0` راجع [دليل Codex](codex.md).
+- في الإصدار `0.3.0` على ويندوز، ثبّتنا ملفات التعليمات الستة في مشاريع تجريبية مستقلة لاستهداف Codex وCursor وGemini CLI وGitHub Copilot وOpenCode وCline وClaude Code وGrok. تطابقت الملفات في الوجهات الثماني واكتمل فحصها المحلي دون فجوات. لم نختبر جلسة حية في كل برنامج.
+- أرسل [مضيف تجريبي مستقل](../examples/host.py) الأحداث لحظيًا إلى `watch` وحصل على التنبيه قبل الكتابة. واختبرنا `adapt` على عينتين اصطناعيتين من صيغتي Claude Code وGemini CLI دون الاتصال بالبرنامجين.
+- اختبرنا أيضًا [تنبيهات Codex المباشرة](codex.md) داخل جلسة فعلية على ويندوز.
 - على Windows 11 بنواة x64، تطابقت ملفات الإصدار `0.2.0` الستة في ثماني وجهات تثبيت مستقلة بمسارات عربية. ظهرت المهارة مفعّلة في قائمة Codex CLI 0.163.0 داخل المشروع. لم نختبر محادثة أو مراقبة حية.
 - تعود نتائج Hermes و`gh` أدناه إلى اختبارات النسخة التجريبية على macOS.
 - وافق فاحص Hermes على حزمة التعليمات المحلية بعد فصل المحرّك. تحققنا من التثبيت والقراءة في بيئة تجريبية، لا من جلب هذا الإصدار من GitHub. وجود وسم للإصدار لا يضمن أن يختاره Hub. تأكّد من النسخة التي يجلبها، وتوقّف إذا رُفضت.

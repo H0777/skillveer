@@ -3,7 +3,7 @@
   "groupings": [
     {
       "title": "Agent security",
-      "description": "Review SKILL.md packages locally. Live Codex alerts require the separate SkillVeer engine and project setup.",
+      "description": "Review agent skills across harnesses with the separate local engine. Monitoring requires trusted tool events.",
       "skills": [
         "skillveer"
       ]
